@@ -14,10 +14,14 @@
       <stop offset="30%" stop-color="#696969" />
       <stop offset="100%" stop-color="#000000"/>
     </radialGradient>
+
+    <filter id="blurEffect">
+      <feGaussianBlur stdDeviation="60"/>
+    </filter>
   </defs>
 
 <g transform="translate(-60.000000,2500.000000) scale(0.100000,-0.100000)"
-fill="#000000" stroke="none" style="fill: url(#exampleGradient);">
+fill="#000000" stroke="none" style="fill: url(#exampleGradient);" filter="url(#blurEffect)">
 <path d="M34082 11368 c-7 -7 -12 -24 -12 -38 0 -48 -69 -94 -137 -91 -39 1
 -45 -2 -54 -26 -6 -16 -12 -97 -14 -182 -4 -171 -13 -217 -131 -671 -69 -267
 -84 -317 -113 -364 -11 -17 -25 -53 -32 -81 -14 -57 -90 -204 -119 -230 -21

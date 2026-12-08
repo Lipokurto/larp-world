@@ -1,13 +1,13 @@
 import React from 'react';
 
-import battleClear from '../../../assets/battle_clear.svg';
+import circle_02 from '../../../assets/circle_02.svg';
 
-import './battle.css';
+import s from './battle.module.css';
 
 export function Battle01(): JSX.Element {
   return (
-    <div className='battle__clear'>
-      <img src={battleClear} alt='Battle' />
+    <div className={s.battle__clear}>
+      <img src={circle_02} alt='circle_02' className={s.circle_02} />
     </div>
   )
 }

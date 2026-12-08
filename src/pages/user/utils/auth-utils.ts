@@ -49,7 +49,7 @@ export async function exchangeCodeForToken(code: string, redirectUri: string, de
   }
 
   try {
-    const response = await fetch('https://bobelifor.beget.app/auth/vk/callback', {
+    const response = await fetch('https://larpdarkage.ru/auth/vk/callback', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

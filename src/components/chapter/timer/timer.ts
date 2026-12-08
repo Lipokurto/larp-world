@@ -19,7 +19,7 @@ export const standardDiff = {
   seconds: 0,
 };
 
-export const playTime = new Date('2026-09-30T00:00:00');
+export const playTime = new Date('2027-09-29T00:00:00');
 
 export const payLimits: PayLimits[] = [
   { timeLimit: new Date('2026-05-01T23:59:59'), name: 'Благородный', price: 5000, text: 'Взносы формирующие базис бюджета, очень важны для мастеров' },
