@@ -1,7 +1,7 @@
 import React from 'react';
 
-import tri from '../../../assets/triangle.svg';
-import knight from '../../../assets/knight_02.png';
+import wordCircle from '../../../assets/word_circle.svg';
+import net from '../../../assets/net.png';
 
 import s from './eclipse.module.css';
 
@@ -9,10 +9,8 @@ export function Eclipse(): JSX.Element {
   return (
     <div className={s.mark__container}>
       <div className={s.circle}>
-        <div className={s.knight}>
-          <img src={knight} alt='Knight' height={500}/>
-        </div>
-        <img src={tri} alt='Triangle'/>
+        <img src={wordCircle} alt='wordCircle' height={450} className={s.word_circle}/>
+        <img src={net} alt='net' height={350} className={s.net} />
       </div>
     </div>
   )

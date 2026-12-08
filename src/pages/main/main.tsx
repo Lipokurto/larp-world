@@ -15,7 +15,7 @@ import battlePdfIcon from './../../assets/icons/social/battlePdfIcon.png';
 import votePdfIcon from './../../assets/icons/social/votePdfIcon.png';
 
 import vkImage from '../../assets/icons/social/vk.png';
-import staticLogo from '../../assets/LOGO_2026.png';
+import staticLogo from '../../assets/logo-2027.png';
 import { getRules, getVideos } from '../../api/materials';
 import { SidePanel } from './side-panel';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';

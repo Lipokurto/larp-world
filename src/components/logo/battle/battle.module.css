@@ -1,0 +1,70 @@
+.battle__clear {
+  z-index: 7;
+  position: absolute;
+  margin-left: -580px;
+}
+
+.battle__effect {
+  z-index: 5;
+  position: absolute;
+  margin-left: -250px;
+  margin-top: -30px;
+  transform: scaleX(-1);
+  }
+
+.circle_02 {
+  position: absolute;
+  z-index: 1;
+  left: 0%;
+  top: 0%;
+  margin-left: 300px;
+  margin-top: -150px;
+  width: 1000px; 
+  animation: circleRotation 75s infinite linear;
+  transform-origin: center center; /* точка вращения — центр элемента */
+}
+
+.battle_02 {
+  position: relative;
+  z-index: 2; 
+}
+
+.battle_01 {
+  position: relative;
+  z-index: 3; 
+}
+
+.rectangle {
+  width: 100%;
+  height: 100%;
+  margin-top: -260px;
+  position: relative;
+  z-index: 3; 
+}
+
+.second_rectangle {
+  width: 100%;
+  height: 100%;
+  margin-top: -20px;
+  position: relative;
+  z-index: 3; 
+}
+
+.second_circle {
+  z-index: 1;
+  position: absolute;
+  margin-left: -850px;
+  margin-top: -75px;
+
+  animation: circleRotation 100s infinite linear;
+  transform-origin: center center; /* точка вращения — центр элемента */
+}
+
+@keyframes circleRotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

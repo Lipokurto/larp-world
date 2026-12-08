@@ -4,30 +4,45 @@
   margin-top: 86px;
 }
 
-.knight {
-  z-index: 1;
-  position: absolute;
-  margin-left: 190px;
-
-  animation: moveUpDown 10s infinite;
-}
-
 .circle {
   z-index: 0;
-  left:0%;
+  left: 0%;
   top: 0%;
-  margin-left: -93px;
+  margin-left: -200px;
   margin-top: -100px;
 }
 
-@keyframes moveUpDown {
+.word_circle {
+  z-index: 3;
+  position: relative;
+  margin-left: 215px;
+  margin-top: 26px;
+  animation: revCircleRotation 150s infinite linear;
+  transform-origin: center center; /* точка вращения — центр элемента */
+}
+
+.net {
+  z-index: 2;
+  position: absolute;
+  margin-left: -395px;
+  margin-top: 80px;
+
+}
+
+@keyframes circleRotation {
   0% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(10px);
+    transform: rotate(0deg);
   }
   100% {
-    transform: translateY(0);
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes revCircleRotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
   }
 }

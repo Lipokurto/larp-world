@@ -1,1 +1,1 @@
-export const currentGameYear = 2026;
+export const currentGameYear = 2027;
