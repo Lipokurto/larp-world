@@ -4,7 +4,7 @@ import { NavigateFunction, useNavigate } from 'react-router-dom';
 import { NavButton } from '../button/nav-button';
 import { NavigationModal } from '../navigation-modal/navigation-modal';
 import { useResize } from '../utils/use-resize';
-import { help, player, rules, world } from './lists';
+import { help, player, world } from './lists';
 import { ListItem } from './lists/type';
 
 import s from './navigation.module.css';
@@ -17,7 +17,6 @@ type NavigationButton ={
 
 const buttons: NavigationButton[] = [
   { title: 'Главная', list: [], link: '/' },
-  { title: 'Правила', list: rules, link: '/rules' },
   { title: 'Мир', list: world, link: '/world' },
   { title: 'Материалы', list: help, link: '/help' },
   { title: 'Игроку', list: player, link: '/player' },
