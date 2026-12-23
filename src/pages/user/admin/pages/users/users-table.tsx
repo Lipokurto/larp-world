@@ -5,7 +5,7 @@ import DataTable, { TableColumn } from 'react-data-table-component';
 
 import { playersTable } from '../../../../../api/user';
 import { renderStatusIcon, renderStatusIconFloat } from '../../../components/ui-kit/status';
-import { renderAchivments, SelectForm, Statistic } from '../../../components/ui-kit';
+import { InputForm, renderAchivments, SelectForm, Statistic } from '../../../components/ui-kit';
 import { getLocationNameById } from '../../../utils/get-location-name-by-id';
 import { useAppSelector } from '../../../../../redux/hooks';
 
@@ -51,6 +51,7 @@ type Props = {
 
 export function UsersTable(props: Props): JSX.Element {
   const [filterLocation, setFilterLocation] = React.useState<string | undefined>(undefined);
+  const [nameQuery, setNameQuery] = React.useState<string>('');
   const [storePlayersData, setStorePlayersData] = React.useState<PlayersData[]>([]);
   const [playersData, setPlayersData] = React.useState<PlayersData[]>([]);
   const { allLocations } = useAppSelector((state) => state.appData);
@@ -85,9 +86,16 @@ export function UsersTable(props: Props): JSX.Element {
   }, []);
 
   React.useEffect(() => {
-    const filteredData = storePlayersData.filter(e => e.locationId === filterLocation);
-    setPlayersData(filterLocation ? filteredData : storePlayersData);
-  }, [filterLocation, storePlayersData])
+    const query = nameQuery.trim().toLowerCase();
+    const filteredData = storePlayersData.filter((player) => {
+      const matchesLocation = !filterLocation || player.locationId === filterLocation;
+      const matchesName = !query || player.fullName.toLowerCase().includes(query);
+
+      return matchesLocation && matchesName;
+    });
+
+    setPlayersData(filteredData);
+  }, [filterLocation, nameQuery, storePlayersData])
 
   const renderUsersTable = React.useMemo(() => {
     const columns: TableColumn<PlayersData>[] = [
@@ -127,16 +135,21 @@ export function UsersTable(props: Props): JSX.Element {
     }
 
     return <div>Некого показывать</div>;
-  }, [playersData, storePlayersData, filterLocation, allLocations]);
+  }, [playersData, storePlayersData, filterLocation, nameQuery, allLocations]);
 
   const handleChangeFilter = React.useCallback((e: any) => {
     const { value } = e.target;
     setFilterLocation(value === '0' ? undefined : value);
   }, []);
 
+  const handleNameSearch = React.useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    setNameQuery(e.target.value);
+  }, []);
+
   const handleReset = React.useCallback(() => {
     setFilterLocation(undefined);
-  }, [storePlayersData, filterLocation, playersData]);
+    setNameQuery('');
+  }, []);
 
   const renderFilter = React.useMemo(() => {
     return (
@@ -153,6 +166,18 @@ export function UsersTable(props: Props): JSX.Element {
       </div>
     )
   }, [filterLocation, allLocations, handleChangeFilter, handleReset]);
+
+  const renderNameSearch = React.useMemo(() => {
+    return (
+      <InputForm
+        label='Поиск по ФИО'
+        type='text'
+        name='fullName'
+        value={nameQuery}
+        onChange={handleNameSearch}
+      />
+    );
+  }, [nameQuery, handleNameSearch]);
 
   const renderBudgetStatistic = React.useMemo(() => {
     let sum = 0;
@@ -195,8 +220,9 @@ export function UsersTable(props: Props): JSX.Element {
     <>
       <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <h3 style={{ color: '#efe2c4' }}>Список всех заявок</h3>
-        <div style={{ display: 'flex', alignItems: 'center' }}>
+        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
           {renderFilter}
+          {renderNameSearch}
           {props.status === 'ADMIN' && renderBudgetStatistic}
           {renderRequestStatistic}
           {renderPhotoStatistic}
