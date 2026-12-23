@@ -2,6 +2,8 @@ import axios from 'axios';
 import React from 'react';
 import toast, { Toaster } from 'react-hot-toast';
 import DataTable, { TableColumn } from 'react-data-table-component';
+import { BsFillPersonPlusFill } from 'react-icons/bs';
+import { HiOutlineChartBar } from 'react-icons/hi';
 
 import { playersTable } from '../../../../../api/user';
 import { renderStatusIcon, renderStatusIconFloat } from '../../../components/ui-kit/status';
@@ -11,6 +13,7 @@ import { useAppSelector } from '../../../../../redux/hooks';
 import filterResetIcon from '../../../../../assets/icons/filter-reset.png';
 import editPlayerIcon from '../../../../../assets/icons/edit-player.png';
 import { CreateUserModal } from './create-user-modal';
+import { StatisticsModal } from './statistics-modal';
 
 import s from './users-table.module.css';
 
@@ -154,6 +157,7 @@ function PlayerCard(props: {
 type TableProps = {
   onEdit: (player: PlayersData) => void,
   canCreate?: boolean,
+  status: string,
 }
 
 export function UsersTable(props: TableProps): JSX.Element {
@@ -165,6 +169,7 @@ export function UsersTable(props: TableProps): JSX.Element {
   const tableBoxRef = React.useRef<HTMLDivElement>(null);
   const [isNarrow, setIsNarrow] = React.useState(() => window.matchMedia('(max-width: 1330px)').matches);
   const [isCreateOpen, setIsCreateOpen] = React.useState<boolean>(false);
+  const [isStatsOpen, setIsStatsOpen] = React.useState<boolean>(false);
   const { allLocations } = useAppSelector((state) => state.appData);
 
   const fetchPlayerInfo = React.useCallback(async () => {
@@ -385,11 +390,30 @@ export function UsersTable(props: TableProps): JSX.Element {
         }}>
           <h3 style={{ color: '#efe2c4', textAlign: 'center' }}>Список всех заявок</h3>
           {renderToolbar}
-          {props.canCreate && (
-            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}>
-              <button type='button' onClick={() => setIsCreateOpen(true)}>Добавить пользователя</button>
-            </div>
-          )}
+          <div className={s.actions}>
+            {props.canCreate && (
+              <button
+                type='button'
+                className={s.actionButton}
+                aria-label='Добавить пользователя'
+                title='Добавить пользователя'
+                onClick={() => setIsCreateOpen(true)}
+              >
+                <BsFillPersonPlusFill className={s.actionIcon} />
+                <span className={s.actionLabel}>Добавить пользователя</span>
+              </button>
+            )}
+            <button
+              type='button'
+              className={s.actionButton}
+              aria-label='Статистика'
+              title='Статистика'
+              onClick={() => setIsStatsOpen(true)}
+            >
+              <HiOutlineChartBar className={s.actionIcon} />
+              <span className={s.actionLabel}>Статистика</span>
+            </button>
+          </div>
           {renderUsersTable}
         </div>
       </div>
@@ -398,6 +422,13 @@ export function UsersTable(props: TableProps): JSX.Element {
         <CreateUserModal
           onClose={() => setIsCreateOpen(false)}
           onCreated={fetchPlayerInfo}
+        />
+      )}
+
+      {isStatsOpen && (
+        <StatisticsModal
+          status={props.status}
+          onClose={() => setIsStatsOpen(false)}
         />
       )}
 
