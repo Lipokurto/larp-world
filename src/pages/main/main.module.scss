@@ -28,7 +28,7 @@
   position: relative;
   z-index: 30;
   width: 100%;
-  padding-top: 28px;
+  padding-top: 0;
 }
 
 .navigation button {
@@ -51,7 +51,7 @@
   display: none;
 }
 
-.navigation button span {
+.navigation button span:first-child {
   position: static;
   top: auto;
   left: auto;
@@ -68,7 +68,7 @@
   transform: none;
 }
 
-.navigation button:hover span {
+.navigation button:hover span:first-child {
   color: #f3e2b8;
   letter-spacing: 0.18em;
 }
@@ -79,7 +79,6 @@
   align-items: center;
   gap: 16px;
   margin-top: 0;
-  padding-top: 0;
 }
 
 .navigation > div:first-child::before {
@@ -292,7 +291,7 @@
 
 @media only screen and (max-height: 820px) and (min-width: 851px) {
   .navigation {
-    padding-top: 16px;
+    padding-top: 0;
   }
 
   .buttons {
@@ -315,7 +314,7 @@
   }
 
   .navigation {
-    padding-top: 16px;
+    padding-top: 0;
   }
 
   .navigation button {

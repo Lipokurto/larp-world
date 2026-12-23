@@ -1,19 +1,22 @@
 import React from 'react';
 
-import navButtonImg from '../../assets/background/nav_button.png';
-
 import s from './nav-button.module.css';
 
 type Props = {
   text: string,
   onclick: () => void,
+  caption?: string,
+  active?: boolean,
 }
 
-export function NavButton({ text, onclick }: Props): JSX.Element {
+export function NavButton({ text, onclick, caption, active }: Props): JSX.Element {
   return (
-    <button className={s.container} onClick={onclick}>
+    <button
+      className={`${s.container} ${active ? s.active : ''}`}
+      onClick={onclick}
+    >
       <span className={s.label}>{text}</span>
-      <img src={navButtonImg} className={s.navImg} width={350} />
+      {caption && <span className={s.caption}>{caption}</span>}
     </button>
   )
 }

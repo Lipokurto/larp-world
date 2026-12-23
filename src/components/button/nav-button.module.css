@@ -1,42 +1,66 @@
 .container {
   position: relative;
-  font-family: inherit;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  /* центрирование кнопки по центру родителя */
-  margin: -30px auto -18px;
-
-  /* убираем стандартные стили кнопки */
-  border: none;
-  background: none;
+  width: 176px;
+  height: 44px;
+  margin: 0;
   padding: 0;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
+  color: #e7d3a4;
   cursor: pointer;
-
-  /* плавное увеличение */
-  transition: transform 0.2s ease;
+  font-family: 'Oswald', sans-serif;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
-.container:hover {
-  transform: scale(1.05);
+.container:hover,
+.active {
+  background: rgba(24, 16, 10, 0.95);
+  border-color: #d4b06a;
 }
 
-.navImg {
-  display: block;
-  width: 175px;
-  height: 100px;
-}
-
-/* текст поверх картинки по центру */
-.container span {
-  position: absolute;
-  top: 48%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 1;
-
-  color: rgb(255, 255, 255);
-  font-size: 20px;
+.label {
+  color: #e7d3a4;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   white-space: nowrap;
   pointer-events: none;
+}
+
+.container:hover .label,
+.active .label {
+  color: #f3e2b8;
+}
+
+.caption {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 1;
+  transform: translate(-50%, 50%);
+  padding: 0 8px;
+  background: #0a0705;
+  color: #e2cc96;
+  font-family: 'Oswald', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.container:hover .caption,
+.active .caption {
+  color: #f0ddb0;
+}
+
+@media only screen and (max-width: 850px) {
+  .container {
+    width: 168px;
+  }
 }

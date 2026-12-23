@@ -1,15 +1,16 @@
 import React from 'react';
-import { NavigateFunction, useNavigate } from 'react-router-dom';
+import { NavigateFunction, useLocation, useNavigate } from 'react-router-dom';
 
 import { NavButton } from '../button/nav-button';
 import { NavigationModal } from '../navigation-modal/navigation-modal';
 import { useResize } from '../utils/use-resize';
+import { getCurrentPage } from './current-page';
 import { help, player, world } from './lists';
 import { ListItem } from './lists/type';
 
 import s from './navigation.module.css';
 
-type NavigationButton ={
+type NavigationButton = {
   title: string,
   list: ListItem[] | null,
   link: string,
@@ -31,15 +32,16 @@ export function Navigation(): JSX.Element {
   const [isMenuOpen, setIsMenuOpen] = React.useState<boolean>(false);
 
   const { width } = useResize();
+  const location = useLocation();
+  const currentPage = getCurrentPage(location.pathname);
 
   const navigate: NavigateFunction = useNavigate();
 
   const handleClick = React.useCallback((
-      title: string,
-      list: ListItem[] | null,
-      link: string,
-    ) => {
-
+    title: string,
+    list: ListItem[] | null,
+    link: string,
+  ) => {
     if (title === 'Главная') {
       setIsMenuOpen(false);
       return navigate('/');
@@ -56,33 +58,46 @@ export function Navigation(): JSX.Element {
     return (
       <>
         <div className={s.containerSmall}>
-          <NavButton onclick={() => setIsMenuOpen(!isMenuOpen)} text='Меню' />
+          <NavButton
+            onclick={() => setIsMenuOpen(!isMenuOpen)}
+            text='Меню'
+            caption={currentPage?.label}
+            active={Boolean(currentPage)}
+          />
         </div>
 
         {isMenuOpen && (
           <div className={s.smallMenu}>
-            {buttons.map((p) => <NavButton
-              key={p.title}
-              text={p.title}
-              onclick={() => handleClick(p.title, p.list, p.link)}
-            /> )}
+            {buttons.map((p) => (
+              <NavButton
+                key={p.title}
+                text={p.title}
+                caption={currentPage?.section === p.title ? currentPage.label : undefined}
+                active={currentPage?.section === p.title}
+                onclick={() => handleClick(p.title, p.list, p.link)}
+              />
+            ))}
           </div>
         )}
       </>
     )
-  }, [handleClick, isMenuOpen]);
+  }, [currentPage, handleClick, isMenuOpen]);
 
   const renderNormMenu = React.useMemo(() => {
     return (
       <div className={s.container}>
-        {buttons.map((p) => <NavButton
-          key={p.title}
-          text={p.title}
-          onclick={() => handleClick(p.title, p.list, p.link)}
-          /> )}
+        {buttons.map((p) => (
+          <NavButton
+            key={p.title}
+            text={p.title}
+            caption={currentPage?.section === p.title ? currentPage.label : undefined}
+            active={currentPage?.section === p.title}
+            onclick={() => handleClick(p.title, p.list, p.link)}
+          />
+        ))}
       </div>
     )
-  }, [handleClick]);
+  }, [currentPage, handleClick]);
 
   return (
     <>
