@@ -10,6 +10,8 @@
 }
 
 .emblem {
+  --shift-x: 0;
+  --shift-y: 0;
   position: relative;
   width: 630px;
   height: 630px;
@@ -54,8 +56,15 @@
 .moth {
   z-index: 2;
   width: 56%;
-  transform: translate(-50%, -52%);
+  transform: translate(-50%, calc(-50% + 4.08%));
   filter: brightness(0.84) saturate(0.86);
+}
+
+.staticLogo {
+  display: block;
+  width: min(340px, 86vw);
+  height: auto;
+  margin: 8px 0 12px;
 }
 
 .wordLayer {
