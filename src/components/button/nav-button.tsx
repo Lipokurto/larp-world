@@ -1,6 +1,6 @@
 import React from 'react';
 
-import navButtonImg from '../../assets/background/nav_button.png';
+import navButtonImg from '../../assets/background/nav_menu_plate.png';
 
 import s from './nav-button.module.css';
 
@@ -13,7 +13,7 @@ export function NavButton({ text, onclick }: Props): JSX.Element {
   return (
     <button className={s.container} onClick={onclick}>
       <span className={s.label}>{text}</span>
-      <img src={navButtonImg} className={s.navImg} width={350} />
+      <img src={navButtonImg} className={s.navImg} alt="" />
     </button>
   )
 }
