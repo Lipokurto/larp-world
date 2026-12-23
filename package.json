@@ -41,7 +41,6 @@
   "scripts": {
     "start:dev": "node scripts/start-dev.js",
     "start:dev:app": "env-cmd -f .env.dev react-scripts --openssl-legacy-provider start",
-    "mock:api": "node scripts/mock-api.js",
     "start:prod": "env-cmd -f .env.prod react-scripts --openssl-legacy-provider start",
     "build": "env-cmd -f .env.prod react-scripts --openssl-legacy-provider build",
     "test": "react-scripts test",
