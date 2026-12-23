@@ -5,7 +5,7 @@ import DataTable, { TableColumn } from 'react-data-table-component';
 
 import { playersTable } from '../../../../../api/user';
 import { renderStatusIcon, renderStatusIconFloat } from '../../../components/ui-kit/status';
-import { renderAchivments, SelectForm, Statistic } from '../../../components/ui-kit';
+import { renderAchivments, SelectForm } from '../../../components/ui-kit';
 import { getLocationNameById } from '../../../utils/get-location-name-by-id';
 import { useAppSelector } from '../../../../../redux/hooks';
 
@@ -45,10 +45,6 @@ export type PlayersData = {
   achivments?: { achivment_id: number }[],
 }
 
-type Props = {
-  status: string,
-}
-
 function normalizeSearch(query: string): string {
   return query
     .trim()
@@ -77,7 +73,7 @@ function matchesSearch(player: PlayersData, query: string): boolean {
     vkId === normalizedQuery.replace(/^id/, '');
 }
 
-export function UsersTable(props: Props): JSX.Element {
+export function UsersTable(): JSX.Element {
   const [filterLocation, setFilterLocation] = React.useState<string | undefined>(undefined);
   const [nameQuery, setNameQuery] = React.useState<string>('');
   const [storePlayersData, setStorePlayersData] = React.useState<PlayersData[]>([]);
@@ -217,54 +213,12 @@ export function UsersTable(props: Props): JSX.Element {
     );
   }, [nameQuery, handleNameSearch]);
 
-  const renderBudgetStatistic = React.useMemo(() => {
-    let sum = 0;
-    storePlayersData.map((e: PlayersData) => {
-      sum = sum + Number(e.payment);
-    })
-
-    return <Statistic label='Бюджет' value={sum.toString()} />;
-  }, [storePlayersData]);
-
-  const renderRequestStatistic = React.useMemo(() => {
-    const requestAmount = storePlayersData.filter(p => p.request).length;
-    const totalAmount = storePlayersData.length;
-
-    return <Statistic label='Заявки' value={`${requestAmount}/${totalAmount}`} />;
-  }, [storePlayersData]);
-
-  const renderPhotoStatistic = React.useMemo(() => {
-    const photoAmount = storePlayersData.filter(p => p.photo).length;
-    const totalAmount = storePlayersData.length;
-
-    return <Statistic label='Фотодопуск' value={`${photoAmount}/${totalAmount}`} />;
-  }, [storePlayersData]);
-
-  const renderQuestStatistic = React.useMemo(() => {
-    const questAmount = storePlayersData.filter(p => p.story).length;
-    const totalAmount = storePlayersData.length;
-
-    return <Statistic label='Квенты' value={`${questAmount}/${totalAmount}`} />;
-  }, [storePlayersData]);
-
-  const renderPaymentStatistic = React.useMemo(() => {
-    const paymentAmount = storePlayersData.filter(p => p.payment).length;
-    const totalAmount = storePlayersData.length;
-
-    return <Statistic label='Взносов' value={`${paymentAmount}/${totalAmount}`} />;
-  }, [storePlayersData]);
-
   return (
     <>
       <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <h3 style={{ color: '#efe2c4' }}>Список всех заявок</h3>
         <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
           {renderFilter}
-          {props.status === 'ADMIN' && renderBudgetStatistic}
-          {renderRequestStatistic}
-          {renderPhotoStatistic}
-          {props.status === 'ADMIN' && renderPaymentStatistic}
-          {renderQuestStatistic}
         </div>
 
         {renderNameSearch}
