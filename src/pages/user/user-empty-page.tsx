@@ -5,7 +5,7 @@ import { useAppDispatch } from '../../redux/hooks';
 import { loginFailure, loginStart, loginSuccess } from '../../redux/user-slice';
 import vkImage from '../../assets/icons/social/vk.png';
 import packImage from '../../assets/icons/pack.png';
-import { testResponse } from '../main/test';
+import { devUser } from '../main/dev-user';
 // import { getAuthUrl } from '../main/authUtils'; // Утилита для генерации URL авторизации
 import { getAuthUrl } from './utils/auth-utils';
 import { Chapter } from '../../components';
@@ -30,8 +30,7 @@ export function UserEmptyPage(): JSX.Element {
         const authUrl = await getAuthUrl(clientId, redirectUri, scope);
         window.location.href = authUrl; // Перенаправление на страницу авторизации VK ID
       } else {
-        const { user } = testResponse.session; // Тестовый пользователь для dev-режима
-        dispatch(loginSuccess(user));
+        dispatch(loginSuccess(devUser));
         navigate('/user');
       }
     } catch (error: any) {
