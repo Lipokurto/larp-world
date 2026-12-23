@@ -4,6 +4,9 @@ import { UserData } from '../type';
 import { CaptainTeam } from './captain-team';
 import { CaptainBuild } from './captain-build';
 import { CaptainPlayerCard } from './captain-player-card';
+import playerIcon from '../../../assets/icons/captain/player.svg';
+import teamIcon from '../../../assets/icons/captain/team.png';
+import buildingsIcon from '../../../assets/icons/captain/buildings.svg';
 
 import s from './captain-selector.module.css';
 
@@ -15,9 +18,9 @@ type Props = {
 }
 
 const tabs = [
-  { id: 'player', label: 'Игрок' },
-  { id: 'team', label: 'Команда' },
-  { id: 'build', label: 'Строения' },
+  { id: 'player', label: 'Игрок', icon: playerIcon },
+  { id: 'team', label: 'Команда', icon: teamIcon },
+  { id: 'build', label: 'Строения', icon: buildingsIcon },
 ];
 
 export function CaptainSelector(props: Props): JSX.Element {
@@ -34,6 +37,13 @@ export function CaptainSelector(props: Props): JSX.Element {
             aria-pressed={page === tab.id}
             onClick={() => setPage(tab.id)}
           >
+            <span
+              className={s.icon}
+              style={{
+                WebkitMaskImage: `url(${tab.icon})`,
+                maskImage: `url(${tab.icon})`,
+              }}
+            />
             {tab.label}
           </button>
         ))}
