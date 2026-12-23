@@ -20,6 +20,7 @@ type Props = StatusData & {
   vkId: string,
   isLoading: boolean,
   status: string,
+  card?: boolean,
 }
 
 export function StatusTable(props: Props): JSX.Element {
@@ -48,6 +49,7 @@ const renderTable = React.useMemo(() => {
         story={{ value: props.story || '', error: '' }}
         isLoading={props.isLoading}
         status={props.status}
+        card={props.card}
       />
     )
   }
@@ -91,7 +93,19 @@ const renderTable = React.useMemo(() => {
       </Tooltip>
     </div>
   )
-}, [props.isLoading]);
+}, [props]);
+
+  if (props.card && (props.status === 'ADMIN' || props.status === 'QUEST')) {
+    return (
+      <>
+        {renderTable}
+        <Toaster
+          position="bottom-left"
+          reverseOrder={false}
+        />
+      </>
+    );
+  }
 
   return (
     <div className={s.container}>

@@ -49,6 +49,7 @@ type Props = {
   options?: JSX.Element,
   width?: string,
   compact?: boolean,
+  wide?: boolean,
 }
 
 export function SelectForm(props: Props): JSX.Element {
@@ -98,7 +99,7 @@ export function SelectForm(props: Props): JSX.Element {
 
   return (
     <div
-      className={s.container}
+      className={props.wide ? `${s.container} ${s.wide}` : s.container}
       style={props.compact || props.width ? {
         width: props.width,
         height: 'auto',

@@ -7,6 +7,8 @@ import { UserData } from '../../../type';
 import { info } from '../../../../../api/user';
 import { CreateCharModal } from './create-char-modal/create-char-modal';
 
+import s from './user-edit.module.css';
+
 type Props = {
   status: string,
   initialUserId?: string,
@@ -60,7 +62,8 @@ export function UserEdit(props: Props): JSX.Element {
 
   const renderAddCharButton = React.useMemo(() => (
     <button
-      style={{ marginTop: '20px' }}
+      type='button'
+      className={s.addChar}
       onClick={() => setIsModalOpen(true)}
     >
       Добавить персонажа
@@ -70,8 +73,17 @@ export function UserEdit(props: Props): JSX.Element {
   const renderData = React.useMemo(() => {
     const hasChar = Boolean(userData?.charName.value || userData?.role.value || userData?.locationId.value);
     if (userData) {
+      const fullName = [userData.lastName.value, userData.firstName.value, userData.middleName.value]
+        .filter(Boolean)
+        .join(' ');
+
       return (
-        <>
+        <div className={s.page}>
+          <section className={s.summary}>
+            <div className={s.summaryName}>{fullName}</div>
+            <div className={s.summaryId}>{userId}</div>
+          </section>
+
           <StatusTable
             vkId={userId}
             playerRequest={userData.playerRequest}
@@ -80,6 +92,7 @@ export function UserEdit(props: Props): JSX.Element {
             isLoading={isLoading}
             status={props.status}
             story={userData.story}
+            card
           />
 
           <PlayerForm
@@ -91,6 +104,7 @@ export function UserEdit(props: Props): JSX.Element {
             isLoading={isLoading}
             isAdmin={props.status === 'ADMIN'}
             onCallback={() => fetchUserInfo(userId)}
+            card
           />
 
           {hasChar ? (
@@ -101,12 +115,13 @@ export function UserEdit(props: Props): JSX.Element {
               locationId={userData.locationId}
               isLoading={isLoading}
               isAdmin={props.status === 'ADMIN'}
+              card
             />
           ) : renderAddCharButton}
-        </>
+        </div>
       )
     }
-  }, [userData, isLoading, userId, renderAddCharButton]);
+  }, [userData, isLoading, userId, renderAddCharButton, props.status, fetchUserInfo]);
 
   return (
     <>

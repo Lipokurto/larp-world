@@ -16,6 +16,7 @@ type TabProps = {
   label: string,
   icon: string,
   active: boolean,
+  caption?: string,
   onClick: () => void,
 };
 
@@ -24,8 +25,8 @@ function AdminTab(props: TabProps): JSX.Element {
     <button
       type='button'
       className={`${s.tab} ${props.active ? s.active : ''}`}
-      aria-label={props.label}
-      title={props.label}
+      aria-label={props.caption ? `${props.label} ${props.caption}` : props.label}
+      title={props.caption ? `${props.label} ${props.caption}` : props.label}
       onClick={props.onClick}
     >
       <span
@@ -36,6 +37,7 @@ function AdminTab(props: TabProps): JSX.Element {
         }}
       />
       <span className={s.label}>{props.label}</span>
+      {props.caption && <span className={s.caption}>{props.caption}</span>}
     </button>
   );
 }
@@ -43,10 +45,16 @@ function AdminTab(props: TabProps): JSX.Element {
 export function AdminSelector(props: Props): JSX.Element {
   const [page, setPage] = React.useState<string>('users');
   const [usersReset, setUsersReset] = React.useState<number>(0);
+  const [editingUserId, setEditingUserId] = React.useState<string | undefined>(undefined);
 
   const openPlayers = React.useCallback(() => {
     setPage('users');
     setUsersReset((value) => value + 1);
+    setEditingUserId(undefined);
+  }, []);
+
+  const handleEditingIdChange = React.useCallback((id?: string) => {
+    setEditingUserId(id);
   }, []);
 
   const renderPage = React.useMemo(() => {
@@ -68,13 +76,25 @@ export function AdminSelector(props: Props): JSX.Element {
       )
     }
 
-    return <UsersSelector status={props.status} resetKey={usersReset} />
-  }, [page, props.status, usersReset]);
+    return (
+      <UsersSelector
+        status={props.status}
+        resetKey={usersReset}
+        onEditingIdChange={handleEditingIdChange}
+      />
+    )
+  }, [page, props.status, usersReset, handleEditingIdChange]);
 
   return (
     <div>
-      <div className={s.tabs}>
-        <AdminTab label='Игроки' icon={playersIcon} active={page === 'users'} onClick={openPlayers} />
+      <div className={`${s.tabs} ${editingUserId ? s.tabsWithCaption : ''}`}>
+        <AdminTab
+          label='Игроки'
+          icon={playersIcon}
+          active={page === 'users'}
+          caption={editingUserId}
+          onClick={openPlayers}
+        />
         {props.status === 'ADMIN' && (
           <>
             <AdminTab label='Строения' icon={buildingsIcon} active={page === 'build'} onClick={() => setPage('build')} />

@@ -24,6 +24,7 @@ type Props = statusData & {
   vkId: string,
   isLoading: boolean,
   status: string,
+  card?: boolean,
 }
 
 export function StatusAdminForm(props: Props): JSX.Element {
@@ -90,19 +91,21 @@ export function StatusAdminForm(props: Props): JSX.Element {
   }, [statusData]);
 
   const renderEditButton = React.useMemo(() => {
+    const actionClass = props.card ? s.cardAction : s.buttonAdmin;
+
     return isEditing
-      ? <div onClick={handleSubmit} className={s.buttonAdmin}>Сохранить</div>
-      : <div onClick={() => setIsEditing(true)} className={s.buttonAdmin}>Редактировать</div>;
-  }, [isEditing, statusData]);
+      ? <div onClick={handleSubmit} className={actionClass}>Сохранить</div>
+      : <div onClick={() => setIsEditing(true)} className={actionClass}>Редактировать</div>;
+  }, [isEditing, statusData, props.card]);
 
   return (
-    <div className={s.container}>
-      <div className={s.labelContainer}>
-        <div className={s.label}>Статус</div>
+    <div className={props.card ? `${s.container} ${s.card}` : s.container}>
+      <div className={props.card ? s.cardHeader : s.labelContainer}>
+        <div className={props.card ? s.cardTitle : s.label}>Статус</div>
         <div>{renderEditButton}</div>
       </div>
 
-      <div className={s.inputContainer}>
+      <div className={props.card ? s.cardFields : s.inputContainer}>
         <SelectStatusForm
           label='Заявка'
           name="playerRequest"
@@ -111,6 +114,7 @@ export function StatusAdminForm(props: Props): JSX.Element {
           disabled={!isEditing || props.status !== 'ADMIN'}
           error={statusData.playerRequest.error}
           isLoading={props.isLoading}
+          wide={props.card}
         />
 
         <InputForm
@@ -122,6 +126,7 @@ export function StatusAdminForm(props: Props): JSX.Element {
           disabled={!isEditing || props.status !== 'ADMIN'}
           error={statusData.payment.error}
           isLoading={props.isLoading}
+          wide={props.card}
         />
 
         <InputForm
@@ -133,6 +138,7 @@ export function StatusAdminForm(props: Props): JSX.Element {
           disabled={!isEditing}
           error={statusData.story.error}
           isLoading={props.isLoading}
+          wide={props.card}
         />
 
         <SelectStatusForm
@@ -144,6 +150,7 @@ export function StatusAdminForm(props: Props): JSX.Element {
           error={statusData.photoCheck.error}
           isLoading={props.isLoading}
           isFloat
+          wide={props.card}
         />
       </div>
 

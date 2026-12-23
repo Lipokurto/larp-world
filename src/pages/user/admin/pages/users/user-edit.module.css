@@ -1,0 +1,46 @@
+.page {
+  width: min(760px, calc(100% - 24px));
+  margin: 8px auto 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.summary {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
+  color: #efe2c4;
+}
+
+.summaryName {
+  font-family: 'Oswald', sans-serif;
+  font-size: 28px;
+  line-height: 1.15;
+  color: #efe2c4;
+}
+
+.summaryId {
+  margin-top: 6px;
+  color: #e2cc96;
+  font-size: 15px;
+}
+
+.addChar {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
+  color: #e7d3a4;
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.addChar:hover {
+  border-color: #d4b06a;
+  color: #f3e2b8;
+}

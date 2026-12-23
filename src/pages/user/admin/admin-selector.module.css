@@ -8,6 +8,7 @@
 }
 
 .tab {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -21,6 +22,28 @@
   font-size: 16px;
   letter-spacing: 0.04em;
   cursor: pointer;
+}
+
+.caption {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 1;
+  transform: translate(-50%, 50%);
+  padding: 0 8px;
+  background: #0a0705;
+  color: #e2cc96;
+  font-family: 'Oswald', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tabsWithCaption {
+  margin-bottom: 24px;
 }
 
 .tab:hover,

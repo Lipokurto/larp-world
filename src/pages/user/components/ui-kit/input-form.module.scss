@@ -34,6 +34,20 @@
   border: 1px solid rgba(168, 132, 70, 0.85);
 }
 
+.wide {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.wide .inputOff,
+.wide .inputOn {
+  width: 100%;
+  box-sizing: border-box;
+}
+
 .statisticContainer {
   height: 80px;
   justify-content: flex-end;
