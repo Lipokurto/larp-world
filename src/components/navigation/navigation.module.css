@@ -1,7 +1,19 @@
 .container {
+  position: relative;
   text-align: center;
   vertical-align: middle;
-  margin-top: 25px;
+  padding-top: 25px;
+  z-index: 1;
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  filter: blur(10px);
+  border-radius: 8px;
+  z-index: -1;
 }
 
 .smallMenu {
@@ -12,6 +24,9 @@
   background-color: rgba(0, 0, 0, 0.5);
   align-items: center;
   z-index: 20;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 8px;
 }
 
 .containerSmall {

@@ -1,4 +1,5 @@
 export { NavButton } from './button/nav-button';
+export { ModalCloseButton } from './button/modal-close-button';
 export { Label } from './label/label';
 export { LinkButton } from './link/link-button';
 export { List } from './list/list';

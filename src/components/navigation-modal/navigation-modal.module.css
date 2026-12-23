@@ -1,7 +1,7 @@
 .darkBG {
   background-color: rgba(0, 0, 0, 0.75);
   width: 100vw;
-  height: 1000%;
+  height: 200vw;
   z-index: 21;
   top: 50%;
   left: 50%;
@@ -19,10 +19,33 @@
 
 .modal {
   min-width: 340px;
-  background: black;
+  background-color: black;
+  background-image: url('/src/assets/background/modal_scroll.png');
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  background-position: 0 0;
   color: wheat;
   border-radius: 5px;
-  box-shadow: 0 0 50px -10px wheat;;
+  box-shadow: 0 0 50px -10px rgb(0, 0, 0);
+  animation: modalFall 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  overflow: visible;
+}
+
+@keyframes modalFall {
+  0% {
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(20px); /* лёгкий "отскок" */
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
 }
 
 .rulesNotice {
@@ -32,30 +55,52 @@
 }
 
 .modalHeader {
+  position: relative;
+  height: 50px; 
   background: black;
-  overflow: hidden;
-  border-top-left-radius: 16px;
-  border-top-right-radius: 16px;
+  overflow: visible;
+}
+
+.titleImg {
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .heading {
-  margin: 0;
-  padding: 10px;
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  top: -35%;
+  transform: translateX(-50%);
+
   font-weight: 500;
-  font-size: 18px;
-  text-align: center;
+  font-size: 25px;
 }
 
 .modalContent {
-  padding: 0 10px 10px 10px;
+  padding: 30px 10px 0 10px;
   font-size: 14px;
   text-align: center;
 }
 
 .actionsContainer {
+  position: relative;
   display: flex;
-  justify-content: space-around;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
+  height: 110px;
+  padding-bottom: 0;
+}
+
+.footerImg {
+  position: absolute;
+  bottom: -75%;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
 .closeBtn {

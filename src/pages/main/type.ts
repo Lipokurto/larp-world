@@ -22,6 +22,18 @@ export type Link = {
   page: string,
 }
 
+export type RuleItem = {
+  label: string,
+  link: string,
+  icon: string,
+}
+
+export type Rules = {
+  common: RuleItem,
+  battle: RuleItem,
+  vote: RuleItem,
+}
+
 export type VKResponse = {
   session: Session,
   status: string,
