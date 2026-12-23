@@ -1,5 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300&display=swap');
 
+.app {
+  min-height: 100vh;
+}
+
+.registrationApp {
+  background-color: #070403;
+  background-image:
+    radial-gradient(ellipse 70% 42% at 50% 0%, rgba(78, 24, 16, 0.55), transparent 70%),
+    radial-gradient(ellipse at 50% 50%, transparent 42%, rgba(0, 0, 0, 0.72) 100%);
+  background-repeat: no-repeat;
+}
+
 body {
   font-family: 'Oswald';
   margin: 0;

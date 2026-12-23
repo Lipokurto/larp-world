@@ -40,9 +40,12 @@ function AppContent(): JSX.Element {
   const { user } = useAppSelector((state) => state.user);
   const location = useLocation();
   const isMain = location.pathname === '/';
+  const isRegistration = location.pathname === '/player/registration' ||
+    location.pathname === '/player/regbuild' ||
+    location.pathname === '/player/regpay';
 
   return (
-    <div className={s.app}>
+    <div className={isRegistration ? `${s.app} ${s.registrationApp}` : s.app}>
       <meta name="viewport" content="width=device-width, user-scalable=no" />
       {!isMain && <Navigation />}
       <Routes>

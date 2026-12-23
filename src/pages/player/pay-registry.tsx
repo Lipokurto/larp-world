@@ -1,99 +1,53 @@
 import React from 'react';
 
-import { Chapter, NavigationPlayer } from '../../components';
+import { NavigationPlayer } from '../../components';
 import { PayTimer } from './pay-timer';
-
-import time from '../../assets/icons/registration/0201_time.png';
-import coin from '../../assets/icons/registration/0202_coin.png';
-import message from '../../assets/icons/registration/0203_message.png';
-import check from '../../assets/icons/registration/0204_checkList.png';
+import { RegistrationStep } from './registration-step';
 
 import s from './registry.module.css';
 
-type Steps = {
-  img: string,
-  label: string,
-  description: JSX.Element,
-};
+export function PayRegistry(): JSX.Element {
+  return (
+    <div className={s.page}>
+      <h1 className={s.title}>Регистрация взноса</h1>
 
-const registrationSteps: Steps[] = [
-  {
-    img: time,
-    label: 'Периоды',
-    description: <PayTimer />,
-  },
-  {
-    img: coin,
-    label: 'Оплата',
-    description: (
-      <div>
+      <NavigationPlayer selectedLink='/player/regpay' />
+
+      <RegistrationStep index={1} label='Периоды'>
+        <PayTimer />
+      </RegistrationStep>
+
+      <RegistrationStep index={2} label='Оплата'>
         <div>Оплата принимается только ПОСЛЕ подачи заявки</div>
 
-        <div className={s.request}>
-          <div style={{ fontSize: 20, fontWeight: 'bold' }}>+79787917870</div>
+        <div className={s.panel}>
+          <div className={s.payPhone}>+79787917870</div>
           <div>Сбер</div>
           <div>Синицкий А. А.</div>
           <div>Комментарий: "Орг. взнос LARP мероприятия /ФИО за кого взнос/"</div>
         </div>
         <div>Взносы не возвращаются</div>
-      </div>
-    ),
-  },
-  {
-    img: message,
-    label: 'Данные',
-    description: (
-      <div>
-        <div>В личном сообщении написать <a href='https://vk.com/alex_sin_cube' target='_blank' rel="noreferrer" style={{ color: 'goldenrod' }}>координатору</a></div>
+      </RegistrationStep>
+
+      <RegistrationStep index={3} label='Данные'>
+        <div>В личном сообщении написать <a className={s.link} href='https://vk.com/alex_sin_cube' target='_blank' rel='noreferrer'>координатору</a></div>
 
         <div>В сообщении указать:</div>
-        <div className={s.request}>
+        <div className={s.panel}>
           <div>ФИО отправителя платежа</div>
           <div>Сумма</div>
           <div>Скрин платежа</div>
         </div>
 
         <div>Если все хорошо: в течении дня координатор подтвердит перевод и пришлет вам чек</div>
-      </div>
-    ),
-  },
-  {
-    img: check,
-    label: 'Статус',
-    description: (
-      <div>
-        <div>Проверить статус платежа в <a href='http://larpdarkage.ru/user' target='_blank' rel="noreferrer" style={{ color: 'goldenrod' }}>личном кабинете</a></div>
-        <i>Статус обновляется не моментально</i>
-        <div>Если возникнут вопросы пишите в сообщениях <a href='https://vk.com/larpdarkage' target='_blank' rel="noreferrer" style={{ color: 'goldenrod' }}>группы</a></div>
-      </div>
-    ),
-  },
-]
+        <a className={s.action} href='https://vk.com/alex_sin_cube' target='_blank' rel='noreferrer'>Написать координатору</a>
+      </RegistrationStep>
 
-export function PayRegistry(): JSX.Element {
-  const renderRegSteps = React.useMemo(() => {
-    return registrationSteps.map(p => {
-      return (
-        <div className={s.item} key={p.label}>
-          <div className={s.labelContainer}>
-            <img src={p.img} alt='' width={100}/>
-            <div className={s.itemLabel}>{p.label.toUpperCase()}</div>
-          </div>
-
-          <div className={s.descContainer}>{p.description}</div>
-        </div>
-      )
-    })
-  }, []);
-
-  return (
-    <div className={s.container}>
-      <Chapter chapter='Регистрация взноса'/>
-
-      <NavigationPlayer selectedLink='/player/regpay' />
-
-      {renderRegSteps}
-
+      <RegistrationStep index={4} label='Статус'>
+        <div>Проверить статус платежа в <a className={s.link} href='http://larpdarkage.ru/user' target='_blank' rel='noreferrer'>личном кабинете</a></div>
+        <div><i>Статус обновляется не моментально</i></div>
+        <div>Если возникнут вопросы пишите в сообщениях <a className={s.link} href='https://vk.com/larpdarkage' target='_blank' rel='noreferrer'>группы</a></div>
+      </RegistrationStep>
     </div>
-  )
+  );
 }

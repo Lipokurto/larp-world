@@ -10,7 +10,7 @@ import s from './registry.module.css';
 export function PayTimer(): JSX.Element {
   const [currentTime, setCurrentTime] = React.useState(new Date());
   const [diffTime, setDiff] = React.useState<DiffTime>(standardDiff);
-  const [currentTimeInterval, setCurrentTimeInterval] = React.useState<PayLimits | undefined>(payLimits[0])
+  const [currentTimeInterval, setCurrentTimeInterval] = React.useState<PayLimits | undefined>(payLimits[0]);
 
   React.useEffect(() => {
     const intervalId = setInterval(() => {
@@ -24,7 +24,7 @@ export function PayTimer(): JSX.Element {
     return () => {
       clearInterval(intervalId);
       clearInterval(timeItemId);
-     };
+    };
   }, [currentTimeInterval]);
 
   React.useEffect(() => {
@@ -42,40 +42,28 @@ export function PayTimer(): JSX.Element {
         setDiff(remainingTime);
         return remainingTime;
       }
-    })
+    });
 
     setCurrentTimeInterval(currentInterval);
   }, [currentTime, currentTimeInterval]);
 
   const renderPrice = React.useMemo(() => {
-    const currentIndex = payLimits.findIndex(p => currentTimeInterval?.price === p.price);
-
-    // return (
-    //   <div className={s.prices}>
-    //     <div className={currentIndex === 0 ? s.priceActive : s.price}>До 01 мая 2026 г. - {payLimits[0].price} р.</div>
-    //     <div className={currentIndex === 1 ? s.priceActive : s.price}>До 01 августа 2026 г. - {payLimits[1].price} р.</div>
-    //     <div className={currentIndex === 2 ? s.priceActive : s.price}>До 26 сентября 2026 г. - {payLimits[2].price} р.</div>
-    //     <div className={currentIndex === 3 ? s.priceActive : s.price}>"на полигоне" - {payLimits[3].price} р.</div>
-    //   </div>
-    // )
     return (
-      <div>ОЖИДАЙТЕ ОБНОВЛЕНИЯ</div>
-    )
-  }, [currentTimeInterval?.price]);
+      <div className={s.timerNote}>ОЖИДАЙТЕ ОБНОВЛЕНИЯ</div>
+    );
+  }, []);
 
   return (
-    <div>
-      <div style={{ padding: 10 }}>
-        <div style={{ color: 'wheat' }}>Текущий взнос действителен еще:</div>
-        <div style={{ fontSize: 20, fontWeight: 'bold' }}> {`${diffTime.days} д. ${diffTime.hours} ч. ${diffTime.minutes} м.`}</div>
+    <div className={s.timer}>
+      <div className={s.timerLabel}>Текущий взнос действителен еще:</div>
+      <div className={s.timerValue}>{`${diffTime.days} д. ${diffTime.hours} ч. ${diffTime.minutes} м.`}</div>
+
+      {renderPrice}
+
+      <div className={s.timerNote}>
+        <div>Игротехи сдают 50% взноса.</div>
+        <div>Переносить взносы разрешается до 13 сентября 2026 г.</div>
       </div>
-
-    {renderPrice}
-
-    <div style={{ paddingTop: 10 }}>
-      <div>Игротехи сдают 50% взноса.</div>
-      <div>Переносить взносы разрешается до 13 сентября 2026 г.</div>
     </div>
-  </div>
-  )
+  );
 }
