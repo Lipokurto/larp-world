@@ -21,7 +21,7 @@ import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { loginFailure, loginStart, loginSuccess } from '../../redux/user-slice';
 import { Link, Rules } from './type';
 import { getAuthUrl } from '../user/utils/auth-utils';
-import { devUser } from './dev-user';
+import { confirmDevAuth } from './dev-user';
 
 import s from './main.module.scss';
 
@@ -152,7 +152,8 @@ export function Main(): JSX.Element {
         const authUrl = await getAuthUrl(clientId, redirectUri, scope);
         window.location.href = authUrl;
       } else {
-        dispatch(loginSuccess(devUser));
+        const user = await confirmDevAuth();
+        dispatch(loginSuccess(user));
         navigate('/user');
       }
     } catch (error: any) {

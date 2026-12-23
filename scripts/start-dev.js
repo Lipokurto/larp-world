@@ -90,6 +90,7 @@ const server = start(process.execPath, ['server.js'], {
     PORT: apiPort,
     SOCKET_PATH: '',
     CORS_ORIGIN: appOrigin,
+    DEV_AUTH: '1',
   },
 });
 
