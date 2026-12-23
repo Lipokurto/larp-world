@@ -8,6 +8,8 @@ import { getLocationNameById } from '../../../utils/get-location-name-by-id';
 import { buildingsTable } from '../../../../../api/buildings';
 import { useAppSelector } from '../../../../../redux/hooks';
 import filterResetIcon from '../../../../../assets/icons/filter-reset.png';
+import editPlayerIcon from '../../../../../assets/icons/edit-player.png';
+import { BuildEditModal } from './build-edit-modal';
 
 import s from './builds-table.module.css';
 
@@ -38,6 +40,7 @@ export type BuildingsData = {
   id?: number,
   name: string,
   type: string,
+  buildingId?: string,
   fullName?: string,
   vkLink: string,
   locationId: string,
@@ -64,20 +67,47 @@ function matchesSearch(building: BuildingsData, query: string): boolean {
   const screenName = normalizeSearch(vkLink);
   const vkId = String(building.id ?? '');
 
-  return (building.fullName || '').toLowerCase().includes(rawQuery) ||
+  return (building.name || '').toLowerCase().includes(rawQuery) ||
+    (building.fullName || '').toLowerCase().includes(rawQuery) ||
     vkLink.includes(rawQuery) ||
     screenName.includes(normalizedQuery) ||
     vkId === normalizedQuery ||
     vkId === normalizedQuery.replace(/^id/, '');
 }
 
-function BuildingCard(props: { building: BuildingsData }): JSX.Element {
+function renderEditButton(building: BuildingsData, onEdit: (building: BuildingsData) => void): JSX.Element {
+  return (
+    <button
+      type='button'
+      aria-label='Редактировать'
+      title='Редактировать'
+      onClick={() => onEdit(building)}
+      style={{
+        width: 28,
+        height: 28,
+        padding: 0,
+        border: 'none',
+        background: 'transparent',
+        cursor: 'pointer',
+        flex: '0 0 auto',
+      }}
+    >
+      <img src={editPlayerIcon} alt='' style={{ width: 28, height: 28, display: 'block' }} />
+    </button>
+  );
+}
+
+function BuildingCard(props: {
+  building: BuildingsData,
+  onEdit: (building: BuildingsData) => void,
+}): JSX.Element {
   const { building } = props;
   const locationName = getLocationNameById(Number(building.locationId));
 
   return (
     <article className={s.card}>
       <div className={s.cardHeader}>
+        {renderEditButton(building, props.onEdit)}
         <div className={s.cardName}>{building.name || '—'}</div>
         <div className={s.cardId}>{building.id || '—'}</div>
       </div>
@@ -107,6 +137,7 @@ export function BuildsTable(): JSX.Element {
   const [tableWidth, setTableWidth] = React.useState<number | undefined>(undefined);
   const tableBoxRef = React.useRef<HTMLDivElement>(null);
   const [isNarrow, setIsNarrow] = React.useState(() => window.matchMedia('(max-width: 1330px)').matches);
+  const [editingBuilding, setEditingBuilding] = React.useState<BuildingsData | undefined>(undefined);
   const { allLocations } = useAppSelector((state) => state.appData);
 
   React.useEffect(() => {
@@ -119,29 +150,30 @@ export function BuildsTable(): JSX.Element {
     return () => media.removeEventListener('change', handleChange);
   }, []);
 
-  React.useEffect(() => {
-    const fetchBuildingsInfo = async () => {
-      try {
-        const response = await axios.get(buildingsTable);
-        const buildingsDataDTO: BuildingsData[] = response.data.map((p: any) => ({
-          rowId: p.id,
-          id: p.owner_id,
-          name: p.name,
-          type: p.building_type || '',
-          fullName: [p.last_name, p.first_name, p.mid_name].filter(Boolean).join(' '),
-          vkLink: p.vk_link || '',
-          locationId: p.location_id?.toString() || '',
-        }));
+  const fetchBuildingsInfo = React.useCallback(async () => {
+    try {
+      const response = await axios.get(buildingsTable);
+      const buildingsDataDTO: BuildingsData[] = response.data.map((p: any) => ({
+        rowId: p.id,
+        id: p.owner_id,
+        name: p.name,
+        type: p.building_type || '',
+        buildingId: p.building_id?.toString() || '0',
+        fullName: [p.last_name, p.first_name, p.mid_name].filter(Boolean).join(' '),
+        vkLink: p.vk_link || '',
+        locationId: p.location_id?.toString() || '',
+      }));
 
-        setStoreBuildingsData(buildingsDataDTO);
-        setBuildingsData(buildingsDataDTO);
-      } catch (err) {
-        toast.error('Ошибка при получении данных');
-      }
+      setStoreBuildingsData(buildingsDataDTO);
+      setBuildingsData(buildingsDataDTO);
+    } catch (err) {
+      toast.error('Ошибка при получении данных');
     }
-
-    fetchBuildingsInfo();
   }, []);
+
+  React.useEffect(() => {
+    fetchBuildingsInfo();
+  }, [fetchBuildingsInfo]);
 
   React.useEffect(() => {
     const filteredData = storeBuildingsData.filter((building) => {
@@ -172,10 +204,27 @@ export function BuildsTable(): JSX.Element {
 
   const hasUntyped = storeBuildingsData.some((building) => !building.type);
 
+  const handleEdit = React.useCallback((building: BuildingsData) => {
+    setEditingBuilding(building);
+  }, []);
+
+  const handleCloseEdit = React.useCallback(() => {
+    setEditingBuilding(undefined);
+  }, []);
+
   const renderTable = React.useMemo(() => {
     const columns: TableColumn<BuildingsData>[] = [
       { name: 'id', selector: (row: BuildingsData) => row.id || '-', width: '110px' },
-      { name: 'Название', selector: (row: BuildingsData) => row.name || '-', width: '160px' },
+      {
+        name: 'Название',
+        cell: (row: BuildingsData) => (
+          <div className={s.nameCell}>
+            {renderEditButton(row, handleEdit)}
+            <span>{row.name || '-'}</span>
+          </div>
+        ),
+        width: '210px',
+      },
       { name: 'Тип', selector: (row: BuildingsData) => row.type || '-', width: '180px' },
       { name: 'Владелец', selector: (row: BuildingsData) => row.fullName || '-', width: '220px' },
       {
@@ -192,7 +241,7 @@ export function BuildsTable(): JSX.Element {
       return (
         <div className={s.cards}>
           {buildingsData.map((building) => (
-            <BuildingCard key={building.rowId} building={building} />
+            <BuildingCard key={building.rowId} building={building} onEdit={handleEdit} />
           ))}
         </div>
       );
@@ -207,7 +256,7 @@ export function BuildsTable(): JSX.Element {
     }
 
     return <div style={{ color: '#efe2c4', textAlign: 'center' }}>Нечего показывать</div>;
-  }, [buildingsData, allLocations, isNarrow]);
+  }, [buildingsData, allLocations, isNarrow, handleEdit]);
 
   const handleChangeLocation = React.useCallback((e: any) => {
     const { value } = e.target;
@@ -246,8 +295,8 @@ export function BuildsTable(): JSX.Element {
         boxSizing: 'border-box',
       }}>
         <div style={{ flex: 1, minWidth: 0, width: isNarrow ? '100%' : undefined }}>
-          <div style={{ color: '#e2cc96', fontSize: 15, marginBottom: 4 }}>
-            Поиск по ФИО владельца, vk_id, ссылка на ВК владельца
+          <div style={{ color: '#e2cc96', fontSize: 15, marginBottom: 4, lineHeight: 1.2, whiteSpace: 'normal' }}>
+            Поиск по названию, ФИО владельца, vk_id, ссылке на ВК владельца
           </div>
           <div style={{ position: 'relative' }}>
             <input
@@ -393,6 +442,14 @@ export function BuildsTable(): JSX.Element {
           {renderTable}
         </div>
       </div>
+
+      {editingBuilding && (
+        <BuildEditModal
+          building={editingBuilding}
+          onClose={handleCloseEdit}
+          onSaved={fetchBuildingsInfo}
+        />
+      )}
 
       <Toaster
         position="bottom-left"

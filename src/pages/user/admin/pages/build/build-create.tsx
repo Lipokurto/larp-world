@@ -17,7 +17,7 @@ export function BuildCreate(): JSX.Element {
     locationId: '',
   });
 
-  const { locations, buildings } = useAppSelector((state) => state.appData);
+  const { allLocations, buildings } = useAppSelector((state) => state.appData);
 
   const handleChange = React.useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -94,7 +94,7 @@ export function BuildCreate(): JSX.Element {
           value={buildingData.locationId}
           name='locationId'
           onSelectChange={handleChange}
-          locationsList={locations}
+          locationsList={allLocations}
           isAdmin
         />
 

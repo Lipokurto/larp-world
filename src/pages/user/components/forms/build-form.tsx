@@ -13,6 +13,7 @@ type Props = BuildingsData & {
   vkId: string,
   isLoading: boolean,
   isAdmin?: boolean,
+  onSaved?: () => void,
 }
 
 export function BuildForm(props: Props): JSX.Element {
@@ -23,10 +24,10 @@ export function BuildForm(props: Props): JSX.Element {
     fullName: props.fullName,
     vkLink: props.vkLink,
     name: props.name,
-    type: props.type,
-    locationId: props.locationId,
+    type: props.type?.toString() || '0',
+    locationId: props.locationId?.toString() || '',
   });
-  const { locations, buildings } = useAppSelector((state) => state.appData);
+  const { allLocations, buildings } = useAppSelector((state) => state.appData);
 
   const handleChange = React.useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -48,11 +49,12 @@ export function BuildForm(props: Props): JSX.Element {
       await axios.post(editBuilding, {
         id: props.id,
         name: buildingData.name,
-        building_id: buildings.find(p => p.id.toString() === buildingData.type)?.id,
+        building_id: buildingData.type === '0' ? 0 : buildings.find(p => p.id.toString() === buildingData.type)?.id,
         location_id: buildingData.locationId,
       });
 
       toast.success('Данные успешно обновлены');
+      props.onSaved?.();
     } catch (error) {
       toast.error('Что-то пошло не так');
       }
@@ -68,9 +70,12 @@ export function BuildForm(props: Props): JSX.Element {
       : <div onClick={() => setIsEditing(true)} className={props.isAdmin ? s.buttonAdmin : s.button}>Редактировать</div>;
   }, [isEditing, buildingData]);
 
+  const buildingTypeName = buildings.find(p => p.id.toString() === buildingData.type)?.type || 'Без типа';
+
   const renderTypeOptions = React.useMemo(() => {
     return (
       <>
+        <option value='0'>Без типа</option>
         {buildings.map(p => <option value={p.id} key={p.id}>{p.type}</option>)}
       </>
     )
@@ -116,7 +121,7 @@ export function BuildForm(props: Props): JSX.Element {
 
       <SelectForm
         label='Тип строения'
-        value={buildingData.type}
+        value={isEditing ? buildingData.type : buildingTypeName}
         name='type'
         onSelectChange={handleChange}
         disabled={!isEditing}
@@ -129,7 +134,7 @@ export function BuildForm(props: Props): JSX.Element {
         name='locationId'
         disabled={!isEditing}
         onSelectChange={handleChange}
-        locationsList={locations}
+        locationsList={allLocations}
         isAdmin
       />
     </div>
