@@ -290,6 +290,10 @@ export function UsersTable(props: TableProps): JSX.Element {
     setNameQuery(e.target.value);
   }, []);
 
+  const handleClearSearch = React.useCallback(() => {
+    setNameQuery('');
+  }, []);
+
   const handleReset = React.useCallback(() => {
     setFilterLocation(undefined);
   }, []);
@@ -309,23 +313,49 @@ export function UsersTable(props: TableProps): JSX.Element {
       }}>
         <div style={{ flex: 1, minWidth: 0, width: isNarrow ? '100%' : undefined }}>
           <div style={{ color: '#e2cc96', fontSize: 15, marginBottom: 4 }}>Поиск по ФИО, ссылке ВК или vk id</div>
-          <input
-            name='playerSearch'
-            type='text'
-            value={nameQuery}
-            onChange={handleNameSearch}
-            style={{
-              color: '#efe2c4',
-              backgroundColor: 'rgba(8, 6, 5, 0.92)',
-              width: '100%',
-              height: 32,
-              boxSizing: 'border-box',
-              fontSize: 20,
-              fontFamily: 'Oswald',
-              border: '1px solid rgba(168, 132, 70, 0.85)',
-              padding: '4px 8px',
-            }}
-          />
+          <div style={{ position: 'relative' }}>
+            <input
+              name='playerSearch'
+              type='text'
+              value={nameQuery}
+              onChange={handleNameSearch}
+              style={{
+                color: '#efe2c4',
+                backgroundColor: 'rgba(8, 6, 5, 0.92)',
+                width: '100%',
+                height: 32,
+                boxSizing: 'border-box',
+                fontSize: 20,
+                fontFamily: 'Oswald',
+                border: '1px solid rgba(168, 132, 70, 0.85)',
+                padding: nameQuery ? '4px 32px 4px 8px' : '4px 8px',
+              }}
+            />
+            {nameQuery && (
+              <button
+                type='button'
+                aria-label='Очистить поиск'
+                title='Очистить поиск'
+                onClick={handleClearSearch}
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  right: 0,
+                  width: 32,
+                  height: 32,
+                  padding: 0,
+                  border: 'none',
+                  background: 'transparent',
+                  color: '#e2cc96',
+                  fontSize: 22,
+                  lineHeight: '32px',
+                  cursor: 'pointer',
+                }}
+              >
+                ×
+              </button>
+            )}
+          </div>
         </div>
 
         <div style={{
@@ -370,7 +400,7 @@ export function UsersTable(props: TableProps): JSX.Element {
         </div>
       </div>
     );
-  }, [nameQuery, handleNameSearch, filterLocation, allLocations, handleChangeFilter, handleReset, isFilterActive, tableWidth, isNarrow]);
+  }, [nameQuery, handleNameSearch, handleClearSearch, filterLocation, allLocations, handleChangeFilter, handleReset, isFilterActive, tableWidth, isNarrow]);
 
   return (
     <>
