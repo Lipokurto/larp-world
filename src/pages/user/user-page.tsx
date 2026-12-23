@@ -3,11 +3,11 @@ import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
 import { NavigateFunction, NavLink, useNavigate } from 'react-router-dom';
 
-import { CharForm, PlayerForm, StatusTable } from './components/forms';
 import { info } from '../../api/user';
 import { UserData } from './type';
 import { AdminSelector } from './admin';
 import { CaptainSelector } from './captain';
+import { PlayerCard } from './player-card';
 import exitImage from '../../assets/icons/social/exit.png';
 import { useAppDispatch } from '../../redux/hooks';
 import { logout } from '../../redux/user-slice';
@@ -62,15 +62,6 @@ const handleLogout = React.useCallback(() => {
   navigate('/')
 }, []);
 
-const renderEmptyChar = React.useMemo(() => {
-  return (
-    <div className={s.unknownContainer}>
-      <h3>Персонаж не найден</h3>
-      <div>Чтобы создать персонажа пройдите <NavLink to='/player/registration'>регистрацию</NavLink></div>
-    </div>
-  );
-}, []);
-
 const renderElement = React.useMemo(() => {
   if (userData) {
     if (userData.status === 'ADMIN' || userData.status === 'QUEST') {
@@ -100,37 +91,7 @@ const renderElement = React.useMemo(() => {
     }
 
     return (
-      <div className={s.formContainer}>
-        <PlayerForm
-          vkId={props.vkId}
-          lastName={userData.lastName}
-          firstName={userData.firstName}
-          middleName={userData.middleName}
-          isLoading={isLoading}
-          achivments={userData.achivments}
-          onCallback={fetchPlayerInfo}
-        />
-
-        {userData.locationId.value ? (
-          <CharForm
-            vkId={props.vkId}
-            charName={userData.charName}
-            role={userData.role}
-            locationId={userData.locationId}
-            isLoading={isLoading}
-          />
-        ) : renderEmptyChar}
-
-        <StatusTable
-          vkId={props.vkId}
-          playerRequest={userData.playerRequest}
-          payment={userData.payment}
-          photoCheck={userData.photoCheck}
-          story={userData.story}
-          isLoading={isLoading}
-          status={userData.status}
-        />
-      </div>
+      <PlayerCard userData={userData} />
     )
   }
 

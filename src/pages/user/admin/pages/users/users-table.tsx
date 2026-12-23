@@ -7,7 +7,7 @@ import { HiOutlineChartBar } from 'react-icons/hi';
 
 import { playersTable } from '../../../../../api/user';
 import { renderStatusIcon, renderStatusIconFloat } from '../../../components/ui-kit/status';
-import { renderAchivments, SelectForm } from '../../../components/ui-kit';
+import { renderAchivments, SelectForm, TableLoader } from '../../../components/ui-kit';
 import { getLocationNameById } from '../../../utils/get-location-name-by-id';
 import { useAppSelector } from '../../../../../redux/hooks';
 import filterResetIcon from '../../../../../assets/icons/filter-reset.png';
@@ -144,7 +144,7 @@ function PlayerCard(props: {
           {player.payment || renderStatusIcon(false)}
         </div>
         <div className={s.cardStatus}>
-          <span>История</span>
+          <span>Квента</span>
           {player.story
             ? <a href={player.story} target='_blank' rel='noreferrer'>Откр.</a>
             : renderStatusIcon(false)}
@@ -168,12 +168,14 @@ export function UsersTable(props: TableProps): JSX.Element {
   const [tableWidth, setTableWidth] = React.useState<number | undefined>(undefined);
   const tableBoxRef = React.useRef<HTMLDivElement>(null);
   const [isNarrow, setIsNarrow] = React.useState(() => window.matchMedia('(max-width: 1330px)').matches);
+  const [isLoading, setIsLoading] = React.useState<boolean>(true);
   const [isCreateOpen, setIsCreateOpen] = React.useState<boolean>(false);
   const [isStatsOpen, setIsStatsOpen] = React.useState<boolean>(false);
   const { allLocations } = useAppSelector((state) => state.appData);
 
   const fetchPlayerInfo = React.useCallback(async () => {
     try {
+      setIsLoading(true);
       const response = await axios.get(playersTable);
       const playersDataDTO: PlayersData[] = response.data
         .filter((e: any) => e.status !== 'ADMIN')
@@ -194,6 +196,8 @@ export function UsersTable(props: TableProps): JSX.Element {
       setPlayersData(() => playersDataDTO);
     } catch (err) {
       toast.error('Ошибка при получении данных');
+    } finally {
+      setIsLoading(false);
     }
   }, []);
 
@@ -233,6 +237,10 @@ export function UsersTable(props: TableProps): JSX.Element {
   }, [playersData, filterLocation, nameQuery]);
 
   const renderUsersTable = React.useMemo(() => {
+    if (isLoading && storePlayersData.length === 0) {
+      return <TableLoader />;
+    }
+
     const columns: TableColumn<PlayersData>[] = [
       { name: '', cell: (row: PlayersData) => renderEditButton(row, props.onEdit), width: '44px' },
       { name: 'id', selector: (row: PlayersData) => row.id, width: '110px' },
@@ -245,7 +253,7 @@ export function UsersTable(props: TableProps): JSX.Element {
       { name: 'Заявка', cell: (row: PlayersData) => renderStatusIcon(Boolean(row.request)), width: '50px' },
       { name: 'Фото', cell: (row: PlayersData) => renderStatusIconFloat(row.photo?.toString()), width: '50px' },
       { name: 'Взнос', cell: (row: PlayersData) => row.payment || renderStatusIcon(false), width: '50px' },
-      { name: 'История', cell: (row: PlayersData) => <a href={row.story} target="_blank">{row.story ? 'Откр.' : renderStatusIcon(false)}</a>, width: '50px' },
+      { name: 'Квента', cell: (row: PlayersData) => <a href={row.story} target="_blank">{row.story ? 'Откр.' : renderStatusIcon(false)}</a>, width: '78px' },
     ];
 
     const data: PlayersData[] = playersData.map((p) => ({
@@ -279,7 +287,7 @@ export function UsersTable(props: TableProps): JSX.Element {
     }
 
     return <div>Некого показывать</div>;
-  }, [playersData, storePlayersData, filterLocation, nameQuery, allLocations, isNarrow, props.onEdit]);
+  }, [playersData, storePlayersData, filterLocation, nameQuery, allLocations, isNarrow, isLoading, props.onEdit]);
 
   const handleChangeFilter = React.useCallback((e: any) => {
     const { value } = e.target;

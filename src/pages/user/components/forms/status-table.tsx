@@ -85,7 +85,7 @@ const renderTable = React.useMemo(() => {
       >
         <StatusBar
           status={Boolean(props.story)}
-          label='История'
+          label='Квента'
           storyLink={props.story}
         />
       </Tooltip>
