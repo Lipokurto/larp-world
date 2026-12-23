@@ -3,7 +3,7 @@ import React from 'react';
 import toast, { Toaster } from 'react-hot-toast';
 import DataTable, { TableColumn } from 'react-data-table-component';
 
-import { SelectForm } from '../../../components/ui-kit';
+import { SelectForm, TableLoader } from '../../../components/ui-kit';
 import { getLocationNameById } from '../../../utils/get-location-name-by-id';
 import { buildingsTable } from '../../../../../api/buildings';
 import { useAppSelector } from '../../../../../redux/hooks';
@@ -145,6 +145,7 @@ export function BuildsTable(): JSX.Element {
   const [tableWidth, setTableWidth] = React.useState<number | undefined>(undefined);
   const tableBoxRef = React.useRef<HTMLDivElement>(null);
   const [isNarrow, setIsNarrow] = React.useState(() => window.matchMedia('(max-width: 1330px)').matches);
+  const [isLoading, setIsLoading] = React.useState<boolean>(true);
   const [editingBuilding, setEditingBuilding] = React.useState<BuildingsData | undefined>(undefined);
   const [isCreateOpen, setIsCreateOpen] = React.useState<boolean>(false);
   const { allLocations } = useAppSelector((state) => state.appData);
@@ -161,6 +162,7 @@ export function BuildsTable(): JSX.Element {
 
   const fetchBuildingsInfo = React.useCallback(async () => {
     try {
+      setIsLoading(true);
       const response = await axios.get(buildingsTable);
       const buildingsDataDTO: BuildingsData[] = response.data.map((p: any) => ({
         rowId: p.id,
@@ -177,6 +179,8 @@ export function BuildsTable(): JSX.Element {
       setBuildingsData(buildingsDataDTO);
     } catch (err) {
       toast.error('Ошибка при получении данных');
+    } finally {
+      setIsLoading(false);
     }
   }, []);
 
@@ -222,6 +226,10 @@ export function BuildsTable(): JSX.Element {
   }, []);
 
   const renderTable = React.useMemo(() => {
+    if (isLoading && storeBuildingsData.length === 0) {
+      return <TableLoader />;
+    }
+
     const columns: TableColumn<BuildingsData>[] = [
       { name: '', cell: (row: BuildingsData) => renderEditButton(row, handleEdit), width: '44px' },
       { name: 'id', selector: (row: BuildingsData) => row.id || '-', width: '110px' },
@@ -257,7 +265,7 @@ export function BuildsTable(): JSX.Element {
     }
 
     return <div style={{ color: '#efe2c4', textAlign: 'center' }}>Нечего показывать</div>;
-  }, [buildingsData, allLocations, isNarrow, handleEdit]);
+  }, [buildingsData, storeBuildingsData, allLocations, isNarrow, isLoading, handleEdit]);
 
   const handleChangeLocation = React.useCallback((e: any) => {
     const { value } = e.target;

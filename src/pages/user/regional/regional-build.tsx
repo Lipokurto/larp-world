@@ -8,7 +8,7 @@ import { darkTheme } from '../admin/pages/users/users-table';
 import { getLocationNameById } from '../utils/get-location-name-by-id';
 import { buildingsTable, getBuildingsLimits } from '../../../api/buildings';
 import { BuildingsData } from '../admin/pages/build/builds-table';
-import { Statistic } from '../components/ui-kit';
+import { Statistic, TableLoader } from '../components/ui-kit';
 import { useAppSelector } from '../../../redux/hooks';
 
 import s from './regional-build.module.css';
@@ -193,6 +193,8 @@ export function RegionalBuild(props: Props): JSX.Element {
           </div>
         </div>
       )}
+
+      {!isLoaded && <TableLoader />}
 
       {isLoaded && storeBuildingsData.length === 0 && (
         <div className={s.emptyBlock}>

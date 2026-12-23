@@ -6,7 +6,7 @@ import toast, { Toaster } from 'react-hot-toast';
 import { darkTheme, PlayersData } from '../admin/pages/users/users-table';
 import { renderStatusIcon, renderStatusIconFloat } from '../components/ui-kit/status';
 import { playersTable } from '../../../api/user';
-import { renderAchivments, Statistic } from '../components/ui-kit';
+import { renderAchivments, Statistic, TableLoader } from '../components/ui-kit';
 import { getLocationNameById } from '../utils/get-location-name-by-id';
 import { useAppSelector } from '../../../redux/hooks';
 
@@ -182,11 +182,13 @@ export function RegionalTeam(props: Props): JSX.Element {
 
   return (
     <div className={s.page}>
-      <div className={s.stats}>
-        <Statistic label='Заявки' value={`${requestAmount}/${storePlayersData.length}`} />
-        <Statistic label='Фотодопуск' value={`${photoAmount}/${storePlayersData.length}`} />
-        <Statistic label='Взносы' value={`${paymentAmount}/${storePlayersData.length}`} />
-      </div>
+      {isLoaded && (
+        <div className={s.stats}>
+          <Statistic label='Заявки' value={`${requestAmount}/${storePlayersData.length}`} />
+          <Statistic label='Фотодопуск' value={`${photoAmount}/${storePlayersData.length}`} />
+          <Statistic label='Взносы' value={`${paymentAmount}/${storePlayersData.length}`} />
+        </div>
+      )}
 
       <div
         className={`${s.box} ${isNarrow ? s.boxNarrow : ''}`}
@@ -215,6 +217,8 @@ export function RegionalTeam(props: Props): JSX.Element {
             )}
           </div>
         </div>
+
+        {!isLoaded && <TableLoader />}
 
         {playersData.length > 0 && isNarrow && (
           <div className={s.cards}>

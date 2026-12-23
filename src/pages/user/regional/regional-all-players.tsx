@@ -5,7 +5,7 @@ import toast, { Toaster } from 'react-hot-toast';
 
 import { darkTheme, PlayersData } from '../admin/pages/users/users-table';
 import { playersTable } from '../../../api/user';
-import { renderAchivments } from '../components/ui-kit';
+import { renderAchivments, TableLoader } from '../components/ui-kit';
 import { getLocationNameById } from '../utils/get-location-name-by-id';
 import { useAppSelector } from '../../../redux/hooks';
 
@@ -180,6 +180,8 @@ export function RegionalAllPlayers(): JSX.Element {
             )}
           </div>
         </div>
+
+        {!isLoaded && <TableLoader />}
 
         {playersData.length > 0 && isNarrow && (
           <div className={s.cards}>

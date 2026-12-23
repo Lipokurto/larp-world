@@ -6,7 +6,7 @@ import { NavLink } from 'react-router-dom';
 import { getLocationNameById } from '../utils/get-location-name-by-id';
 import { buildingsTable, getBuildingsLimits } from '../../../api/buildings';
 import { BuildingsData } from '../admin/pages/build/builds-table';
-import { Statistic } from '../components/ui-kit';
+import { Statistic, TableLoader } from '../components/ui-kit';
 import { useAppSelector } from '../../../redux/hooks';
 
 import s from './captain-build.module.css';
@@ -142,6 +142,8 @@ export function CaptainBuild(props: Props): JSX.Element {
           </div>
         </div>
       )}
+
+      {!isLoaded && <TableLoader />}
 
       {isLoaded && buildingsData.length === 0 && (
         <div className={s.emptyBlock}>

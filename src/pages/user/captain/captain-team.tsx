@@ -5,7 +5,7 @@ import Tooltip from 'react-tooltip-lite';
 
 import { PlayersData } from '../admin/pages/users/users-table';
 import { playersTable } from '../../../api/user';
-import { Statistic } from '../components/ui-kit';
+import { Statistic, TableLoader } from '../components/ui-kit';
 import { getLocationNameById } from '../utils/get-location-name-by-id';
 import { useAppSelector } from '../../../redux/hooks';
 import { AchivmentItem } from '../../../redux/app-data-slice';
@@ -168,11 +168,13 @@ export function CaptainTeam(props: Props): JSX.Element {
 
   return (
     <div className={s.page}>
-      <div className={s.stats}>
-        <Statistic label='Заявки' value={`${requestAmount}/${playersData.length}`} />
-        <Statistic label='Фотодопуск' value={`${photoAmount}/${playersData.length}`} />
-        <Statistic label='Взносы' value={`${paymentAmount}/${playersData.length}`} />
-      </div>
+      {isLoaded && (
+        <div className={s.stats}>
+          <Statistic label='Заявки' value={`${requestAmount}/${playersData.length}`} />
+          <Statistic label='Фотодопуск' value={`${photoAmount}/${playersData.length}`} />
+          <Statistic label='Взносы' value={`${paymentAmount}/${playersData.length}`} />
+        </div>
+      )}
 
       <div className={s.search}>
         <div className={s.searchLabel}>Поиск по ФИО или ссылке ВК</div>
@@ -198,6 +200,7 @@ export function CaptainTeam(props: Props): JSX.Element {
         </div>
       </div>
 
+      {!isLoaded && <TableLoader />}
       {isLoaded && playersData.length === 0 && <div className={s.empty}>В команде пока никого нет</div>}
       {isLoaded && playersData.length > 0 && visiblePlayers.length === 0 && <div className={s.empty}>Никого не найдено</div>}
 
