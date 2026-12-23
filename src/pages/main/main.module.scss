@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&display=swap');
+
 .logo {
   position: relative;
   z-index: 4;
@@ -23,13 +25,16 @@
   display: block;
   overflow-x: hidden;
   min-height: 100vh;
+  color: #efe2c4;
+  font-family: 'Cinzel', 'Oswald', serif;
   background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.46) 14%, transparent 26%, transparent 74%, rgba(0, 0, 0, 0.46) 86%, rgba(0, 0, 0, 0.88) 100%),
-    radial-gradient(ellipse at 50% 30%, rgba(90, 12, 10, 0.28), transparent 38%),
-    linear-gradient(180deg, rgba(6, 3, 3, 0.28), rgba(6, 3, 3, 0.08) 46%, rgba(4, 2, 2, 0.42)),
+    radial-gradient(ellipse at 50% 34%, rgba(120, 28, 16, 0.28), transparent 34%),
+    radial-gradient(ellipse at 50% 100%, rgba(70, 16, 10, 0.35), transparent 42%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.58) 16%, transparent 32%, transparent 68%, rgba(0, 0, 0, 0.58) 84%, rgba(0, 0, 0, 0.94) 100%),
+    linear-gradient(180deg, rgba(5, 4, 4, 0.78), rgba(8, 6, 5, 0.42) 40%, rgba(4, 3, 3, 0.82)),
     url('../../assets/background/g_back.png');
-  background-size: auto, auto, auto, 200px 200px;
-  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-size: auto, auto, auto, auto, 240px 240px;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
 }
 
 .hero {
@@ -43,26 +48,32 @@
 
 .frame {
   position: absolute;
-  inset: 16px;
-  border: 1px solid rgba(176, 138, 72, 0.62);
+  inset: 14px;
+  border: 1px solid rgba(196, 158, 86, 0.82);
   box-shadow:
-    inset 0 0 0 1px rgba(28, 14, 10, 0.95),
-    inset 0 0 90px rgba(0, 0, 0, 0.42);
+    inset 0 0 0 3px rgba(8, 6, 5, 0.96),
+    inset 0 0 0 4px rgba(138, 104, 52, 0.62),
+    inset 0 0 0 7px rgba(8, 6, 5, 0.9),
+    inset 0 0 90px rgba(0, 0, 0, 0.58);
   pointer-events: none;
   z-index: 8;
 }
 
 .corner {
   position: absolute;
-  width: 46px;
-  height: 46px;
-  border: 1px solid rgba(206, 168, 92, 0.78);
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(232, 196, 122, 0.95);
+  background:
+    radial-gradient(circle at 35% 30%, #ff8d74, #9d1d18 46%, #3a0a08 78%);
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px rgba(160, 40, 24, 0.35);
 }
 
-.tl { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
-.tr { top: 10px; right: 10px; border-left: 0; border-bottom: 0; }
-.bl { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
-.br { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+.tl { top: -8px; left: -8px; }
+.tr { top: -8px; right: -8px; }
+.bl { bottom: -8px; left: -8px; }
+.br { bottom: -8px; right: -8px; }
 
 .navigation {
   position: relative;
@@ -87,6 +98,31 @@
   margin: 0;
 }
 
+.navigation button {
+  width: 208px;
+  height: 52px;
+  background: url('../../assets/background/d4-nav-plate.svg') center / 100% 100% no-repeat;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.navigation button img {
+  opacity: 0;
+}
+
+.navigation button span {
+  color: #f3e2b8;
+  font-family: 'Cinzel', 'Oswald', serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 2px #000, 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.navigation button:hover {
+  transform: scale(1.03);
+  filter: brightness(1.12) drop-shadow(0 0 10px rgba(214, 122, 48, 0.45));
+}
+
 .mainButton {
   position: relative;
   display: flex;
@@ -97,7 +133,7 @@
   margin: 0;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.3s ease, filter 0.3s ease;
+  transition: transform 0.25s ease, filter 0.25s ease;
 }
 
 .mainButton span {
@@ -110,23 +146,26 @@
   white-space: nowrap;
   color: #f6e6bc;
   position: absolute;
-  top: 48%;
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   text-align: center;
   pointer-events: none;
-  font-size: 16px;
-  letter-spacing: 0.04em;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 0 10px rgba(0, 0, 0, 0.55);
+  font-family: 'Cinzel', 'Oswald', serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 12px rgba(0, 0, 0, 0.65);
 }
 
 .button {
   position: absolute;
   width: 100%;
-  height: auto;
+  height: 100%;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  object-fit: fill;
   z-index: 10;
   pointer-events: none;
 }
@@ -135,15 +174,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 36px;
+  gap: 18px;
   width: 100%;
   padding-top: 14px;
 }
 
 .menuRow .mainButton,
 .menuRow .rulesPanel {
-  flex: 0 0 calc((100% - 72px) / 3);
-  width: calc((100% - 72px) / 3);
+  flex: 0 0 calc((100% - 36px) / 3);
+  width: calc((100% - 36px) / 3);
   min-width: 0;
   box-sizing: border-box;
 }
@@ -153,13 +192,14 @@
 }
 
 .menuRow .mainButton .button {
-  width: 123%;
+  width: 100%;
+  height: 100%;
   pointer-events: auto;
 }
 
 .mainButton:hover {
-  transform: scale(1.04);
-  filter: drop-shadow(0 0 8px rgba(180, 40, 30, 0.45));
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 12px rgba(214, 122, 48, 0.5));
 }
 
 .registerButton {
@@ -174,11 +214,12 @@
 }
 
 .registerButton span {
-  font-size: 21px;
+  font-size: 20px;
+  letter-spacing: 0.08em;
 }
 
 .registerButton:hover {
-  filter: drop-shadow(0 0 12px rgba(255, 64, 40, 0.7));
+  filter: drop-shadow(0 0 16px rgba(220, 72, 36, 0.62));
 }
 
 .subMenuContainer {
@@ -205,8 +246,9 @@
   margin-top: 2px;
   color: #d8c08a;
   text-decoration: none;
-  font-size: 13px;
-  letter-spacing: 0.03em;
+  font-family: 'Cinzel', 'Oswald', serif;
+  font-size: 12px;
+  letter-spacing: 0.04em;
   opacity: 0.9;
 }
 
@@ -327,11 +369,16 @@
   }
 
   .registerButton span {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .rulesPanel {
     width: 100%;
+  }
+
+  .navigation button {
+    width: 188px;
+    height: 48px;
   }
 }
 
@@ -342,16 +389,21 @@
   width: fit-content;
   justify-content: center;
   align-items: center;
-  gap: 12px;
-  margin-top: 2px;
-  padding: 4px 12px;
-  background: rgba(8, 4, 4, 0.45);
-  border: 1px solid rgba(196, 161, 90, 0.32);
+  gap: 14px;
+  margin-top: 4px;
+  padding: 7px 16px;
+  background:
+    linear-gradient(180deg, #2a2420, #12100e);
+  border: 1px solid #b08948;
+  box-shadow:
+    inset 0 0 0 1px rgba(12, 8, 6, 0.95),
+    inset 0 0 0 2px rgba(122, 90, 46, 0.35),
+    0 0 12px rgba(0, 0, 0, 0.35);
 }
 
 .social a,
 .social > * {
-  transition: transform 0.25s ease-out, opacity 0.25s ease-out;
+  transition: transform 0.25s ease-out, opacity 0.25s ease-out, filter 0.25s ease-out;
   transform-origin: center center;
   display: inline-flex;
 }
@@ -363,19 +415,19 @@
 .social a img {
   width: 26px;
   height: 26px;
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.6));
 }
 
 .social a:hover {
   opacity: 1;
   transform: scale(1.12);
+  filter: drop-shadow(0 0 8px rgba(214, 140, 60, 0.55));
 }
 
 .side_panel {
-  border-radius: 12px;
-
-  :global(.react-tooltip-lite) {
-    border-radius: 12px;
-  }
+  border-radius: 0;
+  color: #f0ddb0 !important;
+  border: 1px solid #8d7040;
 }
 
 .rulesPanel {
@@ -386,25 +438,27 @@
   flex: 1 1 0;
   width: auto;
   min-width: 0;
-  min-height: 68px;
+  min-height: 78px;
   box-sizing: border-box;
   margin-top: 0;
-  padding: 14px 10px 10px;
-  background: rgba(16, 8, 8, 0.94);
-  border: 1px solid #b8924e;
+  padding: 16px 10px 10px;
+  background: url('../../assets/background/d4-panel-frame.svg') center / 100% 100% no-repeat;
+  border: 0;
 }
 
 .rulesTitle {
   position: absolute;
-  top: 0;
+  top: 8px;
   left: 50%;
   transform: translate(-50%, -50%);
   padding: 0 10px;
-  background: rgba(16, 8, 8, 0.96);
-  color: #c4a46a;
-  font-size: 15px;
+  background: #141210;
+  color: #e8d09a;
+  font-family: 'Cinzel', 'Oswald', serif;
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   text-align: center;
   white-space: nowrap;
 }
@@ -429,6 +483,7 @@
 
 .ruleLink:hover {
   transform: scale(1.08);
+  filter: drop-shadow(0 0 8px rgba(214, 140, 60, 0.55));
 }
 
 .ruleLinkDisabled {
@@ -442,7 +497,9 @@
   width: 36px;
   height: 36px;
   object-fit: cover;
-  border-radius: 4px;
+  border: 1px solid rgba(176, 138, 72, 0.7);
+  border-radius: 2px;
+  background: #120e0c;
 }
 
 .ruleIconDisabled {
@@ -452,7 +509,13 @@
 
 @media only screen and (max-width: 800px) {
   .menuRow .rulesPanel {
-    width: 82%;
-    min-height: 64px;
+    width: 100%;
+    min-height: 72px;
+  }
+}
+
+@media only screen and (max-height: 820px) and (min-width: 801px) {
+  .menuRow .rulesPanel {
+    min-height: 68px;
   }
 }

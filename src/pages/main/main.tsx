@@ -12,8 +12,8 @@ import { Navigation } from '../../components';
 import commonPdfIcon from './../../assets/icons/social/commonPdfIcon.png';
 import battlePdfIcon from './../../assets/icons/social/battlePdfIcon.png';
 import votePdfIcon from './../../assets/icons/social/votePdfIcon.png';
-import mainButton from '../../assets/background/main_Button.png';
-import registerButton from '../../assets/background/register_button.png';
+import mainButton from '../../assets/background/d4-menu-plate.svg';
+import registerButton from '../../assets/background/d4-register-plate.svg';
 import { RulesPanel } from './rules-panel';
 
 import vkImage from '../../assets/icons/social/vk.png';
@@ -179,7 +179,7 @@ const handleLogin = React.useCallback(async (e: React.MouseEvent) => {
 
   const renderAuthButton = React.useMemo(() => {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', color: '#f0ddb0' }}>
         <div style={{ fontSize: '15px' }}>Авторизация</div>
         <div style={{ marginBottom: 10, fontSize: '15px' }}>через ВК</div>
         <img ref={imgRef} src={vkImage} width={50} onClick={handleLogin} />
@@ -217,7 +217,8 @@ const handleLogin = React.useCallback(async (e: React.MouseEvent) => {
                 <img src={mainButton} className={s.button} alt="" />
                 <Tooltip
                   content={renderAuthButton}
-                  background='wheat'
+                  background='#1a1210'
+                  tipContentClassName={s.side_panel}
                   direction="top"
                   isOpen={isAuthOpen}
                   useHover={false}
