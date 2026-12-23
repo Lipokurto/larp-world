@@ -29,6 +29,31 @@ function photoLabel(value: string): string {
   return 'Нет';
 }
 
+function normalizeSearch(query: string): string {
+  return query
+    .trim()
+    .toLowerCase()
+    .replace(/^(https?:\/\/)+/, '')
+    .replace(/^vk\.com\//, '')
+    .replace(/\/$/, '');
+}
+
+function matchesSearch(player: PlayersData, query: string): boolean {
+  const rawQuery = query.trim().toLowerCase();
+
+  if (!rawQuery) {
+    return true;
+  }
+
+  const normalizedQuery = normalizeSearch(query);
+  const vkLink = (player.vkLink || '').toLowerCase();
+  const screenName = normalizeSearch(vkLink);
+
+  return player.fullName.toLowerCase().includes(rawQuery) ||
+    vkLink.includes(rawQuery) ||
+    screenName.includes(normalizedQuery);
+}
+
 function TeamCard(props: { player: PlayersData }): JSX.Element {
   const [activeAchivment, setActiveAchivment] = React.useState<AchivmentItem | null>(null);
   const { achivments } = useAppSelector((state) => state.appData);
@@ -106,6 +131,7 @@ function TeamCard(props: { player: PlayersData }): JSX.Element {
 
 export function CaptainTeam(props: Props): JSX.Element {
   const [playersData, setPlayersData] = React.useState<PlayersData[]>([]);
+  const [nameQuery, setNameQuery] = React.useState<string>('');
   const [isLoaded, setIsLoaded] = React.useState<boolean>(false);
 
   React.useEffect(() => {
@@ -138,6 +164,7 @@ export function CaptainTeam(props: Props): JSX.Element {
   const requestAmount = playersData.filter((player) => player.request).length;
   const photoAmount = playersData.filter((player) => player.photo?.toString() === '1').length;
   const paymentAmount = playersData.filter((player) => Boolean(player.payment)).length;
+  const visiblePlayers = playersData.filter((player) => matchesSearch(player, nameQuery));
 
   return (
     <div className={s.page}>
@@ -147,10 +174,35 @@ export function CaptainTeam(props: Props): JSX.Element {
         <Statistic label='Взносы' value={`${paymentAmount}/${playersData.length}`} />
       </div>
 
+      <div className={s.search}>
+        <div className={s.searchLabel}>Поиск по ФИО или ссылке ВК</div>
+        <div className={s.searchField}>
+          <input
+            name='playerSearch'
+            type='text'
+            value={nameQuery}
+            onChange={(event) => setNameQuery(event.target.value)}
+            className={nameQuery ? s.searchInputFilled : s.searchInput}
+          />
+          {nameQuery && (
+            <button
+              type='button'
+              aria-label='Очистить поиск'
+              title='Очистить поиск'
+              onClick={() => setNameQuery('')}
+              className={s.searchClear}
+            >
+              ×
+            </button>
+          )}
+        </div>
+      </div>
+
       {isLoaded && playersData.length === 0 && <div className={s.empty}>В команде пока никого нет</div>}
+      {isLoaded && playersData.length > 0 && visiblePlayers.length === 0 && <div className={s.empty}>Никого не найдено</div>}
 
       <div className={s.cards}>
-        {playersData.map((player) => (
+        {visiblePlayers.map((player) => (
           <TeamCard key={player.id} player={player} />
         ))}
       </div>
