@@ -109,20 +109,26 @@ function BuildingCard(props: {
       <div className={s.cardHeader}>
         {renderEditButton(building, props.onEdit)}
         <div className={s.cardName}>{building.name || '—'}</div>
-        <div className={s.cardId}>{building.id || '—'}</div>
       </div>
 
-      {building.vkLink && (
-        <a className={s.cardLink} href={building.vkLink} target='_blank' rel='noreferrer'>{building.vkLink}</a>
-      )}
+      <div className={s.cardBody}>
+        <div className={s.cardSide}>
+          <div className={s.cardLabel}>Тип</div>
+          <div>{building.type || '—'}</div>
+          <div className={s.cardLabel}>Локация</div>
+          <div>{locationName}</div>
+        </div>
 
-      <div className={s.cardMeta}>
-        <div className={s.cardLabel}>Тип</div>
-        <div>{building.type || '—'}</div>
-        <div className={s.cardLabel}>Владелец</div>
-        <div>{building.fullName || '—'}</div>
-        <div className={s.cardLabel}>Локация</div>
-        <div>{locationName}</div>
+        <div className={s.cardDivider} />
+
+        <div className={s.cardSide}>
+          <div className={s.cardLabel}>Владелец:</div>
+          <div>{building.fullName || '—'}</div>
+          {building.vkLink
+            ? <a className={s.cardLink} href={building.vkLink} target='_blank' rel='noreferrer'>{building.vkLink}</a>
+            : <div>—</div>}
+          <div className={s.cardId}>{building.id || '—'}</div>
+        </div>
       </div>
     </article>
   );
@@ -214,17 +220,9 @@ export function BuildsTable(): JSX.Element {
 
   const renderTable = React.useMemo(() => {
     const columns: TableColumn<BuildingsData>[] = [
+      { name: '', cell: (row: BuildingsData) => renderEditButton(row, handleEdit), width: '44px' },
       { name: 'id', selector: (row: BuildingsData) => row.id || '-', width: '110px' },
-      {
-        name: 'Название',
-        cell: (row: BuildingsData) => (
-          <div className={s.nameCell}>
-            {renderEditButton(row, handleEdit)}
-            <span>{row.name || '-'}</span>
-          </div>
-        ),
-        width: '210px',
-      },
+      { name: 'Название', selector: (row: BuildingsData) => row.name || '-', width: '160px' },
       { name: 'Тип', selector: (row: BuildingsData) => row.type || '-', width: '180px' },
       { name: 'Владелец', selector: (row: BuildingsData) => row.fullName || '-', width: '220px' },
       {
