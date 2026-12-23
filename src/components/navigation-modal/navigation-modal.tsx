@@ -3,7 +3,7 @@ import React from 'react';
 import { ModalCloseButton } from '../button/modal-close-button';
 import { List } from '../list/list';
 import { ListItem } from '../navigation/lists/type';
-import { Rules } from '../../pages/main/main';
+import { Rules } from '../../pages/main/type';
 import titleImg from '../../assets/background/modal_title.png';
 import footerImg from '../../assets/background/modal_footer.png';
 

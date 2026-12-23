@@ -7,13 +7,13 @@ import Tooltip from 'react-tooltip-lite';
 
 import { SubMenu } from './sub-menu';
 import { Logo } from '../../components/logo';
-import { Navigation, NavigationModal, useResize } from '../../components';
-import { rules } from '../../components/navigation/lists';
+import { Navigation, useResize } from '../../components';
 
 import commonPdfIcon from './../../assets/icons/social/commonPdfIcon.png';
 import battlePdfIcon from './../../assets/icons/social/battlePdfIcon.png';
 import votePdfIcon from './../../assets/icons/social/votePdfIcon.png';
 import mainButton from '../../assets/background/main_Button.png';
+import { RulesPanel } from './rules-panel';
 
 import vkImage from '../../assets/icons/social/vk.png';
 import staticLogo from '../../assets/logo-2027.png';
@@ -21,22 +21,10 @@ import { getRules, getVideos } from '../../api/materials';
 import { SidePanel } from './side-panel';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { loginFailure, loginStart, loginSuccess } from '../../redux/user-slice';
-import { Link } from './type';
+import { Link, Rules } from './type';
 import { getAuthUrl } from '../user/utils/auth-utils';
 
 import s from './main.module.scss';
-
-type RuleItem = {
-  label: string,
-  link: string,
-  icon: string,
-}
-
-export type Rules = {
-  common: RuleItem,
-  battle: RuleItem,
-  vote: RuleItem,
-}
 
 type Data = {
   type: string,
@@ -45,7 +33,6 @@ type Data = {
 }
 
 export function Main(): JSX.Element {
-  const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const [videoObject, setVideoObject] = React.useState<Link[]>([]);
   const [isVideoLoading, setIsVideoLoading] = React.useState<boolean>(false);
   const [isAuthOpen, setIsAuthOpen] = React.useState<boolean>(false);
@@ -142,10 +129,6 @@ export function Main(): JSX.Element {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleClick = React.useCallback(() => {
-    setIsOpen(true);
-  }, []);
-
   const handleUserCheck = React.useCallback(() => {
     if (isAuthenticated) {
       return navigate('/user');
@@ -177,7 +160,7 @@ const handleLogin = React.useCallback(async (e: React.MouseEvent) => {
   }, [dispatch]);
 
   const renderLogo = React.useMemo(() => {
-    return width < 800 ? <img src={staticLogo} alt='' width={200} style={{ marginLeft:'-100px' }}/> : <Logo />
+    return width < 800 ? <img className={s.staticLogo} src={staticLogo} alt='' width={220} /> : <Logo />
   }, [width]);
 
   const renderVideos = React.useMemo(() => {
@@ -242,11 +225,13 @@ const handleLogin = React.useCallback(async (e: React.MouseEvent) => {
               <img src={mainButton} className={s.button} />
             </NavLink>
 
+            <RulesPanel rulesDTO={rulesDTO} />
+
             <div className={s.social}>
-              <SidePanel rulesDTO={rulesDTO} />
+              <SidePanel />
             </div>
 
-            <NavLink style={{ alignSelf: 'end' }} to='/vk-policy'>Политика конфиденциальности</NavLink>
+            <NavLink className={s.policy} to='/vk-policy'>Политика конфиденциальности</NavLink>
         </div>
 
         <div className={s.logo}>
@@ -255,16 +240,6 @@ const handleLogin = React.useCallback(async (e: React.MouseEvent) => {
 
         {renderVideos}
       </div>
-
-      {isOpen && (
-        <NavigationModal
-          setIsOpen={setIsOpen}
-          list={rules}
-          title='Правила'
-          link='/rules'
-          rulesDTO={rulesDTO}
-        />
-      )}
 
       <Toaster
         position="bottom-left"
