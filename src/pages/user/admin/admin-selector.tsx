@@ -8,6 +8,7 @@ type Props = {
 
 export function AdminSelector(props: Props): JSX.Element {
   const [page, setPage] = React.useState<string>('users');
+  const [usersReset, setUsersReset] = React.useState<number>(0);
 
   const renderPage = React.useMemo(() => {
     if (page === 'rules') {
@@ -28,13 +29,18 @@ export function AdminSelector(props: Props): JSX.Element {
       )
     }
 
-    return <UsersSelector status={props.status} />
-  }, [page, props.status]);
+    return <UsersSelector status={props.status} resetKey={usersReset} />
+  }, [page, props.status, usersReset]);
 
   return (
     <div>
       <div style={{ display: 'flex', justifyContent: 'center' }}>
-        <button onClick={() => setPage('users')} disabled={page === 'users'}>Игроки</button>
+        <button
+          onClick={() => {
+            setPage('users');
+            setUsersReset((value) => value + 1);
+          }}
+        >Игроки</button>
         {props.status === 'ADMIN' && (
           <>
             <button onClick={() => setPage('build')} disabled={page === 'build'}>Строения</button>
