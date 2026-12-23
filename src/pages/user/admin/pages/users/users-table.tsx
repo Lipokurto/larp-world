@@ -5,7 +5,7 @@ import DataTable, { TableColumn } from 'react-data-table-component';
 
 import { playersTable } from '../../../../../api/user';
 import { renderStatusIcon, renderStatusIconFloat } from '../../../components/ui-kit/status';
-import { InputForm, renderAchivments, SelectForm, Statistic } from '../../../components/ui-kit';
+import { renderAchivments, SelectForm, Statistic } from '../../../components/ui-kit';
 import { getLocationNameById } from '../../../utils/get-location-name-by-id';
 import { useAppSelector } from '../../../../../redux/hooks';
 
@@ -49,6 +49,34 @@ type Props = {
   status: string,
 }
 
+function normalizeSearch(query: string): string {
+  return query
+    .trim()
+    .toLowerCase()
+    .replace(/^(https?:\/\/)+/, '')
+    .replace(/^vk\.com\//, '')
+    .replace(/\/$/, '');
+}
+
+function matchesSearch(player: PlayersData, query: string): boolean {
+  const rawQuery = query.trim().toLowerCase();
+
+  if (!rawQuery) {
+    return true;
+  }
+
+  const normalizedQuery = normalizeSearch(query);
+  const vkLink = (player.vkLink || '').toLowerCase();
+  const screenName = normalizeSearch(vkLink);
+  const vkId = String(player.id);
+
+  return player.fullName.toLowerCase().includes(rawQuery) ||
+    vkLink.includes(rawQuery) ||
+    screenName.includes(normalizedQuery) ||
+    vkId === normalizedQuery ||
+    vkId === normalizedQuery.replace(/^id/, '');
+}
+
 export function UsersTable(props: Props): JSX.Element {
   const [filterLocation, setFilterLocation] = React.useState<string | undefined>(undefined);
   const [nameQuery, setNameQuery] = React.useState<string>('');
@@ -86,12 +114,10 @@ export function UsersTable(props: Props): JSX.Element {
   }, []);
 
   React.useEffect(() => {
-    const query = nameQuery.trim().toLowerCase();
     const filteredData = storePlayersData.filter((player) => {
       const matchesLocation = !filterLocation || player.locationId === filterLocation;
-      const matchesName = !query || player.fullName.toLowerCase().includes(query);
 
-      return matchesLocation && matchesName;
+      return matchesLocation && matchesSearch(player, nameQuery);
     });
 
     setPlayersData(filteredData);
@@ -169,13 +195,25 @@ export function UsersTable(props: Props): JSX.Element {
 
   const renderNameSearch = React.useMemo(() => {
     return (
-      <InputForm
-        label='Поиск по ФИО'
-        type='text'
-        name='fullName'
-        value={nameQuery}
-        onChange={handleNameSearch}
-      />
+      <div style={{ width: 'min(720px, 100%)', margin: '4px 0 12px' }}>
+        <div style={{ color: '#e2cc96', fontSize: 15, marginBottom: 4 }}>Поиск по ФИО, ссылке ВК или vk id</div>
+        <input
+          name='playerSearch'
+          type='text'
+          value={nameQuery}
+          onChange={handleNameSearch}
+          style={{
+            color: '#efe2c4',
+            backgroundColor: 'rgba(8, 6, 5, 0.92)',
+            width: '100%',
+            boxSizing: 'border-box',
+            fontSize: 20,
+            fontFamily: 'Oswald',
+            border: '1px solid rgba(168, 132, 70, 0.85)',
+            padding: '4px 8px',
+          }}
+        />
+      </div>
     );
   }, [nameQuery, handleNameSearch]);
 
@@ -222,7 +260,6 @@ export function UsersTable(props: Props): JSX.Element {
         <h3 style={{ color: '#efe2c4' }}>Список всех заявок</h3>
         <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
           {renderFilter}
-          {renderNameSearch}
           {props.status === 'ADMIN' && renderBudgetStatistic}
           {renderRequestStatistic}
           {renderPhotoStatistic}
@@ -230,6 +267,7 @@ export function UsersTable(props: Props): JSX.Element {
           {renderQuestStatistic}
         </div>
 
+        {renderNameSearch}
         {renderUsersTable}
       </div>
 
