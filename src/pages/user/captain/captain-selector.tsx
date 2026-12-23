@@ -5,6 +5,8 @@ import { CaptainTeam } from './captain-team';
 import { CaptainBuild } from './captain-build';
 import { CaptainPlayerCard } from './captain-player-card';
 
+import s from './captain-selector.module.css';
+
 type Props = {
   userData: UserData,
   vkId: string,
@@ -12,15 +14,29 @@ type Props = {
   onCallback: () => void,
 }
 
+const tabs = [
+  { id: 'player', label: 'Игрок' },
+  { id: 'team', label: 'Команда' },
+  { id: 'build', label: 'Строения' },
+];
+
 export function CaptainSelector(props: Props): JSX.Element {
   const [page, setPage] = React.useState<string>('player');
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-      <div>
-        <button onClick={() => setPage('player')} disabled={page === 'player'}>Игрок</button>
-        <button onClick={() => setPage('team')} disabled={page === 'team'}>Команда</button>
-        <button onClick={() => setPage('build')} disabled={page === 'build'}>Строения</button>
+      <div className={s.tabs}>
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            type='button'
+            className={`${s.tab} ${page === tab.id ? s.active : ''}`}
+            aria-pressed={page === tab.id}
+            onClick={() => setPage(tab.id)}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
 
       {page === 'player' && (
