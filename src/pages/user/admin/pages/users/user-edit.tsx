@@ -86,7 +86,7 @@ export function UserEdit(props: Props): JSX.Element {
   const [isModalOpen, setIsModalOpen] = React.useState<boolean>(false);
   const [achivmentId, setAchivmentId] = React.useState<string>('0');
   const [activeAchivment, setActiveAchivment] = React.useState<AchivmentItem | null>(null);
-  const { achivments, locations } = useAppSelector((state) => state.appData);
+  const { achivments, allLocations } = useAppSelector((state) => state.appData);
   const isAdmin = props.status === 'ADMIN';
   const locationName = getLocationNameById(Number(isEditing ? draft?.locationId : userData?.locationId.value));
 
@@ -343,6 +343,59 @@ export function UserEdit(props: Props): JSX.Element {
             </div>
           )}
 
+          {hasChar && !isEditing && (
+            <div className={s.meta}>
+              <div className={s.metaLabel}>Персонаж</div>
+              <div>{userData.charName.value || '—'}</div>
+              <div className={s.metaLabel}>Роль</div>
+              <div>{userData.role.value || '—'}</div>
+              <div className={s.metaLabel}>Локация</div>
+              <div>{locationName}</div>
+            </div>
+          )}
+
+          {hasChar && isEditing && (
+            <div className={s.fields}>
+              <InputForm
+                label='Персонаж'
+                type='text'
+                name='charName'
+                value={draft.charName}
+                onChange={handleDraftChange}
+                error={errors.charName}
+                wide
+              />
+              <InputForm
+                label='Роль'
+                type='text'
+                name='role'
+                value={draft.role}
+                onChange={handleDraftChange}
+                error={errors.role}
+                wide
+              />
+              <SelectForm
+                label='Локация'
+                name='locationId'
+                value={draft.locationId}
+                onSelectChange={handleDraftChange}
+                locationsList={allLocations}
+                isAdmin={isAdmin}
+                wide
+              />
+            </div>
+          )}
+
+          {!hasChar && (
+            <button
+              type='button'
+              className={`${s.action} ${s.addChar}`}
+              onClick={() => setIsModalOpen(true)}
+            >
+              Добавить персонажа
+            </button>
+          )}
+
           <div className={s.achievements}>
             <div className={s.sectionLabel}>Достижения</div>
             {currentAchivments.length === 0 && <div className={s.muted}>Нет</div>}
@@ -406,61 +459,8 @@ export function UserEdit(props: Props): JSX.Element {
 
         <section className={s.card}>
           <div className={s.header}>
-            <div className={s.title}>Персонаж и участие</div>
+            <div className={s.title}>Участие</div>
           </div>
-
-          {hasChar && !isEditing && (
-            <div className={s.meta}>
-              <div className={s.metaLabel}>Персонаж</div>
-              <div>{userData.charName.value || '—'}</div>
-              <div className={s.metaLabel}>Роль</div>
-              <div>{userData.role.value || '—'}</div>
-              <div className={s.metaLabel}>Локация</div>
-              <div>{locationName}</div>
-            </div>
-          )}
-
-          {hasChar && isEditing && (
-            <div className={s.fields}>
-              <InputForm
-                label='Персонаж'
-                type='text'
-                name='charName'
-                value={draft.charName}
-                onChange={handleDraftChange}
-                error={errors.charName}
-                wide
-              />
-              <InputForm
-                label='Роль'
-                type='text'
-                name='role'
-                value={draft.role}
-                onChange={handleDraftChange}
-                error={errors.role}
-                wide
-              />
-              <SelectForm
-                label='Локация'
-                name='locationId'
-                value={draft.locationId}
-                onSelectChange={handleDraftChange}
-                locationsList={locations}
-                isAdmin={isAdmin}
-                wide
-              />
-            </div>
-          )}
-
-          {!hasChar && (
-            <button
-              type='button'
-              className={s.action}
-              onClick={() => setIsModalOpen(true)}
-            >
-              Добавить персонажа
-            </button>
-          )}
 
           {!isEditing && (
             <div className={s.marks}>
@@ -477,7 +477,13 @@ export function UserEdit(props: Props): JSX.Element {
                 <strong>{userData.payment?.toString() || 'Нет'}</strong>
               </div>
               <div className={s.mark}>
-                <span>История</span>
+                <Tooltip
+                  content='Краткая биография персонажа до начала мероприятия'
+                  background='black'
+                  direction='top'
+                >
+                  <span className={s.hint}>Квента</span>
+                </Tooltip>
                 {userData.story
                   ? <a href={userData.story} target='_blank' rel='noreferrer'>Открыть</a>
                   : <strong>Нет</strong>}
@@ -515,14 +521,22 @@ export function UserEdit(props: Props): JSX.Element {
                 isFloat
                 wide
               />
-              <InputForm
-                label='История'
-                type='text'
-                name='story'
-                value={draft.story}
-                onChange={handleDraftChange}
-                wide
-              />
+              <Tooltip
+                content='Краткая биография персонажа до начала мероприятия'
+                background='black'
+                direction='top'
+              >
+                <div>
+                  <InputForm
+                    label='Квента'
+                    type='text'
+                    name='story'
+                    value={draft.story}
+                    onChange={handleDraftChange}
+                    wide
+                  />
+                </div>
+              </Tooltip>
             </div>
           )}
         </section>

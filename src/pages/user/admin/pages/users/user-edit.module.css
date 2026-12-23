@@ -82,8 +82,16 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(168, 132, 70, 0.35);
+}
+
+.hint {
+  color: #e2cc96;
+  border-bottom: 1px dotted rgba(226, 204, 150, 0.8);
+  cursor: help;
+}
+
+.addChar {
+  margin-top: 16px;
 }
 
 .mark {
