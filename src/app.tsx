@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 
 import { Navigation } from './components/navigation';
 import { Main } from './pages/main/main';
@@ -37,16 +37,17 @@ import { AuthCallback } from './pages/main/AuthCallback';
 
 import s from './app.module.css';
 
-export default function App(): JSX.Element {
+function AppContent(): JSX.Element {
   const { user } = useAppSelector((state) => state.user);
+  const location = useLocation();
+  const isMain = location.pathname === '/';
 
   return (
-    <BrowserRouter>
-      <div className={s.app}>
-        <meta name="viewport" content="width=device-width, user-scalable=no" />
-        <Navigation />
+    <div className={s.app}>
+      <meta name="viewport" content="width=device-width, user-scalable=no" />
+      {!isMain && <Navigation />}
 
-        <Routes>
+      <Routes>
         <Route path="/auth/callback" element={<AuthCallback />} />
           <Route path='/' element={<Main />} />
           <Route path='/rules/general' element={<General />} />
@@ -84,8 +85,15 @@ export default function App(): JSX.Element {
           <Route path='/more' element={<More />} />
           <Route path='/vk-policy' element={<Conf />} />
           <Route path='/user' element={user?.id ? <UserPage vkId={user?.id}/> : <UserEmptyPage />} />
-        </Routes>
-      </div>
+      </Routes>
+    </div>
+  );
+}
+
+export default function App(): JSX.Element {
+  return (
+    <BrowserRouter>
+      <AppContent />
     </BrowserRouter>
   );
 }

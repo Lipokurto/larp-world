@@ -7,35 +7,22 @@ import Tooltip from 'react-tooltip-lite';
 
 import { SubMenu } from './sub-menu';
 import { Logo } from '../../components/logo';
-import { NavigationModal, useResize } from '../../components';
-import { rules } from '../../components/navigation/lists';
+import { Navigation } from '../../components';
 
 import commonPdfIcon from './../../assets/icons/social/commonPdfIcon.png';
 import battlePdfIcon from './../../assets/icons/social/battlePdfIcon.png';
 import votePdfIcon from './../../assets/icons/social/votePdfIcon.png';
+import { RulesPanel } from './rules-panel';
 
 import vkImage from '../../assets/icons/social/vk.png';
-import staticLogo from '../../assets/logo-2027.png';
 import { getRules, getVideos } from '../../api/materials';
 import { SidePanel } from './side-panel';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { loginFailure, loginStart, loginSuccess } from '../../redux/user-slice';
-import { Link } from './type';
+import { loginFailure, loginStart } from '../../redux/user-slice';
+import { Link, Rules } from './type';
 import { getAuthUrl } from '../user/utils/auth-utils';
 
 import s from './main.module.scss';
-
-type RuleItem = {
-  label: string,
-  link: string,
-  icon: string,
-}
-
-export type Rules = {
-  common: RuleItem,
-  battle: RuleItem,
-  vote: RuleItem,
-}
 
 type Data = {
   type: string,
@@ -44,7 +31,6 @@ type Data = {
 }
 
 export function Main(): JSX.Element {
-  const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const [videoObject, setVideoObject] = React.useState<Link[]>([]);
   const [isVideoLoading, setIsVideoLoading] = React.useState<boolean>(false);
   const [isAuthOpen, setIsAuthOpen] = React.useState<boolean>(false);
@@ -70,8 +56,6 @@ export function Main(): JSX.Element {
       icon: '',
     },
   });
-
-  const { width } = useResize();
 
   React.useEffect(() => {
     const fetchPlayerInfo = async () => {
@@ -141,10 +125,6 @@ export function Main(): JSX.Element {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleClick = React.useCallback(() => {
-    setIsOpen(true);
-  }, []);
-
   const handleUserCheck = React.useCallback(() => {
     if (isAuthenticated) {
       return navigate('/user');
@@ -155,32 +135,28 @@ export function Main(): JSX.Element {
     }
 
     return setIsAuthOpen(false);
-  }, []);
+  }, [isAuthenticated, isAuthOpen, navigate]);
 
-const handleLogin = React.useCallback(async (e: React.MouseEvent) => {
-  e.nativeEvent.stopImmediatePropagation();
+  const handleLogin = React.useCallback(async (e: React.MouseEvent) => {
+    e.nativeEvent.stopImmediatePropagation();
 
     try {
       dispatch(loginStart());
 
       const clientId = process.env.REACT_APP_VK_ID;
       const redirectUri = `${window.location.origin}/auth/callback`;
-      const scope = 'offline'; // Укажите нужные права доступа
+      const scope = 'offline';
 
       const authUrl = await getAuthUrl(clientId, redirectUri, scope);
-      window.location.href = authUrl; // Перенаправляем пользователя
+      window.location.href = authUrl;
     } catch (error: any) {
       dispatch(loginFailure(error.message));
       toast.error('Ошибка авторизации');
     }
   }, [dispatch]);
 
-  const renderLogo = React.useMemo(() => {
-    return width < 800 ? <img src={staticLogo} alt='' width={200} style={{ marginLeft:'-100px' }}/> : <Logo />
-  }, [width]);
-
   const renderVideos = React.useMemo(() => {
-    if (isVideoLoading) {
+    if (isVideoLoading || videoObject.length === 0) {
       return null;
     }
 
@@ -201,61 +177,63 @@ const handleLogin = React.useCallback(async (e: React.MouseEvent) => {
 
   const renderAuthButton = React.useMemo(() => {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', color: '#f0ddb0' }}>
         <div style={{ fontSize: '15px' }}>Авторизация</div>
         <div style={{ marginBottom: 10, fontSize: '15px' }}>через ВК</div>
-        <img ref={imgRef} src={vkImage} width={50} onClick={handleLogin} />
+        <img ref={imgRef} src={vkImage} width={50} onClick={handleLogin} alt="" />
       </div>
     )
-  }, [imgRef]);
+  }, [handleLogin]);
 
   return (
     <>
       <div className={s.container} style={{ opacity: isAuthOpen ? 0.8 : 1 }}>
-        <div className={s.buttons}>
-            <NavLink className={s.mainButton} to='/player/registration'>Регистрация на игру</NavLink>
-
-            <div ref={tooltipRef} className={s.secondButton}>
-              <Tooltip
-                content={renderAuthButton}
-                background='wheat'
-                direction="left"
-                isOpen={isAuthOpen}
-                useHover={false}
-                tipContentHover={false}
-                className={s.tooltip}
-              >
-                <div onClick={handleUserCheck}>Личный кабинет</div>
-              </Tooltip>
-            </div>
-
-            <a className={s.secondButton} onClick={() => handleClick()}>Правила</a>
-
-            <NavLink className={s.secondButton} to='/about'>О мероприятии</NavLink>
-
-            <NavLink style={{ alignSelf: 'end' }} to='/vk-policy'>Политика конфиденциальности</NavLink>
-        </div>
-
-        <div className={s.logo}>
-          <div className={s.social}>
-            <SidePanel rulesDTO={rulesDTO} />
+        <div className={s.hero}>
+          <div className={s.navigation}>
+            <Navigation />
           </div>
 
-          {renderLogo}
+          <div className={s.logo}>
+            <Logo />
+          </div>
+
+          <div className={s.buttons}>
+            <NavLink className={`${s.mainButton} ${s.registerButton}`} to='/player/registration'>
+              <span>Регистрация на игру</span>
+            </NavLink>
+
+            <div className={s.menuRow}>
+              <div ref={tooltipRef} className={s.mainButton} onClick={handleUserCheck}>
+                <Tooltip
+                  content={renderAuthButton}
+                  background='#1a1210'
+                  tipContentClassName={s.side_panel}
+                  direction="top"
+                  isOpen={isAuthOpen}
+                  useHover={false}
+                  tipContentHover={false}
+                >
+                  <span>Личный кабинет</span>
+                </Tooltip>
+              </div>
+
+              <RulesPanel rulesDTO={rulesDTO} />
+
+              <NavLink className={s.mainButton} to='/about'>
+                <span>О мероприятии</span>
+              </NavLink>
+            </div>
+
+            <div className={s.social}>
+              <SidePanel />
+            </div>
+
+            <NavLink className={s.policy} to='/vk-policy'>Политика конфиденциальности</NavLink>
+          </div>
         </div>
 
         {renderVideos}
       </div>
-
-      {isOpen && (
-        <NavigationModal
-          setIsOpen={setIsOpen}
-          list={rules}
-          title='Правила'
-          link='/rules'
-          rulesDTO={rulesDTO}
-        />
-      )}
 
       <Toaster
         position="bottom-left"

@@ -4,7 +4,7 @@ import { RiCloseLine } from 'react-icons/ri';
 import { NavButton } from '../button/nav-button';
 import { List } from '../list/list';
 import { ListItem } from '../navigation/lists/type';
-import { Rules } from '../../pages/main/main';
+import { Rules } from '../../pages/main/type';
 
 import s from './navigation-modal.module.css';
 
