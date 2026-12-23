@@ -16,7 +16,7 @@ export function SidePanel(): JSX.Element {
         tipContentClassName={s.side_panel}
       >
         <a href='https://vk.com/larpdarkage' target='_blank' rel="noreferrer">
-          <img src={vkImage} alt="" width={30} />
+          <img src={vkImage} alt="" width={32} height={32} />
         </a>
       </Tooltip>
 
@@ -27,7 +27,7 @@ export function SidePanel(): JSX.Element {
         tipContentClassName={s.side_panel}
       >
         <a href='https://apps.rustore.ru/app/com.darkapk03' target='_blank' rel="noreferrer">
-          <img src={ruStore} alt="" width={30} />
+          <img src={ruStore} alt="" width={32} height={32} />
         </a>
       </Tooltip>
 
@@ -38,7 +38,7 @@ export function SidePanel(): JSX.Element {
         tipContentClassName={s.side_panel}
       >
         <a href='https://docs.google.com/spreadsheets/d/10qtHRKDqcJN79-8Ef9Kjys25EFVoEp_bvDABDTudrRA/edit?usp=sharing' target='_blank' rel="noreferrer">
-          <img src={excelIcon} alt="" width={30} />
+          <img src={excelIcon} alt="" width={32} height={32} />
         </a>
       </Tooltip>
     </>
