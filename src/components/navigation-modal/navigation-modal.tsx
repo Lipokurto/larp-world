@@ -1,10 +1,11 @@
 import React from 'react';
-import { RiCloseLine } from 'react-icons/ri';
 
-import { NavButton } from '../button/nav-button';
+import { ModalCloseButton } from '../button/modal-close-button';
 import { List } from '../list/list';
 import { ListItem } from '../navigation/lists/type';
 import { Rules } from '../../pages/main/main';
+import titleImg from '../../assets/background/modal_title.png';
+import footerImg from '../../assets/background/modal_footer.png';
 
 import s from './navigation-modal.module.css';
 
@@ -34,6 +35,7 @@ export function NavigationModal({ title, list, setIsOpen, link, rulesDTO }: Prop
         <div className={s.modal}>
           <div className={s.modalHeader}>
             <h5 className={s.heading}>{title}</h5>
+            <img src={titleImg} width={480} className={s.titleImg}/>
           </div>
 
           {title === 'Правила' && rulesDTO && (
@@ -45,10 +47,6 @@ export function NavigationModal({ title, list, setIsOpen, link, rulesDTO }: Prop
             </div>
           )}
 
-          <button className={s.closeBtn} onClick={handleClose}>
-            <RiCloseLine style={{ marginBottom: '-3px' }} />
-          </button>
-
           <div className={s.modalContent}>
             <List
               setIsOpen={setIsOpen}
@@ -58,7 +56,8 @@ export function NavigationModal({ title, list, setIsOpen, link, rulesDTO }: Prop
           </div>
 
           <div className={s.actionsContainer}>
-            <NavButton text='Закрыть' onclick={handleClose} />
+            <ModalCloseButton text='Закрыть' onclick={handleClose} />
+            <img src={footerImg} width={380} className={s.footerImg}/>
           </div>
         </div>
       </div>

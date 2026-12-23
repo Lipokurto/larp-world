@@ -1,0 +1,42 @@
+.container {
+  position: relative;
+  font-family: inherit;
+  align-items: center;
+  justify-content: center;
+
+  /* центрирование кнопки по центру родителя */
+  margin: -30px auto -18px;
+
+  /* убираем стандартные стили кнопки */
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+
+  /* плавное увеличение */
+  transition: transform 0.2s ease;
+}
+
+.container:hover {
+  transform: scale(1.05);
+}
+
+.navImg {
+  display: block;
+  width: 175px;
+  height: 100px;
+}
+
+/* текст поверх картинки по центру */
+.container span {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+
+  color: rgb(255, 255, 255);
+  font-size: 20px;
+  white-space: nowrap;
+  pointer-events: none;
+}

@@ -11,6 +11,53 @@
   overflow-y: hidden;
 }
 
+.navigation {
+  position: relative;
+  z-index: 30;
+}
+
+.mainButton {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 224px;
+  height: 54px; /* подберите под высоту картинки, если нужно */
+  margin: 0 auto; /* центрирование относительно родителя */
+  cursor: pointer;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.mainButton span {
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  white-space: nowrap;
+  color: wheat;
+  position: absolute;
+  top: 0;
+  left: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.button {
+  position: absolute;
+  width: 300px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.mainButton:hover {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 2px rgb(0, 0, 0)) drop-shadow(0 0 5px rgb(0, 0, 0));
+}
+
 .subMenuContainer {
   display: flex;
   flex-direction: column;
@@ -23,13 +70,14 @@
   display: flex;
   left: 50%;
   right: 50%;
-  top: 650px;
+  top: 600px;
   margin-left: -115px;
   width: 200px;
   color: black;
   flex-direction: column;
   text-align: center;
   z-index: 16;
+  gap: 10px;
 }
 
 .darkBG {
@@ -67,30 +115,30 @@
   }
 }
 
-.mainButton, .secondButton {
-  font-family: 'Oswald';
-  color: rgb(255, 255, 255);
-  flex-direction: column;
-  font-size: 20px;
-  padding: 10px;
+// .mainButton, .secondButton {
+//   font-family: 'Oswald';
+//   color: rgb(255, 255, 255);
+//   flex-direction: column;
+//   font-size: 20px;
+//   padding: 10px;
 
-  background-color: black;
-  text-decoration-line: none;
-  cursor: pointer;
+//   background-color: black;
+//   text-decoration-line: none;
+//   cursor: pointer;
 
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to left, wheat, #000000, wheat);
-  box-shadow: 0 0 20px black;
+//   border: 2px solid;
+//   border-image-slice: 1;
+//   border-image-source:  linear-gradient(to left, wheat, #000000, wheat);
+//   box-shadow: 0 0 20px black;
 
-  transition: all 0.25s ease;
-}
+//   transition: all 0.25s ease;
+// }
 
-.mainButton {
-  margin-bottom: 10px;
-  width: 200px;
-  font-size: 20px;
-}
+// .mainButton {
+//   margin-bottom: 10px;
+//   width: 200px;
+//   font-size: 20px;
+// }
 
 .secondButton {
   margin: 0 10px 5px 10px;
@@ -98,21 +146,20 @@
   font-size: 16px;
 }
 
-.mainButton:hover, .secondButton:hover {
-  transform: scale(1.1);
-  box-shadow: 0 0 10px red;
-}
+// .mainButton:hover, .secondButton:hover {
+//   transform: scale(1.1);
+//   box-shadow: 0 0 10px red;
+// }
 
 .social {
   z-index: 20;
   display: flex;
-  position: absolute;
-  left: 50%;
+  position: relative;
+  width: fit-content;
+  left: 55%;
   transform: translateX(-50%);
-  /* чтобы кнопки не прилипали к краям и ровно стояли в ряд */
-  align-items: center;
   background-color: black;
-  backdrop-filter: blur(10px);
+  border-radius: 20px;
 }
 
 /* ВАЖНО: анимируем и <a>, и обёртку тултипа,

@@ -7,12 +7,13 @@ import Tooltip from 'react-tooltip-lite';
 
 import { SubMenu } from './sub-menu';
 import { Logo } from '../../components/logo';
-import { NavigationModal, useResize } from '../../components';
+import { Navigation, NavigationModal, useResize } from '../../components';
 import { rules } from '../../components/navigation/lists';
 
 import commonPdfIcon from './../../assets/icons/social/commonPdfIcon.png';
 import battlePdfIcon from './../../assets/icons/social/battlePdfIcon.png';
 import votePdfIcon from './../../assets/icons/social/votePdfIcon.png';
+import mainButton from '../../assets/background/main_Button.png';
 
 import vkImage from '../../assets/icons/social/vk.png';
 import staticLogo from '../../assets/logo-2027.png';
@@ -212,10 +213,17 @@ const handleLogin = React.useCallback(async (e: React.MouseEvent) => {
   return (
     <>
       <div className={s.container} style={{ opacity: isAuthOpen ? 0.8 : 1 }}>
-        <div className={s.buttons}>
-            <NavLink className={s.mainButton} to='/player/registration'>Регистрация на игру</NavLink>
+        <div className={s.navigation}>
+          <Navigation />
+        </div>
 
-            <div ref={tooltipRef} className={s.secondButton}>
+        <div className={s.buttons}>
+          <NavLink className={s.mainButton} to='/player/registration'>
+            <span>Регистрация на игру</span>
+            <img src={mainButton} className={s.button} />
+          </NavLink>
+
+            <div ref={tooltipRef} className={s.mainButton} onClick={handleUserCheck} >
               <Tooltip
                 content={renderAuthButton}
                 background='wheat'
@@ -223,24 +231,25 @@ const handleLogin = React.useCallback(async (e: React.MouseEvent) => {
                 isOpen={isAuthOpen}
                 useHover={false}
                 tipContentHover={false}
-                className={s.tooltip}
               >
-                <div onClick={handleUserCheck}>Личный кабинет</div>
+                <span >Личный кабинет</span>
+                <img src={mainButton} className={s.button} />
               </Tooltip>
             </div>
 
-            <a className={s.secondButton} onClick={() => handleClick()}>Правила</a>
+            <NavLink className={s.mainButton} to='/about'>
+              <span>О мероприятии</span>
+              <img src={mainButton} className={s.button} />
+            </NavLink>
 
-            <NavLink className={s.secondButton} to='/about'>О мероприятии</NavLink>
+            <div className={s.social}>
+              <SidePanel rulesDTO={rulesDTO} />
+            </div>
 
             <NavLink style={{ alignSelf: 'end' }} to='/vk-policy'>Политика конфиденциальности</NavLink>
         </div>
 
         <div className={s.logo}>
-          <div className={s.social}>
-            <SidePanel rulesDTO={rulesDTO} />
-          </div>
-
           {renderLogo}
         </div>
 
