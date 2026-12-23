@@ -8,7 +8,7 @@
   justify-content: center;
   flex: 0 0 auto;
   min-height: 0;
-  margin: 10px 0 0;
+  margin: -34px 0 -20px;
   height: auto;
   padding: 0;
   overflow: visible;
@@ -29,7 +29,7 @@
   font-family: 'Cinzel', 'Oswald', serif;
   background-color: #140a08;
   background-image:
-    radial-gradient(ellipse 78% 62% at 50% 32%, rgba(128, 38, 22, 0.62), rgba(62, 20, 14, 0.34) 46%, transparent 74%),
+    radial-gradient(ellipse 78% 62% at 50% 32%, rgba(92, 30, 20, 0.46), rgba(48, 18, 14, 0.26) 46%, transparent 74%),
     radial-gradient(ellipse at 50% 50%, transparent 38%, rgba(4, 2, 2, 0.55) 100%),
     linear-gradient(90deg, rgba(0, 0, 0, 0.42), transparent 22%, transparent 78%, rgba(0, 0, 0, 0.42)),
     url('../../assets/background/g_back.png');
@@ -220,7 +220,7 @@
   flex-direction: column;
   align-items: center;
   width: min(640px, calc(100% - 64px));
-  margin: 16px 0 22px;
+  margin: 32px 0 18px;
   text-align: center;
   gap: 8px;
 }
@@ -257,7 +257,8 @@
   }
 
   .logo {
-    margin-top: 8px;
+    margin-top: -28px;
+    margin-bottom: -22px;
     justify-content: center;
     padding-top: 0;
     padding-bottom: 0;
@@ -266,7 +267,7 @@
   .buttons {
     width: min(580px, calc(100% - 48px));
     margin-top: 22px;
-    margin-bottom: 16px;
+    margin-bottom: 6px;
     gap: 8px;
   }
 
@@ -306,14 +307,14 @@
   .logo {
     flex: 0 0 auto;
     height: auto;
-    margin-top: 8px;
+    margin-top: -8px;
     padding: 0;
     justify-content: flex-start;
   }
 
   .buttons {
     width: min(360px, calc(100% - 32px));
-    margin: 14px auto 0;
+    margin: 28px auto 0;
   }
 
   .menuRow {
