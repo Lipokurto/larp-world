@@ -17,7 +17,7 @@ import bar3Size from '../../../assets/simple/bar3Size.png';
 
 import { RoofCalc } from './roof-calc';
 import { calcRoofCounts } from './roof-counts';
-import { ItemModal } from '../../../components';
+import { Chapter, ItemModal } from '../../../components';
 import { RoofCounts } from './types';
 import { CalcCountImage } from './calc-count-image';
 
@@ -172,7 +172,7 @@ export function HouseCalc(): JSX.Element {
         </div>
 
         <div className={s.itemModalContainer}>
-          <div style={{ fontSize: '20px', fontWeight: 'bold', color: 'wheat', margin: '10px' }}>Стены</div>
+          <div style={{ fontSize: '20px', fontWeight: 'bold', color: '#e2cc96', margin: '10px' }}>Стены</div>
           <img src={wallSize} alt='' />
           <div>{`Количество: ${wallsCount}`}</div>
           <div>{`Стоимость стен: ${wallsFinalPrice.toFixed(2)}`}</div>
@@ -181,7 +181,7 @@ export function HouseCalc(): JSX.Element {
         {hasRoof && (
           <>
             <div className={s.itemModalContainer}>
-              <div style={{ fontSize: '20px', fontWeight: 'bold', color: 'wheat', margin: '10px' }}>Крыша</div>
+              <div style={{ fontSize: '20px', fontWeight: 'bold', color: '#e2cc96', margin: '10px' }}>Крыша</div>
                 <CalcCountImage sourceImg={roof1Size} count={roofCounts.roof1} />
 
                 <CalcCountImage sourceImg={roof2Size} count={roofCounts.roof2} />
@@ -242,7 +242,7 @@ export function HouseCalc(): JSX.Element {
     return (
       <div className={s.finalContainer}>
         <div style={{ fontSize: '15px', fontWeight: 'bold' }}>Общая стоимость леса</div>
-        <div style={{ fontSize: '20px', color: 'wheat', fontWeight: 'bold', marginTop: '10px' }}>{globalPrice}</div>
+        <div style={{ fontSize: '20px', color: '#e2cc96', fontWeight: 'bold', marginTop: '10px' }}>{globalPrice}</div>
         <button className={s.resultButton} onClick={handleClick}>Показать расчеты</button>
       </div>
     )
@@ -251,6 +251,7 @@ export function HouseCalc(): JSX.Element {
   return (
     <>
       <div className={s.container}>
+        <Chapter chapter='Мое строение' />
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           {renderGlobalPrice}

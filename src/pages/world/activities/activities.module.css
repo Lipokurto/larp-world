@@ -1,7 +1,7 @@
 .container {
   display: flex;
   width: 75%;
-  color: white;
+  color: #efe2c4;
   flex-direction: column;
   text-align: center;
   padding: 20px 20px 20px 20px;
@@ -15,6 +15,13 @@
   margin-left: 10px;
   justify-content: center;
   align-items: center;
+}
+
+.intro {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
 }
 
 .text {

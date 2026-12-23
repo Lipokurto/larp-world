@@ -1,7 +1,7 @@
 .container {
   display: flex;
   width: 50%;
-  color: white;
+  color: #efe2c4;
   flex-direction: column;
   text-align: center;
   padding: 20px 20px 20px 20px;
@@ -12,10 +12,8 @@
   display: block;
   width: fit-content;
   padding: 20px 20px 20px 20px;
-  border-left: 2px solid;
-  border-right: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to top, #000000, wheat, #000000);
+  border-left: 1px solid rgba(168, 132, 70, 0.45);
+  border-right: 1px solid rgba(168, 132, 70, 0.45);
 }
 
 .text {

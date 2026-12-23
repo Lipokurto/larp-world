@@ -1,21 +1,25 @@
 .container {
   display: flex;
   align-items: center;
-  color: white;
+  color: #efe2c4;
   flex-direction: column;
   text-align: center;
-  padding: 20px 20px 20px 20px;
+  padding: 8px 12px 24px;
+  box-sizing: border-box;
+  width: 100%;
   margin: 0 auto 0 auto;
 }
 
 .container button {
   width: fit-content;
   font-family: 'Oswald';
-  background-color: black;
-  color: wheat;
+  background: linear-gradient(180deg, #d2b06a, #b8904c);
+  color: #24180e;
+  border: 1px solid #e0c48a;
+  cursor: pointer;
 }
 
 .container button:hover {
-  background-color: rgb(83, 83, 83);
-  color: wheat;
+  background: linear-gradient(180deg, #e0c48a, #c49a55);
+  color: #24180e;
 }

@@ -1,7 +1,5 @@
 .statContainer {
-  border-bottom: 2px solid;
-  border-image-slice: 1;
-  border-image-source: repeating-linear-gradient(to right, #000000, wheat, #000000);
+  border-bottom: 1px solid rgba(168, 132, 70, 0.45);
   cursor: pointer;
   padding-bottom: 10px;
 }

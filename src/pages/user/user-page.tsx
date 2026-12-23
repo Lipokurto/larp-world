@@ -12,6 +12,7 @@ import exitImage from '../../assets/icons/social/exit.png';
 import { useAppDispatch } from '../../redux/hooks';
 import { logout } from '../../redux/user-slice';
 import { RegionalSelector } from './regional';
+import { Chapter } from '../../components';
 
 import s from './user.module.scss';
 
@@ -143,6 +144,7 @@ const renderElement = React.useMemo(() => {
 
   return (
   <>
+    <Chapter chapter='Личный кабинет' />
     <div className={s.loginContainer}>
       <img src={exitImage} width={30} onClick={handleLogout} />
     </div>

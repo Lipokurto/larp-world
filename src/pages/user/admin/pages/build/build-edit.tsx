@@ -73,7 +73,7 @@ const renderData = React.useMemo(() => {
   return (
     <>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <h3 style={{ color: 'white' }}>Редактировать строение</h3>
+        <h3 style={{ color: '#efe2c4' }}>Редактировать строение</h3>
         <InputForm
           label='Ссылка на страницу ВК хозяина постройки'
           type='text'

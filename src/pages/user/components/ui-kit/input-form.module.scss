@@ -14,26 +14,24 @@
 }
 
 .label {
-  color: wheat;
+  color: #e2cc96;
   font-size: 15px;
 }
 
 .inputOff {
-  color: white;
+  color: #efe2c4;
   width: 200px;
   font-size: 20px;
   font-family: 'Oswald';
 }
 
 .inputOn, .statisticContainer {
-  color: white;
-  background-color: #000000;
+  color: #efe2c4;
+  background-color: rgba(8, 6, 5, 0.92);
   width: 200px;
   font-size: 20px;
   font-family: 'Oswald';
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to top, rgba(245, 222, 179, 0.527), #000000);
+  border: 1px solid rgba(168, 132, 70, 0.85);
 }
 
 .statisticContainer {

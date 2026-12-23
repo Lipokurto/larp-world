@@ -1,6 +1,5 @@
 import React from 'react';
 
-import { ModalCloseButton } from '../button/modal-close-button';
 import { List } from '../list/list';
 import { ListItem } from '../navigation/lists/type';
 import { Rules } from '../../pages/main/type';
@@ -56,7 +55,6 @@ export function NavigationModal({ title, list, setIsOpen, link, rulesDTO }: Prop
           </div>
 
           <div className={s.actionsContainer}>
-            <ModalCloseButton text='Закрыть' onclick={handleClose} />
             <img src={footerImg} width={380} className={s.footerImg}/>
           </div>
         </div>

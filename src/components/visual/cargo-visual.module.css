@@ -1,6 +1,11 @@
 .container {
-  width: 300px;
-  margin: 0 auto 0 auto;
+  box-sizing: border-box;
+  width: min(100% - 32px, 420px);
+  margin: 0 auto 32px;
+  padding: 16px;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
+  color: #efe2c4;
 }
 
 .item {
@@ -13,10 +18,8 @@
   justify-content: center;
   margin: 5px 0 5px 0;
   width: 150px;
-  border-bottom: 2px solid;
-  border-top: 2px solid;
-  border-image-slice: 1;
-  border-image-source: repeating-linear-gradient(to right, #000000, wheat, #000000);
+  border-bottom: 1px solid rgba(168, 132, 70, 0.45);
+  border-top: 1px solid rgba(168, 132, 70, 0.45);
 }
 
 .itemText {

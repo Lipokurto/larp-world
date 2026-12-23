@@ -10,7 +10,7 @@ import {
 } from './pages/rules';
 
 import {
-  BuildCalc, CharCalc, HealCalc,
+  BuildCalc, CargoCalc, CharCalc, HealCalc,
   HouseCalc,
 } from './pages/help';
 
@@ -25,7 +25,7 @@ import {
 } from './pages/player';
 
 import { About } from './pages/about/about';
-import { CargoVisual, Navigation } from './components';
+import { Navigation } from './components';
 import { More } from './pages/more/more';
 import { PayRegistry } from './pages/player/pay-registry';
 import { Conf } from './pages/conf/conf';
@@ -42,7 +42,7 @@ function AppContent(): JSX.Element {
   const isMain = location.pathname === '/';
 
   return (
-    <div className={s.app}>
+    <div className={isMain ? s.app : `${s.app} ${s.innerApp}`}>
       <meta name="viewport" content="width=device-width, user-scalable=no" />
       {!isMain && <Navigation />}
       <Routes>
@@ -69,7 +69,7 @@ function AppContent(): JSX.Element {
         <Route path='/world/activities' element={<Activities />} />
 
         <Route path='/help/char-calc' element={<CharCalc />} />
-        <Route path='/help/cargo-calc' element={<CargoVisual />} />
+        <Route path='/help/cargo-calc' element={<CargoCalc />} />
         <Route path='/help/build-calc' element={<BuildCalc />} />
         <Route path='/help/heal-calc' element={<HealCalc />} />
         <Route path='/help/house-calc' element={<HouseCalc />} />

@@ -1,6 +1,6 @@
 .container {
   display: flex;
-  color: white;
+  color: #efe2c4;
   flex-direction: column;
   text-align: center;
   padding: 20px 20px 20px 20px;
@@ -21,7 +21,8 @@
 }
 
 .resContainer {
-  background-color: black;
+  background-color: rgba(8, 6, 5, 0.92);
+  border: 1px solid rgba(168, 132, 70, 0.85);
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
@@ -31,10 +32,8 @@
 
 .videoItemDeck {
   margin: 5px;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to bottom right, #000000, #000000, wheat );
 }
 
 .videoItemDeck :hover {
-  background-color: wheat;
+  background-color: #e2cc96;
 }

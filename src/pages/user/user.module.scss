@@ -21,7 +21,20 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  color: white;
+  box-sizing: border-box;
+  width: min(100% - 32px, 520px);
+  margin: 12px auto 32px;
+  padding: 24px 20px 28px;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
+  color: #efe2c4;
+  text-align: center;
+  overflow: hidden;
+}
+
+.unknownContainer img {
+  max-width: 100%;
+  height: auto;
 }
 
 .loginContainer img:hover {

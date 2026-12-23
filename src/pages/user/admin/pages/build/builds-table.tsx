@@ -130,7 +130,7 @@ export function BuildsTable(): JSX.Element {
   return (
     <>
       <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <h3 style={{ color: 'white' }}>Список всех строений</h3>
+        <h3 style={{ color: '#efe2c4' }}>Список всех строений</h3>
         <div style={{ display: 'flex', alignItems: 'center' }}>
           {renderFilter}
         </div>

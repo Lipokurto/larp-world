@@ -46,7 +46,7 @@ export function RegionalTeam(props: Props): JSX.Element {
     { name: 'Ачивки', cell: (row: PlayersData) => renderAchivments(row.achivments), width: '50px' },
     { name: '№', selector: (row: PlayersData, index) => (index || 0) + 1, width: '40px' },
     { name: 'ФИO', selector: (row: PlayersData) => row.fullName, width: '200px' },
-    { name: 'ВК', cell: (row: PlayersData) => <a href={row.vkLink} target='_blank' rel="noreferrer" style={{ color: 'goldenrod' }}>{row.vkLink}</a>, width: '200px' },
+    { name: 'ВК', cell: (row: PlayersData) => <a href={row.vkLink} target='_blank' rel="noreferrer" style={{ color: '#d4b06a' }}>{row.vkLink}</a>, width: '200px' },
     { name: 'Локация', selector: (row: PlayersData) => getLocationNameById(Number(row.locationId)) || '-', width: '150px' },
     { name: 'Заявка', cell: (row: PlayersData) => renderStatusIcon(Boolean(row.request)), width: '50px' },
     { name: 'Фото', cell: (row: PlayersData) => renderStatusIconFloat(row.photo?.toString()), width: '50px' },

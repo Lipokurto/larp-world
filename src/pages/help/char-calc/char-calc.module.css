@@ -1,9 +1,13 @@
 .container {
   height: 1024px;
   display: flex;
-  color: white;
+  color: #efe2c4;
   flex-direction: column;
   text-align: center;
-  padding: 20px 20px 20px 20px;
+  padding: 8px 20px 20px 20px;
   margin: 0 auto 0 auto;
+}
+
+.container > :first-child {
+  margin-bottom: 10px;
 }

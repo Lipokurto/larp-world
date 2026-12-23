@@ -24,7 +24,6 @@ function RuleButton({ href, icon, label }: RuleButtonProps): JSX.Element {
     <img
       src={icon}
       alt={label}
-      width={40}
       className={isEnabled ? s.ruleIcon : s.ruleIconDisabled}
     />
   );
@@ -32,7 +31,7 @@ function RuleButton({ href, icon, label }: RuleButtonProps): JSX.Element {
   return (
     <Tooltip
       content={label}
-      background='wheat'
+      background='#1a1210'
       direction="bottom"
       tipContentClassName={s.side_panel}
     >

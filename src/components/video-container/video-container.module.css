@@ -1,11 +1,10 @@
 .container {
   width: 300px;
   height: 230px;
-  background-color: black;
+  background-color: rgba(8, 6, 5, 0.92);
   cursor: pointer;
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to top, wheat, #000000, wheat);
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  color: #efe2c4;
   font-family: 'Oswald';
 }
 
