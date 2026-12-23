@@ -24,7 +24,6 @@ type Props = CharData & {
   vkId: string,
   isLoading: boolean,
   isAdmin?: boolean,
-  card?: boolean,
 }
 
 export function CharForm(props: Props): JSX.Element {
@@ -97,21 +96,19 @@ export function CharForm(props: Props): JSX.Element {
   }, [charData]);
 
   const renderEditButton = React.useMemo(() => {
-    const actionClass = props.card ? s.cardAction : (props.isAdmin ? s.buttonAdmin : s.button);
-
     return isEditing
-      ? <div onClick={handleSubmit} className={actionClass}>Сохранить</div>
-      : <div onClick={() => setIsEditing(true)} className={actionClass}>Редактировать</div>;
-  }, [isEditing, charData, props.card, props.isAdmin]);
+      ? <div onClick={handleSubmit} className={props.isAdmin ? s.buttonAdmin : s.button}>Сохранить</div>
+      : <div onClick={() => setIsEditing(true)} className={props.isAdmin ? s.buttonAdmin : s.button}>Редактировать</div>;
+  }, [isEditing, charData]);
 
   return (
-    <div className={props.card ? `${s.container} ${s.card}` : s.container}>
-      <div className={props.card ? s.cardHeader : s.labelContainer}>
-        <div className={props.card ? s.cardTitle : s.label}>Персонаж</div>
+    <div className={s.container}>
+      <div className={s.labelContainer}>
+        <div className={s.label}>Персонаж</div>
         <div>{renderEditButton}</div>
       </div>
 
-      <div className={props.card ? s.cardFields : s.inputContainer}>
+      <div className={s.inputContainer}>
         <InputForm
           label='Имя'
           type="text"
@@ -121,7 +118,6 @@ export function CharForm(props: Props): JSX.Element {
           disabled={!isEditing}
           error={charData.charName.error}
           isLoading={props.isLoading}
-          wide={props.card}
         />
 
         <InputForm
@@ -133,7 +129,6 @@ export function CharForm(props: Props): JSX.Element {
           disabled={!isEditing}
           error={charData.role.error}
           isLoading={props.isLoading}
-          wide={props.card}
         />
 
         <SelectForm
@@ -146,7 +141,6 @@ export function CharForm(props: Props): JSX.Element {
           isLoading={props.isLoading}
           locationsList={locations}
           isAdmin={props.isAdmin}
-          wide={props.card}
         />
       </div>
 

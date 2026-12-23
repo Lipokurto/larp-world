@@ -29,7 +29,6 @@ type Props = UserData & {
   achivments: any[],
   onCallback: () => void,
   isAdmin?: boolean,
-  card?: boolean,
 }
 
 export type AchivmentsData = {
@@ -141,12 +140,10 @@ export function PlayerForm(props: Props): JSX.Element {
   }, [achivmentData, props]);
 
   const renderEditButton = React.useMemo(() => {
-    const actionClass = props.card ? s.cardAction : (props.isAdmin ? s.buttonAdmin : s.button);
-
     return isEditing
-      ? <div onClick={handleSubmit} className={actionClass}>Сохранить</div>
-      : <div onClick={() => setIsEditing(true)} className={actionClass}>Редактировать</div>;
-  }, [isEditing, userData, props.card, props.isAdmin]);
+      ? <div onClick={handleSubmit} className={props.isAdmin ? s.buttonAdmin : s.button}>Сохранить</div>
+      : <div onClick={() => setIsEditing(true)} className={props.isAdmin ? s.buttonAdmin : s.button}>Редактировать</div>;
+  }, [isEditing, userData]);
 
   const renderAchivmentItem = React.useCallback((item: any, i: number) => {
     return (
@@ -194,9 +191,7 @@ export function PlayerForm(props: Props): JSX.Element {
     const currentAchivments = achivments.filter(a => props.achivments.some(p => p.achivment_id === a.id));
 
     return (
-      <div className={props.card ? s.cardAchievements : s.achivment}>
-        <div>Достижения</div>
-
+      <div className={s.achivment}>
         {isEditing && (
           <>
             <SelectAchivmentForm
@@ -205,60 +200,58 @@ export function PlayerForm(props: Props): JSX.Element {
               value={achivmentData.achivmentId}
               onSelectChange={handleAchivmentChange}
               options={renderAchivmentsOptions}
-              wide={props.card}
             />
 
-            <button onClick={handleAchivmentSubmit} className={props.card ? s.cardAction : s.addAchivment}>
+            <button onClick={handleAchivmentSubmit} className={s.addAchivment}>
               Добавить
             </button>
           </>
         )}
 
         {!isEditing && props.achivments.length === 0 && props.isAdmin && (
-          <button onClick={() => setIsEditing(true)} className={props.card ? s.cardAction : s.addAchivment}>{props.card ? 'Добавить достижение' : '+'}</button>
+          <button onClick={() => setIsEditing(true)} className={s.addAchivment}>+</button>
         )}
 
-        <div className={props.card ? s.cardAchievementList : undefined}>
-          {currentAchivments.map((item, i) => (
-            <Tooltip
-              content={renderAchivmentItem(item, i)}
-              key={i}
-              background='black'
-              direction='left'
-            >
-              <div className={props.card ? s.cardAchievementItem : s.achivmentItem}>
-                {isEditing && <button onClick={handleAchivmentDelete} value={item.id}>Убрать</button>}
-                <img
-                  key={i}
-                  src={item.img}
-                  alt="achivment"
-                  style={{
-                    width: '50px',
-                    height: '50px',
-                    marginRight: '5px',
-                  }}
-                  onClick={() => handleAchivmentModalOpen(true, item)}
-                />
-              </div>
-            </Tooltip>
-          ))}
-        </div>
+        <div>Достижения</div>
+        {currentAchivments.map((item, i) => (
+          <Tooltip
+            content={renderAchivmentItem(item, i)}
+            key={i}
+            background='black'
+            direction='left'
+          >
+            <div className={s.achivmentItem}>
+              {isEditing && <button onClick={handleAchivmentDelete} value={item.id}>Убрать</button>}
+              <img
+                key={i}
+                src={item.img}
+                alt="achivment"
+                style={{
+                  width: '50px',
+                  height: '50px',
+                  marginRight: '5px',
+                }}
+                onClick={() => handleAchivmentModalOpen(true, item)}
+              />
+            </div>
+          </Tooltip>
+        ))}
       </div>
     )
-  }, [props.achivments, props.card, isEditing, achivments, achivmentData]);
+  }, [props.achivments, isEditing, achivments, achivmentData]);
 
   return (
     <>
-      <div className={props.card ? `${s.container} ${s.card}` : s.container}>
-        <div className={props.card ? s.cardHeader : s.labelContainer}>
-          <div className={props.card ? s.cardTitle : s.label}>Игрок</div>
+      <div className={s.container}>
+        <div className={s.labelContainer}>
+          <div className={s.label}>Игрок</div>
 
-          {!props.card && renderAchivments}
+          {renderAchivments}
 
           <div>{props.isAdmin ? renderEditButton : null}</div>
         </div>
 
-      <div className={props.card ? s.cardFields : s.inputContainer}>
+      <div className={s.inputContainer}>
         <InputForm
           label='Фамилия'
           type="text"
@@ -268,7 +261,6 @@ export function PlayerForm(props: Props): JSX.Element {
           disabled={!isEditing}
           error={userData.lastName.error}
           isLoading={props.isLoading}
-          wide={props.card}
         />
 
         <InputForm
@@ -280,7 +272,6 @@ export function PlayerForm(props: Props): JSX.Element {
           disabled={!isEditing}
           error={userData.firstName.error}
           isLoading={props.isLoading}
-          wide={props.card}
         />
 
         <InputForm
@@ -292,11 +283,8 @@ export function PlayerForm(props: Props): JSX.Element {
           disabled={!isEditing}
           error={userData.middleName.error}
           isLoading={props.isLoading}
-          wide={props.card}
         />
       </div>
-
-        {props.card && renderAchivments}
 
         <Toaster
           position="bottom-left"

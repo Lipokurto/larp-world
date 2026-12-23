@@ -6,7 +6,7 @@
   gap: 12px;
 }
 
-.summary {
+.card {
   box-sizing: border-box;
   width: 100%;
   padding: 16px;
@@ -15,32 +15,162 @@
   color: #efe2c4;
 }
 
-.summaryName {
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.title {
   font-family: 'Oswald', sans-serif;
   font-size: 28px;
   line-height: 1.15;
   color: #efe2c4;
 }
 
-.summaryId {
+.id {
   margin-top: 6px;
   color: #e2cc96;
   font-size: 15px;
 }
 
-.addChar {
-  align-self: flex-start;
-  min-height: 40px;
-  padding: 0 14px;
+.action {
+  flex: 0 0 auto;
   border: 1px solid rgba(168, 132, 70, 0.85);
   background: rgba(8, 6, 5, 0.92);
   color: #e7d3a4;
   font-family: 'Oswald', sans-serif;
-  font-size: 16px;
+  font-size: 15px;
+  padding: 4px 10px;
   cursor: pointer;
 }
 
-.addChar:hover {
+.action:hover {
   border-color: #d4b06a;
   color: #f3e2b8;
+}
+
+.action:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin-top: 16px;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 6px 12px;
+  margin-top: 16px;
+  font-size: 18px;
+}
+
+.metaLabel,
+.sectionLabel,
+.mark span {
+  color: #e2cc96;
+}
+
+.marks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(168, 132, 70, 0.35);
+}
+
+.mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.mark strong,
+.mark a {
+  color: #efe2c4;
+  font-weight: 400;
+  font-size: 18px;
+}
+
+.mark a {
+  color: #d4b06a;
+}
+
+.achievements {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(168, 132, 70, 0.35);
+}
+
+.achievementList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.achievementItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.achievementIcon {
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+}
+
+.tooltipTitle {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.addAchievement {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.addAchievement > :first-child {
+  flex: 1;
+}
+
+.remove {
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: transparent;
+  color: #e7d3a4;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.muted {
+  margin-top: 8px;
+  color: #cbb98a;
+}
+
+@media only screen and (max-width: 600px) {
+  .fields,
+  .marks {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
+  .addAchievement {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
