@@ -21,7 +21,6 @@ export function Chapter(props: Props): JSX.Element {
       {width >= 1024 && (
         <div
           className={s.timer}
-          style={{ marginLeft: isActive ? '-200px' : '-50px' }}
           onMouseOver={() => setIsActive(true)}
           onMouseLeave={() => setIsActive(false)}
         >

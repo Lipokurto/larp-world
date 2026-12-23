@@ -12,9 +12,7 @@
   margin-right: 10px;
   margin-left: 10px;
   padding-right: 10px;
-  border-right: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to top, #000000, wheat, #000000);
+  border-right: 1px solid rgba(168, 132, 70, 0.45);
   height: 500px;
 }
 
@@ -52,13 +50,11 @@
 }
 
 .requirementButton {
-  background-color: #000000;
-  color: #ffffff;
+  background: linear-gradient(180deg, #d2b06a, #b8904c);
+  color: #24180e;
   margin-top: 20px;
   padding: 5px 10px 5px 10px;
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to left, wheat, #000000, wheat);
+  border: 1px solid rgba(168, 132, 70, 0.85);
 }
 
 .requirementButtonOff {
@@ -66,14 +62,11 @@
   color: gray;
   margin-top: 20px;
   padding: 5px 10px 5px 10px;
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to left, wheat, #000000, wheat);
+  border: 1px solid rgba(168, 132, 70, 0.85);
 }
 
 .requirementButton:hover {
-  background-color: green;
-  transform: scale(1.1);
+  background: linear-gradient(180deg, #e0c48a, #c49a55);
 }
 
 @media only screen and (max-width: 600px) {

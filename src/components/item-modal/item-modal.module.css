@@ -21,17 +21,16 @@
   -webkit-overflow-scrolling: touch;
 
   min-width: 340px;
-  background: black;
-  color: wheat;
-  border-radius: 5px;
-  box-shadow: 0 0 50px -10px wheat;
+  background: rgba(8, 6, 5, 0.96);
+  color: #efe2c4;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  border-radius: 0;
+  box-shadow: 0 0 40px -12px rgba(0, 0, 0, 0.9);
 }
 
 .modalHeader {
   min-width: 340px;
-  background: black;
-  border-top-left-radius: 16px;
-  border-top-right-radius: 16px;
+  background: rgba(8, 6, 5, 0.96);
 }
 
 .heading {
@@ -72,8 +71,8 @@
   border-radius: 8px;
   border: none;
   font-size: 18px;
-  color: wheat;
-  background: black;
+  color: #e2cc96;
+  background: transparent;
   transition: all 0.25s ease;
   box-shadow: 0 5px 20px 0 rgba(0, 0, 0, 0.06);
   position: absolute;

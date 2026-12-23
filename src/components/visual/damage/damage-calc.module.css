@@ -12,9 +12,8 @@
   width: 300px;
   padding: 10px;
 
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to left, wheat, #000000);
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
 }
 
 .charManual {
@@ -47,9 +46,8 @@
   margin-bottom: 10px;
   padding: 10px;
 
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to bottom, wheat, #000000);
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
 }
 
 .weaponManual {
@@ -99,9 +97,8 @@
   padding: 10px;
   margin-left: 10px;
 
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to right, wheat, #000000);
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
 }
 
 .attackRegular, .attackDistant,
@@ -154,9 +151,7 @@
   max-width: 80px;
   margin-right: 5px;
 
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to bottom, wheat, #000000);
+  border: 1px solid rgba(168, 132, 70, 0.85);
 
   transition: all 0.1s ease-in-out;
 }
@@ -166,17 +161,17 @@
 }
 
 .waitButton {
-  background-color: #000000;
+  background: linear-gradient(180deg, #d2b06a, #b8904c);
+  color: #24180e;
   margin-top: 20px;
-  padding: 5px 10px 5px 10px;
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to left, wheat, #000000, wheat);
+  padding: 8px 14px;
+  border: 1px solid #e0c48a;
+  font-family: 'Oswald', sans-serif;
+  cursor: pointer;
 }
 
 .waitButton:hover {
-  background-color: green;
-  transform: scale(1.1);
+  background: linear-gradient(180deg, #e0c48a, #c49a55);
 }
 
 .heal, .repair {
@@ -217,18 +212,16 @@
   margin-bottom: 10px;
   padding: 10px;
 
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to bottom, wheat, #000000);
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
 }
 
 .inventory, .inventoryManual {
   margin-bottom: 10px;
   padding: 10px;
 
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to bottom, wheat, #000000);
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
 }
 
 .inventoryManual {
@@ -249,4 +242,24 @@
 
 .attack:hover {
   transform: scale(1.05);
+}
+
+@media only screen and (max-width: 640px) {
+  .char,
+  .weapon,
+  .itemContainer,
+  .inventory,
+  .description {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+  }
+
+  .weaponManual,
+  .itemContainerManual,
+  .inventoryManual {
+    width: 100%;
+    max-width: 100%;
+  }
 }

@@ -1,6 +1,6 @@
 .container {
   display: flex;
-  color: white;
+  color: #efe2c4;
   flex-direction: column;
   text-align: center;
   padding: 20px 20px 20px 20px;
@@ -24,12 +24,8 @@
   margin: 10px;
   text-align: center;
   padding: 0 20px 20px 20px;
-  border-top: 2px solid;
-  border-bottom: 2px solid;
-  border-left: 2px solid;
-  border-right: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to right, wheat, #000000);
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
 }
 
 .textBlock {

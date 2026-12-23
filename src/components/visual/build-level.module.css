@@ -1,6 +1,6 @@
 .container {
   width: fit-content;
-  color: white;
+  color: #efe2c4;
   padding: 20px 20px 20px 20px;
   justify-content: center;
   margin: 0 auto 0 auto;
@@ -18,7 +18,7 @@
 
 .label {
   font-size: 20px;
-  color: wheat;
+  color: #e2cc96;
 }
 
 .textContainer_chosen {
@@ -35,9 +35,7 @@
 
   transition: background-color 0.5s ease-out;
 
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to left, wheat, #000000);
+  border: 1px solid rgba(168, 132, 70, 0.85);
 }
 
 @media only screen and (max-width: 600px) {
@@ -84,14 +82,36 @@
   padding-right: 25px;
   text-align: end;
 
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to left, wheat, #000000);
+  border: 1px solid rgba(168, 132, 70, 0.85);
 }
 
 @media only screen and (max-width: 600px) {
+  .container {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+  }
+
   .workerText {
     width: 50px;
+  }
+
+  .workersContainer {
+    width: 100%;
+  }
+
+  .workers, .noWorkers {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+    padding-left: 8px;
+  }
+
+  .description {
+    width: auto;
+    max-width: 140px;
+    white-space: normal;
+    margin-left: 4px;
   }
 }
 

@@ -1,133 +1,78 @@
-import React from 'react';
+import { NavigationPlayer } from '../../components';
+import { RegistrationStep } from './registration-step';
 
-import { Chapter, NavigationPlayer } from '../../components';
-
-import intro from '../../assets/icons/registration/01_intro.png';
-import arm from '../../assets/icons/registration/02_arm.png';
-import camp from '../../assets/icons/registration/05_camp.png';
-import done from '../../assets/icons/registration/05_done.png';
 import bannerPattern from '../../assets/pattern/banner.png';
 
 import s from './registry.module.css';
 
-type Steps = {
-  img: string,
-  label: string,
-  description: JSX.Element,
-};
-
-const registrationSteps: Steps[] = [
-  {
-    img: intro,
-    label: 'Введение',
-    description: (
-      <div>
-        <div>Ознакомьтесь с <a href='https://larpdarkage.ru/rules/general' target='_blank' rel="noreferrer" style={{ color: 'goldenrod' }}>правилами мероприятия</a></div>
-        <div>Ознакомьтесь с <a href='https://larpdarkage.ru/rules/location' target='_blank' rel="noreferrer" style={{ color: 'goldenrod' }}>правилами локации</a></div>
-      </div>
-    ),
-  },
-  {
-    img: arm,
-    label: 'Бронь',
-    description: (
-      <div>
-        <div>Заполните свою заявку согласно шаблону:</div>
-
-        <div className={s.request}>
-          <div><b>Название команды: </b><i>Принимаются только русскоязычные названия</i></div>
-          <div><b>Символика банды: </b><i>Картинка 440*500 пикселей*</i></div>
-          <div><b>Группа в соц сетях: </b><i>Ссылка на командную группу в соц сетях</i></div>
-          <div><b>Капитан: </b><i>Ссылка на капитана в соц сетях. ФИО игрока. Игровое имя персонажа</i></div>
-          <div><b>Интендант: </b><i>Ссылка на интенданта в соц сетях. ФИО игрока. Игровое имя персонажа</i></div>
-        </div>
-
-        <div>Заявку надо отправить** в сообщения <a href='https://vk.com/larpdarkage' target='_blank' rel="noreferrer" style={{ color: 'goldenrod' }}>группы</a></div>
-
-        <div>Обязательно дождитесь ответа что ваша заявка принята</div>
-        <br />
-        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-          <i>* Шаблон для символики</i>
-          <img src={bannerPattern} alt='' width={200}/>
-        </div>
-
-        <div><i>** Отправляя форму регистрации, вы соглашаетесь придерживаться правил установленных данным мероприятием</i></div>
-      </div>
-    ),
-  },
-  {
-    img: camp,
-    label: 'Лагерь',
-    description: (
-      <div>
-        <div>Для команды наемников наличие своего лагеря ОБЯЗАТЕЛЬНОЕ требование:</div>
-        <div>Предоставьте все возможные данные о планируемых строениях и средствах обороны единым файлом в сообщения <a href='https://vk.com/larpdarkage' target='_blank' rel="noreferrer" style={{ color: 'goldenrod' }}>группы</a>:</div>
-
-        <div className={s.request}>
-          <h4>Сведенья по всему лагерю:</h4>
-          <div><b>Название: </b><i>Если ваш лагерь как-то именуется</i></div>
-          <div><b>Количество людей: </b><i>Сколько человек планируется в лагере на старте (и боевые и не боевые - все)</i></div>
-          <div><b>Генератор: </b><i>Наличие или отсутствие генератора</i></div>
-          <div><b>Ответственный за АХЧ: </b><i>Ссылка в соц сетях и ФИО (должен присутствовать на мероприятии)</i></div>
-
-          <div>
-            <b>Штурмовая зона: </b>
-            <li>Внутренняя - лагерь спроектирован на оборону внутри лагеря</li>
-            <li>Внешняя - при штурме все силы обороны воюют за территорией лагеря</li>
-          </div>
-
-          <h4>Отдельно по каждому строению:</h4>
-          <div><b>Название: </b><i>Можно использовать порядковые номера чтобы не путаться</i></div>
-          <div><b>Изображение: </b><i>Изображение планируемого строения или его фото в готовом виде</i></div>
-          <div><b>Габариты: </b><i>Длина, ширина, высота в метрах</i></div>
-          <div><b>Назначение: </b><i>Кузница, госпиталь, жилой шатер, капитанский шатер, тюрьма, арсенал и т.д.</i></div>
-        </div>
-        <br />
-        <div>
-          <div>По всем вопросам допуска:</div>
-          <div><a href='https://vk.com/id245595011' target='_blank' rel="noreferrer" style={{ color: 'goldenrod' }}>Мастер по общему допуску антуража</a></div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    img: done,
-    label: 'Готово',
-    description: (
-      <div>
-        <div>Ваша команда является полностью подтвержденной если:</div>
-        <li>Капитан и интендант прошли фотодопуск</li>
-        <li>Минимум 5 человек команды прошли фотдопуск и сдали благотворительный взнос</li>
-        <li>Есть фото вашего готового знамени</li>
-      </div>
-    ),
-  },
-]
-
 export function TeamRegistry(): JSX.Element {
-  const renderRegSteps = React.useMemo(() => {
-    return registrationSteps.map(p => {
-      return (
-        <div className={s.item}>
-          <div className={s.labelContainer}>
-            <img src={p.img} alt='' width={100}/>
-            <div className={s.itemLabel}>{p.label.toUpperCase()}</div>
-          </div>
-
-          <div className={s.descContainer}>{p.description}</div>
-        </div>
-      )
-    })
-  }, []);
-
   return (
-    <div className={s.container}>
-      <Chapter chapter='Регистрация команды'/>
+    <div className={s.page}>
+      <h1 className={s.title}>Регистрация команды</h1>
 
       <NavigationPlayer selectedLink='/player/regband' />
 
-      {renderRegSteps}
+      <RegistrationStep index={1} label='Введение'>
+        <div>Ознакомьтесь с <a className={s.link} href='https://larpdarkage.ru/rules/general' target='_blank' rel='noreferrer'>правилами мероприятия</a></div>
+        <div>Ознакомьтесь с <a className={s.link} href='https://larpdarkage.ru/rules/location' target='_blank' rel='noreferrer'>правилами локации</a></div>
+      </RegistrationStep>
 
+      <RegistrationStep index={2} label='Бронь'>
+        <div>Заполните свою заявку согласно шаблону:</div>
+
+        <div className={s.panel}>
+          <div className={s.field}><span className={s.fieldLabel}>Название команды</span><span className={s.fieldValue}>Принимаются только русскоязычные названия</span></div>
+          <div className={s.field}><span className={s.fieldLabel}>Символика банды</span><span className={s.fieldValue}>Картинка 440*500 пикселей*</span></div>
+          <div className={s.field}><span className={s.fieldLabel}>Группа в соц сетях</span><span className={s.fieldValue}>Ссылка на командную группу в соц сетях</span></div>
+          <div className={s.field}><span className={s.fieldLabel}>Капитан</span><span className={s.fieldValue}>Ссылка на капитана в соц сетях. ФИО игрока. Игровое имя персонажа</span></div>
+          <div className={s.field}><span className={s.fieldLabel}>Интендант</span><span className={s.fieldValue}>Ссылка на интенданта в соц сетях. ФИО игрока. Игровое имя персонажа</span></div>
+        </div>
+
+        <div>Заявку надо отправить** в сообщения <a className={s.link} href='https://vk.com/larpdarkage' target='_blank' rel='noreferrer'>группы</a></div>
+        <div>Обязательно дождитесь ответа что ваша заявка принята</div>
+        <div className={s.block}>
+          <i>* Шаблон для символики</i>
+          <div><img src={bannerPattern} alt='' width={200} /></div>
+        </div>
+        <div className={s.footnote}><i>** Отправляя форму регистрации, вы соглашаетесь придерживаться правил установленных данным мероприятием</i></div>
+      </RegistrationStep>
+
+      <RegistrationStep index={3} label='Лагерь'>
+        <div>Для команды наемников наличие своего лагеря ОБЯЗАТЕЛЬНОЕ требование:</div>
+        <div>Предоставьте все возможные данные о планируемых строениях и средствах обороны единым файлом в сообщения <a className={s.link} href='https://vk.com/larpdarkage' target='_blank' rel='noreferrer'>группы</a>:</div>
+
+        <div className={s.panel}>
+          <h3 className={s.catalogTitle}>Сведенья по всему лагерю</h3>
+          <div className={s.field}><span className={s.fieldLabel}>Название</span><span className={s.fieldValue}>Если ваш лагерь как-то именуется</span></div>
+          <div className={s.field}><span className={s.fieldLabel}>Количество людей</span><span className={s.fieldValue}>Сколько человек планируется в лагере на старте (и боевые и не боевые - все)</span></div>
+          <div className={s.field}><span className={s.fieldLabel}>Генератор</span><span className={s.fieldValue}>Наличие или отсутствие генератора</span></div>
+          <div className={s.field}><span className={s.fieldLabel}>Ответственный за АХЧ</span><span className={s.fieldValue}>Ссылка в соц сетях и ФИО (должен присутствовать на мероприятии)</span></div>
+          <div className={s.field}>
+            <span className={s.fieldLabel}>Штурмовая зона</span>
+            <span className={s.fieldValue}>
+              <div>Внутренняя - лагерь спроектирован на оборону внутри лагеря</div>
+              <div>Внешняя - при штурме все силы обороны воюют за территорией лагеря</div>
+            </span>
+          </div>
+          <h3 className={s.catalogTitle}>Отдельно по каждому строению</h3>
+          <div className={s.field}><span className={s.fieldLabel}>Название</span><span className={s.fieldValue}>Можно использовать порядковые номера чтобы не путаться</span></div>
+          <div className={s.field}><span className={s.fieldLabel}>Изображение</span><span className={s.fieldValue}>Изображение планируемого строения или его фото в готовом виде</span></div>
+          <div className={s.field}><span className={s.fieldLabel}>Габариты</span><span className={s.fieldValue}>Длина, ширина, высота в метрах</span></div>
+          <div className={s.field}><span className={s.fieldLabel}>Назначение</span><span className={s.fieldValue}>Кузница, госпиталь, жилой шатер, капитанский шатер, тюрьма, арсенал и т.д.</span></div>
+        </div>
+
+        <div>По всем вопросам допуска:</div>
+        <div><a className={s.link} href='https://vk.com/id245595011' target='_blank' rel='noreferrer'>Мастер по общему допуску антуража</a></div>
+      </RegistrationStep>
+
+      <RegistrationStep index={4} label='Готово'>
+        <div>Ваша команда является полностью подтвержденной если:</div>
+        <ul className={s.list}>
+          <li>Капитан и интендант прошли фотодопуск</li>
+          <li>Минимум 5 человек команды прошли фотдопуск и сдали благотворительный взнос</li>
+          <li>Есть фото вашего готового знамени</li>
+        </ul>
+      </RegistrationStep>
     </div>
-  )
+  );
 }

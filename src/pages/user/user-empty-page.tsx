@@ -8,6 +8,7 @@ import packImage from '../../assets/icons/pack.png';
 import { testResponse } from '../main/test';
 // import { getAuthUrl } from '../main/authUtils'; // Утилита для генерации URL авторизации
 import { getAuthUrl } from './utils/auth-utils';
+import { Chapter } from '../../components';
 
 import s from './user.module.scss';
 
@@ -41,6 +42,7 @@ export function UserEmptyPage(): JSX.Element {
 
   return (
     <>
+      <Chapter chapter='Личный кабинет' />
       <div className={s.unknownContainer}>
         <img src={packImage} alt="pack" />
         <h3>Войдите в личный кабинет</h3>

@@ -60,7 +60,7 @@ export function BuildCreate(): JSX.Element {
   return (
     <>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <h3 style={{ color: 'white' }}>Создать строение</h3>
+        <h3 style={{ color: '#efe2c4' }}>Создать строение</h3>
         <InputForm
           label='Ссылка на профиль ВК хозяина'
           type='text'

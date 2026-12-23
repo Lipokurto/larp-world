@@ -1,40 +1,40 @@
 .item {
-  padding: 20px 10px 20px 10px;
-  border-left: 2px solid;
-  border-right: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to top, #000000, wheat, #000000);
+  padding: 12px 4px 16px;
+  border-left: 0;
+  border-right: 0;
 }
 
 .itemHide {
   display: none;
 }
 
-/* INSIDE ITEM */
 .label, .label_open {
   display: flex;
   justify-content: space-between;
-  border-top: 2px solid;
-  border-image-slice: 1;
-  border-image-source: repeating-linear-gradient(to right, #000000, wheat, #000000);
+  border-top: 1px solid rgba(168, 132, 70, 0.45);
   cursor: pointer;
 }
 
 .label_open {
-  border-bottom: 2px solid;
+  border-bottom: 1px solid rgba(168, 132, 70, 0.45);
 }
 
 .label_open h3 {
-  transform: scale(1.25);
-  text-shadow: 5px 0 10px red, -5px 0 10px red;
+  color: #f0ddb0;
 }
 
 .label:hover h3 {
-  transform: scale(1.25);
+  color: #f3e2b8;
 }
 
 h3 {
-  transition: all 0.2s ease-in-out;
+  margin: 10px 0;
+  color: #e7d3a4;
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  transition: color 0.2s ease;
 }
 
 .arrow_left_down, .arrow_right_down,

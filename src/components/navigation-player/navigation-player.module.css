@@ -38,8 +38,17 @@
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
-.tab:hover,
-.tabActive {
+.tabs .tab,
+.tabs .tabActive,
+.tabsStack .tab,
+.tabsStack .tabActive {
+  color: #e7d3a4;
+}
+
+.tabs .tab:hover,
+.tabs .tabActive,
+.tabsStack .tab:hover,
+.tabsStack .tabActive {
   border-color: #d4b06a;
   color: #f3e2b8;
   background: rgba(24, 16, 10, 0.95);

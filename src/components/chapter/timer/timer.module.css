@@ -29,10 +29,8 @@
 .upTimeLeft {
   min-width: 146px;
   
-  background-color: black;
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to left, #000000, wheat);
+  background-color: rgba(8, 6, 5, 0.92);
+  border: 1px solid rgba(168, 132, 70, 0.85);
 
   animation-name: inOutAnimation;
   animation-duration: 1s;
@@ -41,10 +39,8 @@
 .upTimeRight {
   min-width: 146px;
   
-  background-color: black;
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to left, wheat, #000000);
+  background-color: rgba(8, 6, 5, 0.92);
+  border: 1px solid rgba(168, 132, 70, 0.85);
 
   animation-name: inOutAnimation;
   animation-duration: 1s;
@@ -53,10 +49,8 @@
 .upTimeBottom {
   padding-top: 10px;
   margin-top: -20px;
-  background-color: black;
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to top, wheat, #000000);
+  background-color: rgba(8, 6, 5, 0.92);
+  border: 1px solid rgba(168, 132, 70, 0.85);
 
   animation-name: inOutAnimation;
   animation-duration: 1s;

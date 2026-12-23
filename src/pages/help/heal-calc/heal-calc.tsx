@@ -1,7 +1,7 @@
 import React from 'react';
 import { AiFillSound, AiOutlineSound } from 'react-icons/ai';
 
-import { DamageCalc } from '../../../components';
+import { Chapter, DamageCalc } from '../../../components';
 
 import s from './heal-calc.module.css';
 
@@ -29,6 +29,7 @@ export function HealCalc(): JSX.Element {
 
   return (
     <div className={s.container}>
+      <Chapter chapter='Моя боевка' />
       <div>{manualButton} {soundButton}</div>
 
       <DamageCalc isManual={isManual} isSoundOn={isSoundOn}/>

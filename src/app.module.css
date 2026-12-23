@@ -4,12 +4,20 @@
   min-height: 100vh;
 }
 
-.registrationApp {
+.innerApp {
+  min-height: 100vh;
   background-color: #070403;
   background-image:
     radial-gradient(ellipse 70% 42% at 50% 0%, rgba(78, 24, 16, 0.55), transparent 70%),
     radial-gradient(ellipse at 50% 50%, transparent 42%, rgba(0, 0, 0, 0.72) 100%);
   background-repeat: no-repeat;
+  color: #efe2c4;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 300;
+}
+
+.innerApp a {
+  color: #d4b06a;
 }
 
 body {

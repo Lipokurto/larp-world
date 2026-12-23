@@ -1,7 +1,7 @@
 .container {
   display: flex;
   width: 50%;
-  color: white;
+  color: #efe2c4;
   flex-direction: column;
   text-align: center;
   padding: 20px 20px 20px 20px;
@@ -26,16 +26,14 @@
   margin-bottom: 30px;
 
   padding: 10px;
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to bottom, #000000, wheat);
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
 }
 
 .phaseLabel {
   padding: 5px;
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to left, wheat, #000000, wheat);
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
 }
 
 .addonsList {
@@ -51,9 +49,8 @@
   padding: 10px;
   margin: 5px;
 
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to bottom, wheat,  #000000, wheat);
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
 }
 
 .addonLabel {
@@ -62,9 +59,7 @@
   padding: 10px;
   text-align: center;
 
-  border-bottom: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to left, #000000, wheat, #000000);
+  border-bottom: 1px solid rgba(168, 132, 70, 0.45);
 }
 
 .addonDesc {

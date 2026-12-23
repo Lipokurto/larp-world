@@ -83,14 +83,14 @@ export function RegionalBuild(props: Props): JSX.Element {
     if (buildingsData.length > 0) {
       return (
         <>
-          <h3 style={{ color: 'white' }}>Строения команды</h3>
+          <h3 style={{ color: '#efe2c4' }}>Строения команды</h3>
           <DataTable columns={columns} data={data} theme='dark' customStyles={darkTheme}/>
         </>
     )
     }
 
     return (
-      <div style={{ color: 'white', display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: '15px' }}>
+      <div style={{ color: '#efe2c4', display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: '15px' }}>
         <div>В вашей команде нет строений</div>
         <div>Используйте <NavLink to='/player/regbuild'>регистрацию строений</NavLink> для того чтобы добавить строения в команду</div>
       </div>
@@ -110,7 +110,7 @@ export function RegionalBuild(props: Props): JSX.Element {
 
     return (
       <div style={{ display: 'flex', alignItems: 'center', flexDirection: 'column', marginTop: '15px' }}>
-        <div style={{ color: 'white' }}>Лимиты строений вашей команды:</div>
+        <div style={{ color: '#efe2c4' }}>Лимиты строений вашей команды:</div>
         <div style={{ display: 'flex', alignItems: 'center', flexDirection: 'row' }}>
           {items}
         </div>

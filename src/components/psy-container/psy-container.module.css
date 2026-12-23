@@ -1,10 +1,9 @@
 .container {
   width: 150px;
   height: 250px;
-  background-color: black;
-  border: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to top, wheat, #000000, wheat);
+  background-color: rgba(8, 6, 5, 0.92);
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  color: #efe2c4;
   font-family: 'Oswald';
   padding: 5px;
   margin: 5px;
@@ -15,7 +14,7 @@
   font-size: 20px;
   font-weight: 600;
   margin-top: 60px;
-  color: wheat;
+  color: #f0ddb0;
   width: 150px;
   display: flex;
   justify-content: center;
@@ -24,9 +23,7 @@
 
 .subContainer {
   padding-bottom: 5px;
-  border-bottom: 2px solid;
-  border-image-slice: 1;
-  border-image-source:  linear-gradient(to left, #000000, wheat, #000000);
+  border-bottom: 1px solid rgba(168, 132, 70, 0.45);
   height: 125px;
 }
 
