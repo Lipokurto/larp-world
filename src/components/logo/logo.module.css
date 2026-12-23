@@ -13,9 +13,9 @@
 .emblem {
   position: absolute;
   left: 50%;
-  top: 36%;
-  width: 500px;
-  height: 500px;
+  top: 42%;
+  width: 750px;
+  height: 750px;
   transform: translate(-50%, -50%);
   pointer-events: none;
   z-index: 1;
@@ -24,56 +24,54 @@
 .outerRing,
 .midRing,
 .wordRing,
-.moth {
+.moth,
+.glow {
   position: absolute;
   left: 50%;
   top: 50%;
 }
 
 .outerRing {
-  width: 500px;
-  height: 470px;
+  width: 100%;
+  height: 94%;
   transform: translate(-50%, -50%);
-  filter: drop-shadow(0 0 18px rgba(210, 140, 30, 0.34));
+  filter: drop-shadow(0 0 22px rgba(210, 140, 30, 0.38));
   animation: spin 75s linear infinite;
 }
 
 .midRing {
-  width: 392px;
-  height: 392px;
+  width: 78.4%;
+  height: 78.4%;
   transform: translate(-50%, -50%);
   animation: spinReverse 100s linear infinite;
 }
 
 .glow {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 228px;
-  height: 228px;
+  width: 45.6%;
+  height: 45.6%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(circle, rgba(150, 16, 14, 0.92) 0 40%, rgba(70, 8, 8, 0.32) 64%, transparent 74%);
 }
 
 .wordRing {
-  width: 272px;
-  height: 272px;
+  width: 54.4%;
+  height: 54.4%;
   transform: translate(-50%, -50%);
   animation: spinReverse 150s linear infinite;
 }
 
 .moth {
-  width: 190px;
+  width: 38%;
   transform: translate(-50%, -52%);
-  filter: drop-shadow(0 0 12px rgba(160, 20, 16, 0.45));
+  filter: drop-shadow(0 0 14px rgba(160, 20, 16, 0.5));
 }
 
 .titles {
   position: relative;
   z-index: 2;
   display: block;
-  width: 320px;
+  width: 340px;
   margin-top: 0;
   filter:
     drop-shadow(0 0 2px #000)
@@ -93,72 +91,24 @@
 
 @media only screen and (max-width: 800px) {
   .emblem {
-    top: 30%;
-    width: 320px;
-    height: 320px;
-  }
-
-  .outerRing {
-    width: 320px;
-    height: 300px;
-  }
-
-  .midRing {
-    width: 250px;
-    height: 250px;
-  }
-
-  .glow {
-    width: 148px;
-    height: 148px;
-  }
-
-  .wordRing {
-    width: 174px;
-    height: 174px;
-  }
-
-  .moth {
-    width: 122px;
+    top: 34%;
+    width: min(480px, 92vw);
+    height: min(480px, 92vw);
   }
 
   .titles {
-    width: 250px;
+    width: 270px;
   }
 }
 
 @media only screen and (max-height: 820px) and (min-width: 801px) {
   .emblem {
-    top: 30%;
-    width: 360px;
-    height: 360px;
-  }
-
-  .outerRing {
-    width: 360px;
-    height: 338px;
-  }
-
-  .midRing {
-    width: 282px;
-    height: 282px;
-  }
-
-  .glow {
-    width: 164px;
-    height: 164px;
-  }
-
-  .wordRing {
-    width: 196px;
-    height: 196px;
-  }
-
-  .moth {
-    width: 138px;
+    top: 38%;
+    width: 540px;
+    height: 540px;
   }
 
   .titles {
-    width: 250px;
+    width: 270px;
   }
 }
