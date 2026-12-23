@@ -130,11 +130,11 @@ export function UsersTable(): JSX.Element {
   const [playersData, setPlayersData] = React.useState<PlayersData[]>([]);
   const [tableWidth, setTableWidth] = React.useState<number | undefined>(undefined);
   const tableBoxRef = React.useRef<HTMLDivElement>(null);
-  const [isNarrow, setIsNarrow] = React.useState(() => window.matchMedia('(max-width: 900px)').matches);
+  const [isNarrow, setIsNarrow] = React.useState(() => window.matchMedia('(max-width: 1330px)').matches);
   const { allLocations } = useAppSelector((state) => state.appData);
 
   React.useEffect(() => {
-    const media = window.matchMedia('(max-width: 900px)');
+    const media = window.matchMedia('(max-width: 1330px)');
     const handleChange = () => setIsNarrow(media.matches);
 
     handleChange();
@@ -259,14 +259,15 @@ export function UsersTable(): JSX.Element {
   const renderToolbar = React.useMemo(() => {
     return (
       <div style={{
-        width: isNarrow ? '100%' : (tableWidth ? `min(${tableWidth}px, calc(100vw - 24px))` : '100%'),
+        width: isNarrow ? '100%' : (tableWidth ? `${tableWidth}px` : '100%'),
         display: 'flex',
-        alignItems: 'flex-end',
+        flexDirection: isNarrow ? 'column' : 'row',
+        alignItems: isNarrow ? 'stretch' : 'flex-end',
         gap: 8,
         margin: '4px 0 12px',
         boxSizing: 'border-box',
       }}>
-        <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ flex: 1, minWidth: 0, width: isNarrow ? '100%' : undefined }}>
           <div style={{ color: '#e2cc96', fontSize: 15, marginBottom: 4 }}>Поиск по ФИО, ссылке ВК или vk id</div>
           <input
             name='playerSearch'
@@ -287,37 +288,46 @@ export function UsersTable(): JSX.Element {
           />
         </div>
 
-        <SelectForm
-          label='Фильтр по локации'
-          name='locationId'
-          value={filterLocation || '0'}
-          onSelectChange={handleChangeFilter}
-          locationsList={allLocations}
-          isAdmin={true}
-          width='min(300px, 46vw)'
-          compact={true}
-        />
+        <div style={{
+          display: 'flex',
+          alignItems: 'flex-end',
+          gap: 8,
+          width: isNarrow ? '100%' : undefined,
+        }}>
+          <div style={{ flex: isNarrow ? 1 : undefined, minWidth: 0 }}>
+            <SelectForm
+              label='Фильтр по локации'
+              name='locationId'
+              value={filterLocation || '0'}
+              onSelectChange={handleChangeFilter}
+              locationsList={allLocations}
+              isAdmin={true}
+              width={isNarrow ? '100%' : '300px'}
+              compact={true}
+            />
+          </div>
 
-        <button
-          type='button'
-          aria-label='Сброс фильтра'
-          title='Сброс фильтра'
-          disabled={!isFilterActive}
-          onClick={handleReset}
-          style={{
-            width: 36,
-            height: 32,
-            padding: 0,
-            border: 'none',
-            background: 'transparent',
-            cursor: isFilterActive ? 'pointer' : 'default',
-            opacity: isFilterActive ? 1 : 0.28,
-            filter: isFilterActive ? 'none' : 'grayscale(1)',
-            flex: '0 0 auto',
-          }}
-        >
-          <img src={filterResetIcon} alt='' style={{ width: 32, height: 32, display: 'block' }} />
-        </button>
+          <button
+            type='button'
+            aria-label='Сброс фильтра'
+            title='Сброс фильтра'
+            disabled={!isFilterActive}
+            onClick={handleReset}
+            style={{
+              width: 36,
+              height: 32,
+              padding: 0,
+              border: 'none',
+              background: 'transparent',
+              cursor: isFilterActive ? 'pointer' : 'default',
+              opacity: isFilterActive ? 1 : 0.28,
+              filter: isFilterActive ? 'none' : 'grayscale(1)',
+              flex: '0 0 auto',
+            }}
+          >
+            <img src={filterResetIcon} alt='' style={{ width: 32, height: 32, display: 'block' }} />
+          </button>
+        </div>
       </div>
     );
   }, [nameQuery, handleNameSearch, filterLocation, allLocations, handleChangeFilter, handleReset, isFilterActive, tableWidth, isNarrow]);
@@ -328,13 +338,20 @@ export function UsersTable(): JSX.Element {
         marginTop: 10,
         display: 'flex',
         flexDirection: 'column',
-        width: isNarrow ? 'calc(100vw - 24px)' : 'fit-content',
-        maxWidth: 'calc(100vw - 24px)',
-        alignItems: 'stretch',
+        alignItems: 'center',
+        width: '100%',
       }}>
-        <h3 style={{ color: '#efe2c4', textAlign: 'center' }}>Список всех заявок</h3>
-        {renderToolbar}
-        {renderUsersTable}
+        <div style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'stretch',
+          width: isNarrow ? 'min(720px, calc(100vw - 24px))' : 'fit-content',
+          maxWidth: 'calc(100vw - 24px)',
+        }}>
+          <h3 style={{ color: '#efe2c4', textAlign: 'center' }}>Список всех заявок</h3>
+          {renderToolbar}
+          {renderUsersTable}
+        </div>
       </div>
 
       <Toaster
