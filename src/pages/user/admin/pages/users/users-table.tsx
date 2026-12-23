@@ -10,6 +10,8 @@ import { getLocationNameById } from '../../../utils/get-location-name-by-id';
 import { useAppSelector } from '../../../../../redux/hooks';
 import filterResetIcon from '../../../../../assets/icons/filter-reset.png';
 
+import s from './users-table.module.css';
+
 export const darkTheme = {
   headCells: {
     style: {
@@ -74,6 +76,53 @@ function matchesSearch(player: PlayersData, query: string): boolean {
     vkId === normalizedQuery.replace(/^id/, '');
 }
 
+function PlayerCard(props: { player: PlayersData }): JSX.Element {
+  const { player } = props;
+  const locationName = getLocationNameById(Number(player.locationId));
+
+  return (
+    <article className={s.card}>
+      <div className={s.cardHeader}>
+        {renderAchivments(player.achivments)}
+        <div className={s.cardName}>{player.fullName}</div>
+        <div className={s.cardId}>{player.id}</div>
+      </div>
+
+      <a className={s.cardLink} href={player.vkLink} target='_blank' rel='noreferrer'>{player.vkLink}</a>
+
+      <div className={s.cardMeta}>
+        <div className={s.cardLabel}>Персонаж</div>
+        <div>{player.char || '-'}</div>
+        <div className={s.cardLabel}>Роль</div>
+        <div>{player.role || '-'}</div>
+        <div className={s.cardLabel}>Локация</div>
+        <div>{locationName}</div>
+      </div>
+
+      <div className={s.cardStatuses}>
+        <div className={s.cardStatus}>
+          <span>Заявка</span>
+          {renderStatusIcon(Boolean(player.request))}
+        </div>
+        <div className={s.cardStatus}>
+          <span>Фото</span>
+          {renderStatusIconFloat(player.photo?.toString())}
+        </div>
+        <div className={s.cardStatus}>
+          <span>Взнос</span>
+          {player.payment || renderStatusIcon(false)}
+        </div>
+        <div className={s.cardStatus}>
+          <span>История</span>
+          {player.story
+            ? <a href={player.story} target='_blank' rel='noreferrer'>Откр.</a>
+            : renderStatusIcon(false)}
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function UsersTable(): JSX.Element {
   const [filterLocation, setFilterLocation] = React.useState<string | undefined>(undefined);
   const [nameQuery, setNameQuery] = React.useState<string>('');
@@ -81,7 +130,18 @@ export function UsersTable(): JSX.Element {
   const [playersData, setPlayersData] = React.useState<PlayersData[]>([]);
   const [tableWidth, setTableWidth] = React.useState<number | undefined>(undefined);
   const tableBoxRef = React.useRef<HTMLDivElement>(null);
+  const [isNarrow, setIsNarrow] = React.useState(() => window.matchMedia('(max-width: 900px)').matches);
   const { allLocations } = useAppSelector((state) => state.appData);
+
+  React.useEffect(() => {
+    const media = window.matchMedia('(max-width: 900px)');
+    const handleChange = () => setIsNarrow(media.matches);
+
+    handleChange();
+    media.addEventListener('change', handleChange);
+
+    return () => media.removeEventListener('change', handleChange);
+  }, []);
 
   React.useEffect(() => {
     const fetchPlayerInfo = async () => {
@@ -162,6 +222,14 @@ export function UsersTable(): JSX.Element {
       achivments: p.achivments,
     }))
 
+    if (playersData.length > 0 && isNarrow) {
+      return (
+        <div className={s.cards}>
+          {playersData.map((player) => <PlayerCard key={player.id} player={player} />)}
+        </div>
+      );
+    }
+
     if (playersData.length > 0) {
       return (
         <div ref={tableBoxRef} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -171,7 +239,7 @@ export function UsersTable(): JSX.Element {
     }
 
     return <div>Некого показывать</div>;
-  }, [playersData, storePlayersData, filterLocation, nameQuery, allLocations]);
+  }, [playersData, storePlayersData, filterLocation, nameQuery, allLocations, isNarrow]);
 
   const handleChangeFilter = React.useCallback((e: any) => {
     const { value } = e.target;
@@ -191,7 +259,7 @@ export function UsersTable(): JSX.Element {
   const renderToolbar = React.useMemo(() => {
     return (
       <div style={{
-        width: tableWidth ? `min(${tableWidth}px, calc(100vw - 24px))` : '100%',
+        width: isNarrow ? '100%' : (tableWidth ? `min(${tableWidth}px, calc(100vw - 24px))` : '100%'),
         display: 'flex',
         alignItems: 'flex-end',
         gap: 8,
@@ -252,7 +320,7 @@ export function UsersTable(): JSX.Element {
         </button>
       </div>
     );
-  }, [nameQuery, handleNameSearch, filterLocation, allLocations, handleChangeFilter, handleReset, isFilterActive, tableWidth]);
+  }, [nameQuery, handleNameSearch, filterLocation, allLocations, handleChangeFilter, handleReset, isFilterActive, tableWidth, isNarrow]);
 
   return (
     <>
@@ -260,7 +328,7 @@ export function UsersTable(): JSX.Element {
         marginTop: 10,
         display: 'flex',
         flexDirection: 'column',
-        width: 'fit-content',
+        width: isNarrow ? 'calc(100vw - 24px)' : 'fit-content',
         maxWidth: 'calc(100vw - 24px)',
         alignItems: 'stretch',
       }}>
