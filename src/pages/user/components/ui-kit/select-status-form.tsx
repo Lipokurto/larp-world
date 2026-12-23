@@ -12,6 +12,7 @@ type Props = {
   onSelectChange?: (item: any) => void,
   isFloat?: boolean,
   error?: string,
+  wide?: boolean,
 }
 
 export function SelectStatusForm(props: Props): JSX.Element {
@@ -70,7 +71,7 @@ export function SelectStatusForm(props: Props): JSX.Element {
   }, [props]);
 
   return (
-    <div className={s.container}>
+    <div className={props.wide ? `${s.container} ${s.wide}` : s.container}>
       <div className={s.label}>{props.label}</div>
       {renderContent}
     </div>

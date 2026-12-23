@@ -9,12 +9,13 @@ type Props = {
   isLoading?: boolean,
   onSelectChange?: (e: React.ChangeEvent<HTMLSelectElement>) => void,
   options: JSX.Element,
+  wide?: boolean,
 }
 
 export function SelectAchivmentForm(props: Props): JSX.Element {
   if (props.isLoading) {
     return (
-      <div className={s.container}>
+      <div className={props.wide ? `${s.container} ${s.wide}` : s.container}>
         <div className={s.label}>{props.label}</div>
         <ContentLoader
           speed={1}
@@ -30,7 +31,7 @@ export function SelectAchivmentForm(props: Props): JSX.Element {
   }
 
   return (
-    <div className={s.container}>
+    <div className={props.wide ? `${s.container} ${s.wide}` : s.container}>
       <div className={s.label}>{props.label}</div>
       <select
         name={props.name}

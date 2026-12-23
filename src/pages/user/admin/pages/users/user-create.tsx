@@ -16,7 +16,11 @@ type UserData = {
   locationId: string,
 }
 
-export function UserCreate(): JSX.Element {
+type Props = {
+  onCreated?: () => void,
+}
+
+export function UserCreate(props: Props): JSX.Element {
   const [isLoading, setIsLoading] = React.useState<boolean>(false);
   const [userData, setUserData] = React.useState<UserData>({
     fullName: '',
@@ -68,6 +72,8 @@ export function UserCreate(): JSX.Element {
         if (isMounted.current) {
           toast.success('Данные успешно обновлены');
         }
+
+        props.onCreated?.();
       } catch (error) {
         if (isMounted.current) {
           toast.error('Что-то пошло не так');
@@ -80,7 +86,7 @@ export function UserCreate(): JSX.Element {
     }
   }
     return undefined;
-  }, [userData]);
+  }, [userData, props]);
 
   return (
     <>

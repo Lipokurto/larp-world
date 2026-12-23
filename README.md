@@ -17,28 +17,9 @@ npm run build:dev
 .env не хранятся в репозитории
 
 ДЛЯ ЗАПУСКА ПРОЕКТА ЛОКАЛЬНО:
-в файле src\pages\main\main.tsx
+npm run start:dev
 
-const handleLogin = React.useCallback(async (e: React.MouseEvent) => {
-e.nativeEvent.stopImmediatePropagation();
-
-    try {
-      dispatch(loginSuccess({
-        id: '№№№№№№',
-        href: 'https://vk.com/id№№№№№№№',
-        accessToken: 'userResponse.access_token',
-      }));
-      navigate('/user');
-    } catch (error: any) {
-      dispatch(loginFailure(error.message));
-      toast.error('Ошибка авторизации');
-    }
-
-}, [dispatch]);
-
-НЕ КОММИТИМ ЭТИ ИЗМЕНЕНИЯ
-
-запускаем сервер через node server.js
+Команда поднимает сайт и сервер из соседней папки SERVER. В режиме разработки нажатие входа через ВК отправляет на сервер запрос `/auth/dev`. Сервер подтверждает тестового пользователя с vk id 245000000, и кабинет открывается уже по данным из базы.
 
 # Смена года мероприятия
 

@@ -39,7 +39,8 @@
     "vk-openapi": "^0.1.2"
   },
   "scripts": {
-    "start:dev": "env-cmd -f .env.dev react-scripts --openssl-legacy-provider start",
+    "start:dev": "node scripts/start-dev.js",
+    "start:dev:app": "env-cmd -f .env.dev react-scripts --openssl-legacy-provider start",
     "start:prod": "env-cmd -f .env.prod react-scripts --openssl-legacy-provider start",
     "build": "env-cmd -f .env.prod react-scripts --openssl-legacy-provider build",
     "test": "react-scripts test",

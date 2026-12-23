@@ -146,7 +146,12 @@ const renderElement = React.useMemo(() => {
   <>
     <Chapter chapter='Личный кабинет' />
     <div className={s.loginContainer}>
-      <img src={exitImage} width={30} onClick={handleLogout} />
+      {userData && (
+        <div className={s.loginName}>
+          Вы вошли как, {[userData.lastName.value, userData.firstName.value, userData.middleName.value].filter(Boolean).join(' ')}
+        </div>
+      )}
+      <img src={exitImage} width={30} onClick={handleLogout} alt='Выйти' />
     </div>
 
     {renderElement}

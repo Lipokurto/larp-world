@@ -47,6 +47,9 @@ type Props = {
   error?: string,
   isAdmin?: boolean,
   options?: JSX.Element,
+  width?: string,
+  compact?: boolean,
+  wide?: boolean,
 }
 
 export function SelectForm(props: Props): JSX.Element {
@@ -71,7 +74,7 @@ export function SelectForm(props: Props): JSX.Element {
 
     if (props.disabled) {
       return (
-        <div className={s.inputOff}>
+        <div className={s.inputOff} style={props.width ? { width: props.width } : undefined}>
           {locationName}
         </div>
       );
@@ -81,6 +84,7 @@ export function SelectForm(props: Props): JSX.Element {
       <select
         name={props.name}
         className={s.inputOn}
+        style={props.width ? { width: props.width } : undefined}
         value={props.value}
         onChange={props.onSelectChange}
         disabled={props.disabled}
@@ -94,7 +98,15 @@ export function SelectForm(props: Props): JSX.Element {
   }, [props, locationName]);
 
   return (
-    <div className={s.container}>
+    <div
+      className={props.wide ? `${s.container} ${s.wide}` : s.container}
+      style={props.compact || props.width ? {
+        width: props.width,
+        height: 'auto',
+        margin: props.compact ? 0 : undefined,
+        padding: props.compact ? 0 : undefined,
+      } : undefined}
+    >
       <div className={s.label}>{props.label}</div>
       {renderContent}
     </div>

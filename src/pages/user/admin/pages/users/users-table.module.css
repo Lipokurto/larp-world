@@ -1,0 +1,122 @@
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.card {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
+  color: #efe2c4;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cardName {
+  flex: 1;
+  min-width: 0;
+  font-family: 'Oswald', sans-serif;
+  font-size: 20px;
+  line-height: 1.2;
+  color: #efe2c4;
+}
+
+.cardId {
+  flex: 0 0 auto;
+  color: #e2cc96;
+  font-size: 14px;
+}
+
+.cardLink {
+  display: inline-block;
+  margin-top: 6px;
+  color: #d4b06a;
+  word-break: break-all;
+}
+
+.cardMeta {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 4px 8px;
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.cardLabel {
+  color: #e2cc96;
+}
+
+.cardStatuses {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.cardStatus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #e2cc96;
+}
+
+.cardStatus a {
+  color: #d4b06a;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.actionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
+  color: #e7d3a4;
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.actionButton:hover {
+  background: rgba(24, 16, 10, 0.95);
+  border-color: #d4b06a;
+  color: #f3e2b8;
+}
+
+.actionIcon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: #e2cc96;
+}
+
+@media only screen and (max-width: 399px) {
+  .actionButton {
+    width: 44px;
+    padding: 0;
+  }
+
+  .actionLabel {
+    display: none;
+  }
+}

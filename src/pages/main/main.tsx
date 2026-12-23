@@ -18,9 +18,10 @@ import vkImage from '../../assets/icons/social/vk.png';
 import { getRules, getVideos } from '../../api/materials';
 import { SidePanel } from './side-panel';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { loginFailure, loginStart } from '../../redux/user-slice';
+import { loginFailure, loginStart, loginSuccess } from '../../redux/user-slice';
 import { Link, Rules } from './type';
 import { getAuthUrl } from '../user/utils/auth-utils';
+import { confirmDevAuth } from './dev-user';
 
 import s from './main.module.scss';
 
@@ -143,17 +144,23 @@ export function Main(): JSX.Element {
     try {
       dispatch(loginStart());
 
-      const clientId = process.env.REACT_APP_VK_ID;
-      const redirectUri = `${window.location.origin}/auth/callback`;
-      const scope = 'offline';
+      if (process.env.REACT_APP_NEW === 'prod') {
+        const clientId = process.env.REACT_APP_VK_ID;
+        const redirectUri = `${window.location.origin}/auth/callback`;
+        const scope = 'offline';
 
-      const authUrl = await getAuthUrl(clientId, redirectUri, scope);
-      window.location.href = authUrl;
+        const authUrl = await getAuthUrl(clientId, redirectUri, scope);
+        window.location.href = authUrl;
+      } else {
+        const user = await confirmDevAuth();
+        dispatch(loginSuccess(user));
+        navigate('/user');
+      }
     } catch (error: any) {
       dispatch(loginFailure(error.message));
       toast.error('Ошибка авторизации');
     }
-  }, [dispatch]);
+  }, [dispatch, navigate]);
 
   const renderVideos = React.useMemo(() => {
     if (isVideoLoading || videoObject.length === 0) {

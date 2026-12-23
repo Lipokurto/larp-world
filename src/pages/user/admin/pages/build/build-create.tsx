@@ -8,7 +8,13 @@ import { BuildingsData } from './builds-table';
 import { createBuilding } from '../../../../../api/buildings';
 import { useAppSelector } from '../../../../../redux/hooks';
 
-export function BuildCreate(): JSX.Element {
+import s from './build-create.module.css';
+
+type Props = {
+  onCreated?: () => void,
+}
+
+export function BuildCreate(props: Props): JSX.Element {
   const [isLoading, setIsLoading] = React.useState<boolean>(false);
   const [buildingData, setBuildingData] = React.useState<BuildingsData>({
     name: '',
@@ -17,7 +23,7 @@ export function BuildCreate(): JSX.Element {
     locationId: '',
   });
 
-  const { locations, buildings } = useAppSelector((state) => state.appData);
+  const { allLocations, buildings } = useAppSelector((state) => state.appData);
 
   const handleChange = React.useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -40,13 +46,14 @@ export function BuildCreate(): JSX.Element {
         });
 
         toast.success('Данные успешно обновлены');
+        props.onCreated?.();
       } catch (error) {
         toast.error('Что-то пошло не так');
       }
       setIsLoading(false);
 
     return undefined;
-  }, [buildingData]);
+  }, [buildingData, props]);
 
   const renderTypeOptions = React.useMemo(() => {
     return (
@@ -94,12 +101,12 @@ export function BuildCreate(): JSX.Element {
           value={buildingData.locationId}
           name='locationId'
           onSelectChange={handleChange}
-          locationsList={locations}
+          locationsList={allLocations}
           isAdmin
         />
 
         <div>
-          <button onClick={handleSubmit}>СОЗДАТЬ строение</button>
+          <button type='button' className={s.submit} onClick={handleSubmit} disabled={isLoading}>Создать строение</button>
         </div>
       </div>
 

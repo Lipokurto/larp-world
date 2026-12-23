@@ -38,6 +38,21 @@
   font-size: 15px;
 }
 
+.action {
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
+  color: #e7d3a4;
+  font-family: 'Oswald', sans-serif;
+  font-size: 15px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.action:hover {
+  border-color: #d4b06a;
+  color: #f3e2b8;
+}
+
 .button:hover {
   animation-name: imgAnimation;
   animation-duration: 1s;
@@ -53,6 +68,7 @@
 
 .inputContainer {
   width: 500px;
+  max-width: 100%;
   display: flex;
   flex-wrap: wrap;
 }

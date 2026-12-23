@@ -1,35 +1,46 @@
 import React from 'react';
 
-import { UserEdit, UsersTable, UserCreate } from './users';
+import { UserEdit, UsersTable } from './users';
 
 type Props = {
   status: string,
+  resetKey: number,
+  onEditingIdChange: (id?: string) => void,
 };
 
 export function UsersSelector(props: Props): JSX.Element {
   const [action, setAction] = React.useState<string>('table');
+  const [editUserId, setEditUserId] = React.useState<string | undefined>(undefined);
 
-  const renderUserAction = React.useMemo(() => {
-    if (action === 'create') {
-      return <UserCreate />
-    }
+  React.useEffect(() => {
+    setAction('table');
+    setEditUserId(undefined);
+  }, [props.resetKey]);
 
-    if (action === 'edit') {
-      return <UserEdit status={props.status} />
-    }
+  React.useEffect(() => {
+    props.onEditingIdChange(action === 'edit' ? editUserId : undefined);
+  }, [action, editUserId, props.onEditingIdChange]);
 
-    return <UsersTable status={props.status} />
-  }, [action, props.status]);
+  React.useEffect(() => () => {
+    props.onEditingIdChange(undefined);
+  }, [props.onEditingIdChange]);
 
-  return (
-    <>
-      <div style={{ display: 'flex', justifyContent: 'center' }}>
-        <button onClick={() => setAction('table')} disabled={action === 'table'}>Таблица</button>
-        <button onClick={() => setAction('edit')} disabled={action === 'edit'}>Редактировать</button>
-        {props.status === 'ADMIN' && <button onClick={() => setAction('create')} disabled={action === 'create'}>Создать</button>}
-      </div>
+  const handleEditPlayer = React.useCallback((player: {
+    id: number,
+    vkLink: string,
+  }) => {
+    setEditUserId(String(player.id));
+    setAction('edit');
+  }, []);
 
-      {renderUserAction}
-    </>
-  )
+  if (action === 'edit') {
+    return (
+      <UserEdit
+        status={props.status}
+        initialUserId={editUserId}
+      />
+    );
+  }
+
+  return <UsersTable onEdit={handleEditPlayer} canCreate={props.status === 'ADMIN'} status={props.status} />;
 }

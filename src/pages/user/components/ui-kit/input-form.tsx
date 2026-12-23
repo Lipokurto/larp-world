@@ -13,6 +13,7 @@ type Props = {
   isLoading?: boolean,
   onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void,
   error?: string,
+  wide?: boolean,
 }
 
 export function InputForm(props: Props): JSX.Element {
@@ -70,7 +71,7 @@ export function InputForm(props: Props): JSX.Element {
   }, [props]);
 
   return (
-    <div className={s.container}>
+    <div className={props.wide ? `${s.container} ${s.wide}` : s.container}>
       <div className={s.label}>{props.label}</div>
       {renderContent}
     </div>

@@ -6,9 +6,24 @@
 
 .loginContainer {
   display: flex;
-  flex-direction: column;
-  margin: 10px;
+  flex-direction: row;
+  justify-content: center;
+  margin: 10px auto;
   align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 20px);
+}
+
+.loginName {
+  color: #e2cc96;
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.loginContainer img {
+  flex: 0 0 auto;
 }
 
 .formContainer {
