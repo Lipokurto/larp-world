@@ -29,6 +29,7 @@ export type AchivmentItem = {
 
 interface AppDataState {
   locations: LocationItem[],
+  allLocations: LocationItem[],
   buildings: BuildingItem[],
   achivments: AchivmentItem[],
   loading: boolean,
@@ -37,6 +38,7 @@ interface AppDataState {
 
 const initialState: AppDataState = {
   locations: [],
+  allLocations: [],
   buildings: [],
   achivments: [],
   loading: false,
@@ -72,6 +74,7 @@ const appDataSlice = createSlice({
       })
       .addCase(fetchAppData.fulfilled, (state, action) => {
         state.loading = false;
+        state.allLocations = action.payload.locations;
         state.locations = action.payload.locations.filter(p => p.game_year === currentGameYear);
         state.buildings = action.payload.buildings;
         state.achivments = action.payload.achivments;

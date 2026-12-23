@@ -53,7 +53,7 @@ export function UsersTable(props: Props): JSX.Element {
   const [filterLocation, setFilterLocation] = React.useState<string | undefined>(undefined);
   const [storePlayersData, setStorePlayersData] = React.useState<PlayersData[]>([]);
   const [playersData, setPlayersData] = React.useState<PlayersData[]>([]);
-  const { locations } = useAppSelector((state) => state.appData);
+  const { allLocations } = useAppSelector((state) => state.appData);
 
   React.useEffect(() => {
     const fetchPlayerInfo = async () => {
@@ -87,7 +87,7 @@ export function UsersTable(props: Props): JSX.Element {
   React.useEffect(() => {
     const filteredData = storePlayersData.filter(e => e.locationId === filterLocation);
     setPlayersData(filterLocation ? filteredData : storePlayersData);
-  }, [filterLocation])
+  }, [filterLocation, storePlayersData])
 
   const renderUsersTable = React.useMemo(() => {
     const columns: TableColumn<PlayersData>[] = [
@@ -127,12 +127,12 @@ export function UsersTable(props: Props): JSX.Element {
     }
 
     return <div>Некого показывать</div>;
-  }, [playersData, storePlayersData, filterLocation]);
+  }, [playersData, storePlayersData, filterLocation, allLocations]);
 
   const handleChangeFilter = React.useCallback((e: any) => {
     const { value } = e.target;
-    setFilterLocation(value);
-  }, [storePlayersData, filterLocation, playersData]);
+    setFilterLocation(value === '0' ? undefined : value);
+  }, []);
 
   const handleReset = React.useCallback(() => {
     setFilterLocation(undefined);
@@ -144,15 +144,15 @@ export function UsersTable(props: Props): JSX.Element {
         <SelectForm
           label='Фильтр по локации'
           name='locationId'
-          value={filterLocation || ''}
+          value={filterLocation || '0'}
           onSelectChange={handleChangeFilter}
-          locationsList={locations}
+          locationsList={allLocations}
           isAdmin={true}
         />
         <button style={{ marginTop: '-10px' }} onClick={handleReset}>Сброс фильтра</button>
       </div>
     )
-  }, [filterLocation]);
+  }, [filterLocation, allLocations, handleChangeFilter, handleReset]);
 
   const renderBudgetStatistic = React.useMemo(() => {
     let sum = 0;

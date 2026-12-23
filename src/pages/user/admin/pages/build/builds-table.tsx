@@ -43,7 +43,7 @@ export function BuildsTable(): JSX.Element {
   const [filterLocation, setFilterLocation] = React.useState<string | undefined>(undefined);
   const [storeBuildingsData, setStoreBuildingsData] = React.useState<BuildingsData[]>([]);
   const [buildingsData, setBuildingsData] = React.useState<BuildingsData[]>([]);
-  const { locations } = useAppSelector((state) => state.appData);
+  const { allLocations } = useAppSelector((state) => state.appData);
 
   React.useEffect(() => {
     const fetchBuildingsInfo = async () => {
@@ -70,7 +70,7 @@ export function BuildsTable(): JSX.Element {
   React.useEffect(() => {
     const filteredData = storeBuildingsData.filter(e => e.locationId === filterLocation);
     setBuildingsData(filterLocation ? filteredData : storeBuildingsData);
-  }, [filterLocation])
+  }, [filterLocation, storeBuildingsData])
 
   const renderTable = React.useMemo(() => {
     const columns: TableColumn<BuildingsData>[] = [
@@ -100,12 +100,12 @@ export function BuildsTable(): JSX.Element {
     }
 
     return null;
-  }, [buildingsData, storeBuildingsData, filterLocation]);
+  }, [buildingsData, storeBuildingsData, filterLocation, allLocations]);
 
   const handleChangeFilter = React.useCallback((e: any) => {
     const { value } = e.target;
-    setFilterLocation(value);
-  }, [storeBuildingsData, filterLocation, buildingsData]);
+    setFilterLocation(value === '0' ? undefined : value);
+  }, []);
 
   const handleReset = React.useCallback(() => {
     setFilterLocation(undefined);
@@ -117,15 +117,15 @@ export function BuildsTable(): JSX.Element {
         <SelectForm
           label='Фильтр по локации'
           name='locationId'
-          value={filterLocation || ''}
+          value={filterLocation || '0'}
           onSelectChange={handleChangeFilter}
-          locationsList={locations}
+          locationsList={allLocations}
           isAdmin={true}
         />
         <button style={{ marginTop: '-10px' }} onClick={handleReset}>Сброс фильтра</button>
       </div>
     )
-  }, [filterLocation]);
+  }, [filterLocation, allLocations, handleChangeFilter, handleReset]);
 
   return (
     <>

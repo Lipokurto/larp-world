@@ -1,7 +1,7 @@
 import { useAppSelector } from '../../../redux/hooks';
 
 export function getLocationNameById(id: number): string {
-    const { locations } = useAppSelector((state) => state.appData);
+  const { allLocations } = useAppSelector((state) => state.appData);
 
-  return locations.find(p => p.id === id)?.name || '-';
+  return allLocations.find(p => p.id === id)?.name || '-';
 }
