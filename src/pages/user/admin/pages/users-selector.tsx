@@ -8,16 +8,13 @@ type Props = {
 
 export function UsersSelector(props: Props): JSX.Element {
   const [action, setAction] = React.useState<string>('table');
-  const [editTarget, setEditTarget] = React.useState<{
-    id: string,
-    link: string,
-  } | undefined>(undefined);
+  const [editUserId, setEditUserId] = React.useState<string | undefined>(undefined);
 
   const handleEditPlayer = React.useCallback((player: {
     id: number,
     vkLink: string,
   }) => {
-    setEditTarget({ id: String(player.id), link: player.vkLink });
+    setEditUserId(String(player.id));
     setAction('edit');
   }, []);
 
@@ -30,8 +27,7 @@ export function UsersSelector(props: Props): JSX.Element {
       return (
         <UserEdit
           status={props.status}
-          initialUserId={editTarget?.id}
-          initialLink={editTarget?.link}
+          initialUserId={editUserId}
         />
       )
     }
@@ -41,13 +37,12 @@ export function UsersSelector(props: Props): JSX.Element {
     }
 
     return <UsersTable onEdit={handleEditPlayer} />
-  }, [action, props.status, editTarget, handleEditPlayer]);
+  }, [action, props.status, editUserId, handleEditPlayer]);
 
   return (
     <>
       <div style={{ display: 'flex', justifyContent: 'center' }}>
         <button onClick={() => setAction('table')} disabled={action === 'table'}>Таблица</button>
-        <button onClick={() => { setEditTarget(undefined); setAction('edit'); }} disabled={action === 'edit'}>Редактировать</button>
         {props.status === 'ADMIN' && <button onClick={() => setAction('create')} disabled={action === 'create'}>Создать</button>}
         <button onClick={() => setAction('stats')} disabled={action === 'stats'}>Статистика</button>
       </div>
