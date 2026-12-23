@@ -1,6 +1,8 @@
 import React from 'react';
 
-import './nav-button.css';
+import navButtonImg from '../../assets/background/nav_button.png';
+
+import s from './nav-button.module.css';
 
 type Props = {
   text: string,
@@ -9,6 +11,9 @@ type Props = {
 
 export function NavButton({ text, onclick }: Props): JSX.Element {
   return (
-    <button className='btn effect' onClick={onclick}><span>{text}</span></button>
+    <button className={s.container} onClick={onclick}>
+      <span className={s.label}>{text}</span>
+      <img src={navButtonImg} className={s.navImg} width={350} />
+    </button>
   )
 }

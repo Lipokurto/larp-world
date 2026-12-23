@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ListItem } from '../navigation/lists/type';
 
+import linkImg from '../../assets/background/link_button.png';
+
 import s from './list.module.css';
 
 type Props = {
@@ -28,8 +30,10 @@ export function List(props: Props): JSX.Element {
               className={s.item}
               onClick={handleClose}
             >
-              <span className={s.label}>{p.label}</span>
-              <br />
+              <div className={s.linkContainer}>
+                <span className={s.label}>{p.label}</span>
+                <img src={linkImg} width={250} className={s.linkImg}/>
+              </div>
             </Link>
           )
         })
