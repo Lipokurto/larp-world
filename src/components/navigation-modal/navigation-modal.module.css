@@ -91,31 +91,14 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 110px;
+  height: 78px;
   padding-bottom: 0;
 }
 
 .footerImg {
   position: absolute;
-  bottom: -75%;
+  bottom: -105%;
   left: 50%;
   transform: translateX(-50%);
   pointer-events: none;
-}
-
-.closeBtn {
-  cursor: pointer;
-  font-weight: 500;
-  padding: 4px 8px;
-  border-radius: 8px;
-  border: none;
-  font-size: 18px;
-  color: wheat;
-  background: black;
-  transition: all 0.25s ease;
-  box-shadow: 0 5px 20px 0 rgba(0, 0, 0, 0.06);
-  position: absolute;
-  right: 0;
-  top: 0;
-  align-self: flex-end;
 }
