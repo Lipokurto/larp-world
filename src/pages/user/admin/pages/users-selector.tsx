@@ -36,7 +36,7 @@ export function UsersSelector(props: Props): JSX.Element {
       return <UsersStatistics status={props.status} />
     }
 
-    return <UsersTable onEdit={handleEditPlayer} />
+    return <UsersTable onEdit={handleEditPlayer} canCreate={props.status === 'ADMIN'} />
   }, [action, props.status, editUserId, handleEditPlayer]);
 
   return (

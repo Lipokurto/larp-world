@@ -10,6 +10,7 @@ import { getLocationNameById } from '../../../utils/get-location-name-by-id';
 import { useAppSelector } from '../../../../../redux/hooks';
 import filterResetIcon from '../../../../../assets/icons/filter-reset.png';
 import editPlayerIcon from '../../../../../assets/icons/edit-player.png';
+import { CreateUserModal } from './create-user-modal';
 
 import s from './users-table.module.css';
 
@@ -152,6 +153,7 @@ function PlayerCard(props: {
 
 type TableProps = {
   onEdit: (player: PlayersData) => void,
+  canCreate?: boolean,
 }
 
 export function UsersTable(props: TableProps): JSX.Element {
@@ -162,7 +164,33 @@ export function UsersTable(props: TableProps): JSX.Element {
   const [tableWidth, setTableWidth] = React.useState<number | undefined>(undefined);
   const tableBoxRef = React.useRef<HTMLDivElement>(null);
   const [isNarrow, setIsNarrow] = React.useState(() => window.matchMedia('(max-width: 1330px)').matches);
+  const [isCreateOpen, setIsCreateOpen] = React.useState<boolean>(false);
   const { allLocations } = useAppSelector((state) => state.appData);
+
+  const fetchPlayerInfo = React.useCallback(async () => {
+    try {
+      const response = await axios.get(playersTable);
+      const playersDataDTO: PlayersData[] = response.data
+        .filter((e: any) => e.status !== 'ADMIN')
+        .map((p: any) => ({
+          id: p.vk_id,
+          fullName: `${p.last_name} ${p.first_name} ${p.mid_name || ''}`,
+          char: p.char_name,
+          vkLink: p.vk_link,
+          locationId: p.location_id?.toString(),
+          request: p.player_request,
+          role: p.role,
+          photo: p.photo_check,
+          payment: p.payment,
+          story: p.story_link,
+          achivments: p.achivments || [],
+        }));
+      setStorePlayersData(() => playersDataDTO);
+      setPlayersData(() => playersDataDTO);
+    } catch (err) {
+      toast.error('Ошибка при получении данных');
+    }
+  }, []);
 
   React.useEffect(() => {
     const media = window.matchMedia('(max-width: 1330px)');
@@ -175,33 +203,8 @@ export function UsersTable(props: TableProps): JSX.Element {
   }, []);
 
   React.useEffect(() => {
-    const fetchPlayerInfo = async () => {
-      try {
-        const response = await axios.get(playersTable);
-        const playersDataDTO: PlayersData[] = response.data
-          .filter((e: any) => e.status !== 'ADMIN')
-          .map((p: any) => ({
-            id: p.vk_id,
-            fullName: `${p.last_name} ${p.first_name} ${p.mid_name || ''}`,
-            char: p.char_name,
-            vkLink: p.vk_link,
-            locationId: p.location_id?.toString(),
-            request: p.player_request,
-            role: p.role,
-            photo: p.photo_check,
-            payment: p.payment,
-            story: p.story_link,
-            achivments: p.achivments || [],
-          }));
-          setStorePlayersData(() => playersDataDTO);
-          setPlayersData(() =>playersDataDTO);
-      } catch (err) {
-        toast.error('Ошибка при получении данных');
-      }
-    }
-
     fetchPlayerInfo();
-  }, []);
+  }, [fetchPlayerInfo]);
 
   React.useEffect(() => {
     const filteredData = storePlayersData.filter((player) => {
@@ -382,9 +385,21 @@ export function UsersTable(props: TableProps): JSX.Element {
         }}>
           <h3 style={{ color: '#efe2c4', textAlign: 'center' }}>Список всех заявок</h3>
           {renderToolbar}
+          {props.canCreate && (
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}>
+              <button type='button' onClick={() => setIsCreateOpen(true)}>Добавить пользователя</button>
+            </div>
+          )}
           {renderUsersTable}
         </div>
       </div>
+
+      {isCreateOpen && (
+        <CreateUserModal
+          onClose={() => setIsCreateOpen(false)}
+          onCreated={fetchPlayerInfo}
+        />
+      )}
 
       <Toaster
         position="bottom-left"
