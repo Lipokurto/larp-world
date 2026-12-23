@@ -8,6 +8,7 @@ import { renderStatusIcon, renderStatusIconFloat } from '../../../components/ui-
 import { renderAchivments, SelectForm } from '../../../components/ui-kit';
 import { getLocationNameById } from '../../../utils/get-location-name-by-id';
 import { useAppSelector } from '../../../../../redux/hooks';
+import filterResetIcon from '../../../../../assets/icons/filter-reset.png';
 
 export const darkTheme = {
   headCells: {
@@ -78,6 +79,8 @@ export function UsersTable(): JSX.Element {
   const [nameQuery, setNameQuery] = React.useState<string>('');
   const [storePlayersData, setStorePlayersData] = React.useState<PlayersData[]>([]);
   const [playersData, setPlayersData] = React.useState<PlayersData[]>([]);
+  const [tableWidth, setTableWidth] = React.useState<number | undefined>(undefined);
+  const tableBoxRef = React.useRef<HTMLDivElement>(null);
   const { allLocations } = useAppSelector((state) => state.appData);
 
   React.useEffect(() => {
@@ -119,6 +122,17 @@ export function UsersTable(): JSX.Element {
     setPlayersData(filteredData);
   }, [filterLocation, nameQuery, storePlayersData])
 
+  React.useLayoutEffect(() => {
+    if (filterLocation || nameQuery.trim() || !tableBoxRef.current) {
+      return;
+    }
+
+    const width = Math.round(tableBoxRef.current.getBoundingClientRect().width);
+    if (width > 0) {
+      setTableWidth(width);
+    }
+  }, [playersData, filterLocation, nameQuery]);
+
   const renderUsersTable = React.useMemo(() => {
     const columns: TableColumn<PlayersData>[] = [
       { name: 'Ачивки', cell: (row: PlayersData) => renderAchivments(row.achivments), width: '50px' },
@@ -150,7 +164,7 @@ export function UsersTable(): JSX.Element {
 
     if (playersData.length > 0) {
       return (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div ref={tableBoxRef} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <DataTable columns={columns} data={data} theme='dark' customStyles={darkTheme}/>
         </div>
       )
@@ -170,12 +184,41 @@ export function UsersTable(): JSX.Element {
 
   const handleReset = React.useCallback(() => {
     setFilterLocation(undefined);
-    setNameQuery('');
   }, []);
 
-  const renderFilter = React.useMemo(() => {
+  const isFilterActive = Boolean(filterLocation);
+
+  const renderToolbar = React.useMemo(() => {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <div style={{
+        width: tableWidth ? `min(${tableWidth}px, calc(100vw - 24px))` : '100%',
+        display: 'flex',
+        alignItems: 'flex-end',
+        gap: 8,
+        margin: '4px 0 12px',
+        boxSizing: 'border-box',
+      }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ color: '#e2cc96', fontSize: 15, marginBottom: 4 }}>Поиск по ФИО, ссылке ВК или vk id</div>
+          <input
+            name='playerSearch'
+            type='text'
+            value={nameQuery}
+            onChange={handleNameSearch}
+            style={{
+              color: '#efe2c4',
+              backgroundColor: 'rgba(8, 6, 5, 0.92)',
+              width: '100%',
+              height: 32,
+              boxSizing: 'border-box',
+              fontSize: 20,
+              fontFamily: 'Oswald',
+              border: '1px solid rgba(168, 132, 70, 0.85)',
+              padding: '4px 8px',
+            }}
+          />
+        </div>
+
         <SelectForm
           label='Фильтр по локации'
           name='locationId'
@@ -183,45 +226,46 @@ export function UsersTable(): JSX.Element {
           onSelectChange={handleChangeFilter}
           locationsList={allLocations}
           isAdmin={true}
+          width='min(300px, 46vw)'
+          compact={true}
         />
-        <button style={{ marginTop: '-10px' }} onClick={handleReset}>Сброс фильтра</button>
-      </div>
-    )
-  }, [filterLocation, allLocations, handleChangeFilter, handleReset]);
 
-  const renderNameSearch = React.useMemo(() => {
-    return (
-      <div style={{ width: 'min(720px, 100%)', margin: '4px 0 12px' }}>
-        <div style={{ color: '#e2cc96', fontSize: 15, marginBottom: 4 }}>Поиск по ФИО, ссылке ВК или vk id</div>
-        <input
-          name='playerSearch'
-          type='text'
-          value={nameQuery}
-          onChange={handleNameSearch}
+        <button
+          type='button'
+          aria-label='Сброс фильтра'
+          title='Сброс фильтра'
+          disabled={!isFilterActive}
+          onClick={handleReset}
           style={{
-            color: '#efe2c4',
-            backgroundColor: 'rgba(8, 6, 5, 0.92)',
-            width: '100%',
-            boxSizing: 'border-box',
-            fontSize: 20,
-            fontFamily: 'Oswald',
-            border: '1px solid rgba(168, 132, 70, 0.85)',
-            padding: '4px 8px',
+            width: 36,
+            height: 32,
+            padding: 0,
+            border: 'none',
+            background: 'transparent',
+            cursor: isFilterActive ? 'pointer' : 'default',
+            opacity: isFilterActive ? 1 : 0.28,
+            filter: isFilterActive ? 'none' : 'grayscale(1)',
+            flex: '0 0 auto',
           }}
-        />
+        >
+          <img src={filterResetIcon} alt='' style={{ width: 32, height: 32, display: 'block' }} />
+        </button>
       </div>
     );
-  }, [nameQuery, handleNameSearch]);
+  }, [nameQuery, handleNameSearch, filterLocation, allLocations, handleChangeFilter, handleReset, isFilterActive, tableWidth]);
 
   return (
     <>
-      <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <h3 style={{ color: '#efe2c4' }}>Список всех заявок</h3>
-        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
-          {renderFilter}
-        </div>
-
-        {renderNameSearch}
+      <div style={{
+        marginTop: 10,
+        display: 'flex',
+        flexDirection: 'column',
+        width: 'fit-content',
+        maxWidth: 'calc(100vw - 24px)',
+        alignItems: 'stretch',
+      }}>
+        <h3 style={{ color: '#efe2c4', textAlign: 'center' }}>Список всех заявок</h3>
+        {renderToolbar}
         {renderUsersTable}
       </div>
 
