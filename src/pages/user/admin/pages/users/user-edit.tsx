@@ -296,6 +296,7 @@ export function UserEdit(props: Props): JSX.Element {
     <>
       <div className={s.page}>
         <section className={s.card}>
+          <div className={s.identity}>
           <div className={s.header}>
             <div>
               <div className={s.title}>{isEditing && isAdmin ? 'Игрок' : fullName}</div>
@@ -342,6 +343,7 @@ export function UserEdit(props: Props): JSX.Element {
               />
             </div>
           )}
+          </div>
 
           {hasChar && !isEditing && (
             <div className={s.meta}>

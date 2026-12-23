@@ -89,7 +89,7 @@ export function AdminSelector(props: Props): JSX.Element {
     <div>
       <div className={`${s.tabs} ${editingUserId ? s.tabsWithCaption : ''}`}>
         <AdminTab
-          label='Игроки'
+          label={editingUserId ? 'Игрок' : 'Игроки'}
           icon={playersIcon}
           active={page === 'users'}
           caption={editingUserId}
