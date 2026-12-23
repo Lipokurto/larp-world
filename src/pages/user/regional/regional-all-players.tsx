@@ -7,9 +7,84 @@ import { darkTheme, PlayersData } from '../admin/pages/users/users-table';
 import { playersTable } from '../../../api/user';
 import { renderAchivments } from '../components/ui-kit';
 import { getLocationNameById } from '../utils/get-location-name-by-id';
+import { useAppSelector } from '../../../redux/hooks';
+
+import s from './regional-all-players.module.css';
+
+function normalizeSearch(query: string): string {
+  return query
+    .trim()
+    .toLowerCase()
+    .replace(/^(https?:\/\/)+/, '')
+    .replace(/^vk\.com\//, '')
+    .replace(/\/$/, '');
+}
+
+function matchesSearch(player: PlayersData, query: string): boolean {
+  const rawQuery = query.trim().toLowerCase();
+
+  if (!rawQuery) {
+    return true;
+  }
+
+  const normalizedQuery = normalizeSearch(query);
+  const vkLink = (player.vkLink || '').toLowerCase();
+  const screenName = normalizeSearch(vkLink);
+  const vkId = String(player.id);
+
+  return player.fullName.toLowerCase().includes(rawQuery) ||
+    vkLink.includes(rawQuery) ||
+    screenName.includes(normalizedQuery) ||
+    vkId === normalizedQuery ||
+    vkId === normalizedQuery.replace(/^id/, '');
+}
+
+function PlayerCard(props: { player: PlayersData }): JSX.Element {
+  const { player } = props;
+  const locationName = getLocationNameById(Number(player.locationId));
+
+  return (
+    <article className={s.card}>
+      <div className={s.cardHeader}>
+        <div className={s.cardName}>{player.fullName}</div>
+        {renderAchivments(player.achivments)}
+        <div className={s.cardId}>{player.id}</div>
+      </div>
+
+      {player.vkLink
+        ? <a className={s.cardLink} href={player.vkLink} target='_blank' rel='noreferrer'>{player.vkLink}</a>
+        : <div className={s.cardLink}>-</div>}
+
+      <div className={s.cardMeta}>
+        <div className={s.cardLabel}>Игровое имя</div>
+        <div>{player.char || '-'}</div>
+        <div className={s.cardLabel}>Роль</div>
+        <div>{player.role || '-'}</div>
+        <div className={s.cardLabel}>Локация</div>
+        <div>{locationName || '-'}</div>
+      </div>
+    </article>
+  );
+}
 
 export function RegionalAllPlayers(): JSX.Element {
-  const [playersData, setPlayersData] = React.useState<PlayersData[]>([]);
+  const [storePlayersData, setStorePlayersData] = React.useState<PlayersData[]>([]);
+  const [searchQuery, setSearchQuery] = React.useState<string>('');
+  const [tableWidth, setTableWidth] = React.useState<number | undefined>(undefined);
+  const [isNarrow, setIsNarrow] = React.useState(() => window.matchMedia('(max-width: 1299px)').matches);
+  const [isLoaded, setIsLoaded] = React.useState<boolean>(false);
+  const tableBoxRef = React.useRef<HTMLDivElement>(null);
+  const { allLocations } = useAppSelector((state) => state.appData);
+
+  React.useEffect(() => {
+    const media = window.matchMedia('(max-width: 1299px)');
+    const handleChange = () => setIsNarrow(media.matches);
+
+    handleChange();
+    media.addEventListener('change', handleChange);
+
+    return () => media.removeEventListener('change', handleChange);
+  }, []);
 
   React.useEffect(() => {
     const fetchPlayerInfo = async () => {
@@ -22,7 +97,7 @@ export function RegionalAllPlayers(): JSX.Element {
           .filter((e: any) => e.location_id !== 7 && e.location_id !== 8 && e.location_id)
           .map((p: any) => ({
             id: p.vk_id,
-            fullName: `${p.last_name} ${p.first_name} ${p.mid_name || ''}`,
+            fullName: [p.last_name, p.first_name, p.mid_name].filter(Boolean).join(' '),
             char: p.char_name,
             vkLink: p.vk_link,
             locationId: p.location_id?.toString(),
@@ -33,46 +108,98 @@ export function RegionalAllPlayers(): JSX.Element {
             story: p.story_link,
             achivments: p.achivments || [],
           }));
-          setPlayersData(() =>playersDataDTO);
+        setStorePlayersData(playersDataDTO);
       } catch (err) {
         toast.error('Ошибка при получении данных');
+      } finally {
+        setIsLoaded(true);
       }
-    }
+    };
 
     fetchPlayerInfo();
   }, []);
 
+  const playersData = React.useMemo(() => {
+    return storePlayersData.filter((player) => matchesSearch(player, searchQuery));
+  }, [storePlayersData, searchQuery]);
+
+  React.useLayoutEffect(() => {
+    if (isNarrow || searchQuery.trim() || !tableBoxRef.current) {
+      return;
+    }
+
+    const width = Math.round(tableBoxRef.current.getBoundingClientRect().width);
+
+    if (width > 0) {
+      setTableWidth(width);
+    }
+  }, [playersData, searchQuery, isNarrow, allLocations]);
+
   const columns: TableColumn<PlayersData>[] = [
     { name: 'Ачивки', cell: (row: PlayersData) => renderAchivments(row.achivments), width: '50px' },
-    { name: '№', selector: (row: PlayersData, index) => (index || 0) + 1, width: '40px' },
-    { name: 'ФИO', selector: (row: PlayersData) => row.fullName, width: '200px' },
-    { name: 'ВК', cell: (row: PlayersData) => <a href={row.vkLink} target='_blank' rel="noreferrer" style={{ color: '#d4b06a' }}>{row.vkLink}</a>, width: '200px' },
+    { name: 'id', selector: (row: PlayersData) => row.id, width: '110px' },
+    { name: 'ФИО', selector: (row: PlayersData) => row.fullName, width: '200px' },
+    {
+      name: 'ВК',
+      cell: (row: PlayersData) => row.vkLink
+        ? <a href={row.vkLink} target='_blank' rel='noreferrer' style={{ color: '#d4b06a' }}>{row.vkLink}</a>
+        : '-',
+      width: '200px',
+    },
     { name: 'Игровое имя', selector: (row: PlayersData) => row.char || '-', width: '200px' },
     { name: 'Роль', selector: (row: PlayersData) => row.role || '-', width: '200px' },
     { name: 'Локация', selector: (row: PlayersData) => getLocationNameById(Number(row.locationId)) || '-', width: '150px' },
   ];
 
-  const data: PlayersData[] = playersData.map((p, i) => ({
-    id: i,
-    fullName: p.fullName,
-    vkLink: p.vkLink,
-    locationId: p.locationId,
-    photo: p.photo,
-    role: p.role,
-    char: p.char,
-    payment: p.payment,
-    request: p.request,
-    achivments: p.achivments,
-  }))
-
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-      <DataTable columns={columns} data={data} theme='dark' customStyles={darkTheme}/>
+    <div className={s.page}>
+      <div
+        className={`${s.box} ${isNarrow ? s.boxNarrow : ''}`}
+        style={!isNarrow && tableWidth ? { width: `${tableWidth}px` } : undefined}
+      >
+        <div className={s.search}>
+          <div className={s.searchLabel}>Поиск по ФИО, ссылке ВК или id</div>
+          <div className={s.searchField}>
+            <input
+              name='playerSearch'
+              type='text'
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              className={searchQuery ? s.searchInputFilled : s.searchInput}
+            />
+            {searchQuery && (
+              <button
+                type='button'
+                aria-label='Очистить поиск'
+                title='Очистить поиск'
+                onClick={() => setSearchQuery('')}
+                className={s.searchClear}
+              >
+                ×
+              </button>
+            )}
+          </div>
+        </div>
+
+        {playersData.length > 0 && isNarrow && (
+          <div className={s.cards}>
+            {playersData.map((player) => <PlayerCard key={player.id} player={player} />)}
+          </div>
+        )}
+
+        {playersData.length > 0 && !isNarrow && (
+          <div ref={tableBoxRef}>
+            <DataTable columns={columns} data={playersData} theme='dark' customStyles={darkTheme} />
+          </div>
+        )}
+
+        {isLoaded && playersData.length === 0 && <div className={s.empty}>Некого показывать</div>}
+      </div>
 
       <Toaster
         position="bottom-left"
         reverseOrder={false}
       />
     </div>
-  )
+  );
 }
