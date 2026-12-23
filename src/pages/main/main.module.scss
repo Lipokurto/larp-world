@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Oswald:wght@400&family=Playfair+Display:wght@600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Oswald:wght@400&display=swap');
 
 .logo {
   position: relative;
@@ -8,7 +8,7 @@
   justify-content: center;
   flex: 0 0 auto;
   min-height: 0;
-  margin: 18px 0 0;
+  margin: 10px 0 0;
   height: auto;
   padding: 0;
   overflow: visible;
@@ -27,13 +27,15 @@
   min-height: 100vh;
   color: #efe2c4;
   font-family: 'Cinzel', 'Oswald', serif;
-  background-color: #070504;
+  background-color: #140a08;
   background-image:
-    radial-gradient(ellipse at 50% 38%, rgba(78, 24, 14, 0.28), transparent 34%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.28) 42%, rgba(0, 0, 0, 0.72)),
+    radial-gradient(ellipse 78% 62% at 50% 32%, rgba(128, 38, 22, 0.62), rgba(62, 20, 14, 0.34) 46%, transparent 74%),
+    radial-gradient(ellipse at 50% 50%, transparent 38%, rgba(4, 2, 2, 0.55) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.42), transparent 22%, transparent 78%, rgba(0, 0, 0, 0.42)),
     url('../../assets/background/g_back.png');
-  background-size: auto, auto, 240px 240px;
-  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: auto, auto, auto, 240px 240px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-blend-mode: normal, normal, normal, overlay;
 }
 
 .hero {
@@ -218,7 +220,7 @@
   flex-direction: column;
   align-items: center;
   width: min(640px, calc(100% - 64px));
-  margin: 22px 0 22px;
+  margin: 16px 0 22px;
   text-align: center;
   gap: 8px;
 }
@@ -263,7 +265,7 @@
 
   .buttons {
     width: min(580px, calc(100% - 48px));
-    margin-top: 28px;
+    margin-top: 22px;
     margin-bottom: 16px;
     gap: 8px;
   }
@@ -311,7 +313,7 @@
 
   .buttons {
     width: min(360px, calc(100% - 32px));
-    margin: 18px auto 0;
+    margin: 14px auto 0;
   }
 
   .menuRow {
