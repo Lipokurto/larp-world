@@ -87,7 +87,7 @@ function PlayerCard(props: { player: PlayersData }): JSX.Element {
           {renderStatusIcon(Boolean(player.payment))}
         </div>
         <div className={s.cardStatus}>
-          <span>История</span>
+          <span>Квента</span>
           {renderStory(player.story)}
         </div>
       </div>
@@ -177,7 +177,7 @@ export function RegionalTeam(props: Props): JSX.Element {
     { name: 'Заявка', cell: (row: PlayersData) => renderStatusIcon(Boolean(row.request)), width: '50px' },
     { name: 'Фото', cell: (row: PlayersData) => renderStatusIconFloat(row.photo?.toString()), width: '50px' },
     { name: 'Взнос', cell: (row: PlayersData) => renderStatusIcon(Boolean(row.payment)), width: '50px' },
-    { name: 'История', cell: (row: PlayersData) => renderStory(row.story), width: '50px' },
+    { name: 'Квента', cell: (row: PlayersData) => renderStory(row.story), width: '78px' },
   ];
 
   return (

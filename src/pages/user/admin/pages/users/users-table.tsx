@@ -144,7 +144,7 @@ function PlayerCard(props: {
           {player.payment || renderStatusIcon(false)}
         </div>
         <div className={s.cardStatus}>
-          <span>История</span>
+          <span>Квента</span>
           {player.story
             ? <a href={player.story} target='_blank' rel='noreferrer'>Откр.</a>
             : renderStatusIcon(false)}
@@ -245,7 +245,7 @@ export function UsersTable(props: TableProps): JSX.Element {
       { name: 'Заявка', cell: (row: PlayersData) => renderStatusIcon(Boolean(row.request)), width: '50px' },
       { name: 'Фото', cell: (row: PlayersData) => renderStatusIconFloat(row.photo?.toString()), width: '50px' },
       { name: 'Взнос', cell: (row: PlayersData) => row.payment || renderStatusIcon(false), width: '50px' },
-      { name: 'История', cell: (row: PlayersData) => <a href={row.story} target="_blank">{row.story ? 'Откр.' : renderStatusIcon(false)}</a>, width: '50px' },
+      { name: 'Квента', cell: (row: PlayersData) => <a href={row.story} target="_blank">{row.story ? 'Откр.' : renderStatusIcon(false)}</a>, width: '78px' },
     ];
 
     const data: PlayersData[] = playersData.map((p) => ({
