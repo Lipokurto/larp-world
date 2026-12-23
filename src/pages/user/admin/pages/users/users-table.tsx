@@ -9,6 +9,7 @@ import { renderAchivments, SelectForm } from '../../../components/ui-kit';
 import { getLocationNameById } from '../../../utils/get-location-name-by-id';
 import { useAppSelector } from '../../../../../redux/hooks';
 import filterResetIcon from '../../../../../assets/icons/filter-reset.png';
+import editPlayerIcon from '../../../../../assets/icons/edit-player.png';
 
 import s from './users-table.module.css';
 
@@ -76,15 +77,41 @@ function matchesSearch(player: PlayersData, query: string): boolean {
     vkId === normalizedQuery.replace(/^id/, '');
 }
 
-function PlayerCard(props: { player: PlayersData }): JSX.Element {
+function renderEditButton(player: PlayersData, onEdit: (player: PlayersData) => void): JSX.Element {
+  return (
+    <button
+      type='button'
+      aria-label='Редактировать'
+      title='Редактировать'
+      onClick={() => onEdit(player)}
+      style={{
+        width: 28,
+        height: 28,
+        padding: 0,
+        border: 'none',
+        background: 'transparent',
+        cursor: 'pointer',
+        flex: '0 0 auto',
+      }}
+    >
+      <img src={editPlayerIcon} alt='' style={{ width: 28, height: 28, display: 'block' }} />
+    </button>
+  );
+}
+
+function PlayerCard(props: {
+  player: PlayersData,
+  onEdit: (player: PlayersData) => void,
+}): JSX.Element {
   const { player } = props;
   const locationName = getLocationNameById(Number(player.locationId));
 
   return (
     <article className={s.card}>
       <div className={s.cardHeader}>
-        {renderAchivments(player.achivments)}
+        {renderEditButton(player, props.onEdit)}
         <div className={s.cardName}>{player.fullName}</div>
+        {renderAchivments(player.achivments)}
         <div className={s.cardId}>{player.id}</div>
       </div>
 
@@ -123,7 +150,11 @@ function PlayerCard(props: { player: PlayersData }): JSX.Element {
   );
 }
 
-export function UsersTable(): JSX.Element {
+type TableProps = {
+  onEdit: (player: PlayersData) => void,
+}
+
+export function UsersTable(props: TableProps): JSX.Element {
   const [filterLocation, setFilterLocation] = React.useState<string | undefined>(undefined);
   const [nameQuery, setNameQuery] = React.useState<string>('');
   const [storePlayersData, setStorePlayersData] = React.useState<PlayersData[]>([]);
@@ -195,8 +226,9 @@ export function UsersTable(): JSX.Element {
 
   const renderUsersTable = React.useMemo(() => {
     const columns: TableColumn<PlayersData>[] = [
-      { name: 'Ачивки', cell: (row: PlayersData) => renderAchivments(row.achivments), width: '50px' },
+      { name: '', cell: (row: PlayersData) => renderEditButton(row, props.onEdit), width: '44px' },
       { name: 'id', selector: (row: PlayersData) => row.id, width: '110px' },
+      { name: 'Ачивки', cell: (row: PlayersData) => renderAchivments(row.achivments), width: '50px' },
       { name: 'ФИО', selector: (row: PlayersData) => row.fullName, width: '200px' },
       { name: 'ВК', cell: (row: PlayersData) => <a href={row.vkLink} target='_blank' rel="noreferrer" style={{ color: '#d4b06a' }}>{row.vkLink}</a>, width: '200px' },
       { name: 'Персонаж', selector: (row: PlayersData) => row.char || '-', maxWidth: '200px' },
@@ -225,7 +257,7 @@ export function UsersTable(): JSX.Element {
     if (playersData.length > 0 && isNarrow) {
       return (
         <div className={s.cards}>
-          {playersData.map((player) => <PlayerCard key={player.id} player={player} />)}
+          {playersData.map((player) => <PlayerCard key={player.id} player={player} onEdit={props.onEdit} />)}
         </div>
       );
     }
@@ -239,7 +271,7 @@ export function UsersTable(): JSX.Element {
     }
 
     return <div>Некого показывать</div>;
-  }, [playersData, storePlayersData, filterLocation, nameQuery, allLocations, isNarrow]);
+  }, [playersData, storePlayersData, filterLocation, nameQuery, allLocations, isNarrow, props.onEdit]);
 
   const handleChangeFilter = React.useCallback((e: any) => {
     const { value } = e.target;

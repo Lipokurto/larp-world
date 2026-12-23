@@ -11,11 +11,13 @@ import { CreateCharModal } from './create-char-modal/create-char-modal';
 
 type Props = {
   status: string,
+  initialUserId?: string,
+  initialLink?: string,
 };
 
 export function UserEdit(props: Props): JSX.Element {
-  const [userLink, setUserLink] = React.useState<string>('');
-  const [userId, setUserId] = React.useState<string>('');
+  const [userLink, setUserLink] = React.useState<string>(props.initialLink || '');
+  const [userId, setUserId] = React.useState<string>(props.initialUserId || '');
   const [isLoading, setIsLoading] = React.useState<boolean>(false);
   const [userData, setUserData] = React.useState<UserData | undefined>(undefined);
   const [isModalOpen, setIsModalOpen] = React.useState<boolean>(false);
@@ -60,6 +62,16 @@ export function UserEdit(props: Props): JSX.Element {
 
     fetchPlayerInfo();
   }, [userId]);
+
+  React.useEffect(() => {
+    if (!props.initialUserId) {
+      return;
+    }
+
+    setUserId(props.initialUserId);
+    setUserLink(props.initialLink || '');
+    fetchUserInfo(props.initialUserId);
+  }, [props.initialUserId, props.initialLink]);
 
   const renderAddCharButton = React.useMemo(() => (
     <button
