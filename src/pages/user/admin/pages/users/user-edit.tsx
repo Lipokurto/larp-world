@@ -459,8 +459,6 @@ export function UserEdit(props: Props): JSX.Element {
           </div>
 
           <div className={s.participation}>
-            <div className={s.sectionLabel}>Участие</div>
-
           {!isEditing && (
             <div className={s.marks}>
               <div className={s.mark}>
