@@ -9,7 +9,9 @@ import { buildingsTable } from '../../../../../api/buildings';
 import { useAppSelector } from '../../../../../redux/hooks';
 import filterResetIcon from '../../../../../assets/icons/filter-reset.png';
 import editPlayerIcon from '../../../../../assets/icons/edit-player.png';
+import addBuildingIcon from '../../../../../assets/icons/add-building.png';
 import { BuildEditModal } from './build-edit-modal';
+import { BuildCreateModal } from './build-create-modal';
 
 import s from './builds-table.module.css';
 
@@ -144,6 +146,7 @@ export function BuildsTable(): JSX.Element {
   const tableBoxRef = React.useRef<HTMLDivElement>(null);
   const [isNarrow, setIsNarrow] = React.useState(() => window.matchMedia('(max-width: 1330px)').matches);
   const [editingBuilding, setEditingBuilding] = React.useState<BuildingsData | undefined>(undefined);
+  const [isCreateOpen, setIsCreateOpen] = React.useState<boolean>(false);
   const { allLocations } = useAppSelector((state) => state.appData);
 
   React.useEffect(() => {
@@ -437,6 +440,24 @@ export function BuildsTable(): JSX.Element {
         }}>
           <h3 style={{ color: '#efe2c4', textAlign: 'center' }}>Список всех строений</h3>
           {renderToolbar}
+          <div className={s.actions}>
+            <button
+              type='button'
+              className={s.actionButton}
+              aria-label='Добавить строение'
+              title='Добавить строение'
+              onClick={() => setIsCreateOpen(true)}
+            >
+              <span
+                className={s.actionIcon}
+                style={{
+                  WebkitMaskImage: `url(${addBuildingIcon})`,
+                  maskImage: `url(${addBuildingIcon})`,
+                }}
+              />
+              <span className={s.actionLabel}>Добавить строение</span>
+            </button>
+          </div>
           {renderTable}
         </div>
       </div>
@@ -446,6 +467,13 @@ export function BuildsTable(): JSX.Element {
           building={editingBuilding}
           onClose={handleCloseEdit}
           onSaved={fetchBuildingsInfo}
+        />
+      )}
+
+      {isCreateOpen && (
+        <BuildCreateModal
+          onClose={() => setIsCreateOpen(false)}
+          onCreated={fetchBuildingsInfo}
         />
       )}
 

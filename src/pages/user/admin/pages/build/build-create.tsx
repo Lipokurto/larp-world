@@ -8,7 +8,11 @@ import { BuildingsData } from './builds-table';
 import { createBuilding } from '../../../../../api/buildings';
 import { useAppSelector } from '../../../../../redux/hooks';
 
-export function BuildCreate(): JSX.Element {
+type Props = {
+  onCreated?: () => void,
+}
+
+export function BuildCreate(props: Props): JSX.Element {
   const [isLoading, setIsLoading] = React.useState<boolean>(false);
   const [buildingData, setBuildingData] = React.useState<BuildingsData>({
     name: '',
@@ -40,13 +44,14 @@ export function BuildCreate(): JSX.Element {
         });
 
         toast.success('Данные успешно обновлены');
+        props.onCreated?.();
       } catch (error) {
         toast.error('Что-то пошло не так');
       }
       setIsLoading(false);
 
     return undefined;
-  }, [buildingData]);
+  }, [buildingData, props]);
 
   const renderTypeOptions = React.useMemo(() => {
     return (
