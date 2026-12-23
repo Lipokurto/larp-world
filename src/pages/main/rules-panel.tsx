@@ -24,7 +24,7 @@ function RuleButton({ href, icon, label }: RuleButtonProps): JSX.Element {
     <img
       src={icon}
       alt={label}
-      width={40}
+      width={36}
       className={isEnabled ? s.ruleIcon : s.ruleIconDisabled}
     />
   );
