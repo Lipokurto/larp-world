@@ -7,3 +7,7 @@
   padding: 8px 20px 20px 20px;
   margin: 0 auto 0 auto;
 }
+
+.container > :first-child {
+  margin-bottom: 10px;
+}

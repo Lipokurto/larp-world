@@ -17,6 +17,13 @@
   align-items: center;
 }
 
+.intro {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
+
 .text {
   text-align: center;
 }
