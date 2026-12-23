@@ -1,16 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Oswald:wght@400&family=Playfair+Display:wght@600&display=swap');
 
 .logo {
   position: relative;
   z-index: 4;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  flex: 1 1 auto;
+  justify-content: center;
+  flex: 0 0 auto;
   min-height: 0;
-  margin: 0;
+  margin: 18px 0 0;
   height: auto;
-  padding-bottom: 6px;
+  padding: 0;
   overflow: visible;
   pointer-events: none;
 }
@@ -27,14 +27,13 @@
   min-height: 100vh;
   color: #efe2c4;
   font-family: 'Cinzel', 'Oswald', serif;
-  background:
-    radial-gradient(ellipse at 50% 34%, rgba(120, 28, 16, 0.28), transparent 34%),
-    radial-gradient(ellipse at 50% 100%, rgba(70, 16, 10, 0.35), transparent 42%),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.58) 16%, transparent 32%, transparent 68%, rgba(0, 0, 0, 0.58) 84%, rgba(0, 0, 0, 0.94) 100%),
-    linear-gradient(180deg, rgba(5, 4, 4, 0.78), rgba(8, 6, 5, 0.42) 40%, rgba(4, 3, 3, 0.82)),
+  background-color: #070504;
+  background-image:
+    radial-gradient(ellipse at 50% 38%, rgba(78, 24, 14, 0.28), transparent 34%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.28) 42%, rgba(0, 0, 0, 0.72)),
     url('../../assets/background/g_back.png');
-  background-size: auto, auto, auto, auto, 240px 240px;
-  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  background-size: auto, auto, 240px 240px;
+  background-repeat: no-repeat, no-repeat, repeat;
 }
 
 .hero {
@@ -42,32 +41,17 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
   height: 100vh;
   overflow: visible;
 }
 
 .frame {
-  position: absolute;
-  inset: 14px;
-  border: 1px solid rgba(196, 158, 86, 0.82);
-  box-shadow:
-    inset 0 0 0 3px rgba(8, 6, 5, 0.96),
-    inset 0 0 0 4px rgba(138, 104, 52, 0.62),
-    inset 0 0 0 7px rgba(8, 6, 5, 0.9),
-    inset 0 0 90px rgba(0, 0, 0, 0.58);
-  pointer-events: none;
-  z-index: 8;
+  display: none;
 }
 
 .corner {
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border: 1px solid rgba(232, 196, 122, 0.95);
-  background:
-    radial-gradient(circle at 35% 30%, #ff8d74, #9d1d18 46%, #3a0a08 78%);
-  transform: rotate(45deg);
-  box-shadow: 0 0 8px rgba(160, 40, 24, 0.35);
+  display: none;
 }
 
 .tl { top: -8px; left: -8px; }
@@ -79,13 +63,14 @@
   position: relative;
   z-index: 30;
   width: 100%;
-  padding-top: 34px;
+  padding-top: 28px;
 }
 
 .navigation > div:first-child {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 16px;
+  margin-top: 0;
   padding-top: 0;
 }
 
@@ -99,28 +84,33 @@
 }
 
 .navigation button {
-  width: 208px;
-  height: 52px;
-  background: url('../../assets/background/d4-nav-plate.svg') center / 100% 100% no-repeat;
-  transition: filter 0.2s ease, transform 0.2s ease;
+  width: 176px;
+  height: 44px;
+  background: rgba(6, 5, 4, 0.88);
+  border: 1px solid rgba(156, 122, 66, 0.9);
+  box-shadow: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .navigation button img {
-  opacity: 0;
+  display: none;
 }
 
 .navigation button span {
-  color: #f3e2b8;
-  font-family: 'Cinzel', 'Oswald', serif;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-shadow: 0 1px 2px #000, 0 0 10px rgba(0, 0, 0, 0.8);
+  color: #f0e6d0;
+  font-family: 'Oswald', 'Cinzel', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: none;
 }
 
 .navigation button:hover {
-  transform: scale(1.03);
-  filter: brightness(1.12) drop-shadow(0 0 10px rgba(214, 122, 48, 0.45));
+  transform: none;
+  filter: none;
+  background: rgba(28, 18, 12, 0.92);
+  border-color: #d4b06a;
 }
 
 .mainButton {
@@ -144,82 +134,73 @@
   width: 100%;
   height: 100%;
   white-space: nowrap;
-  color: #f6e6bc;
+  color: #efe4cc;
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   text-align: center;
   pointer-events: none;
-  font-family: 'Cinzel', 'Oswald', serif;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 12px rgba(0, 0, 0, 0.65);
+  font-family: 'Oswald', 'Cinzel', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: none;
 }
 
 .button {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  object-fit: fill;
-  z-index: 10;
-  pointer-events: none;
+  display: none;
 }
 
 .menuRow {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 10px;
   width: 100%;
-  padding-top: 14px;
+  padding-top: 16px;
 }
 
 .menuRow .mainButton,
 .menuRow .rulesPanel {
-  flex: 0 0 calc((100% - 36px) / 3);
-  width: calc((100% - 36px) / 3);
+  flex: 0 0 calc((100% - 20px) / 3);
+  width: calc((100% - 20px) / 3);
   min-width: 0;
   box-sizing: border-box;
 }
 
 .menuRow .mainButton {
-  height: 78px;
+  height: 52px;
+  background: rgba(6, 5, 4, 0.86);
+  border: 1px solid rgba(156, 122, 66, 0.9);
 }
 
 .menuRow .mainButton .button {
-  width: 100%;
-  height: 100%;
-  pointer-events: auto;
+  display: none;
 }
 
 .mainButton:hover {
-  transform: scale(1.03);
-  filter: drop-shadow(0 0 12px rgba(214, 122, 48, 0.5));
+  transform: none;
+  filter: none;
+  border-color: #d4b06a;
 }
 
 .registerButton {
   width: 100%;
-  height: 108px;
-}
-
-.registerButton .button {
-  width: 100%;
-  height: 108px;
-  object-fit: fill;
+  height: 50px;
+  background: linear-gradient(180deg, #d7b56e, #c19a52);
+  border: 1px solid #e4c888;
 }
 
 .registerButton span {
-  font-size: 20px;
-  letter-spacing: 0.08em;
+  color: #24180e;
+  font-size: 15px;
+  letter-spacing: 0.16em;
 }
 
 .registerButton:hover {
-  filter: drop-shadow(0 0 16px rgba(220, 72, 36, 0.62));
+  filter: brightness(1.06);
 }
 
 .subMenuContainer {
@@ -236,17 +217,17 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: min(760px, calc(100% - 64px));
-  margin: 0 0 36px;
+  width: min(640px, calc(100% - 64px));
+  margin: 22px 0 22px;
   text-align: center;
   gap: 8px;
 }
 
 .policy {
   margin-top: 2px;
-  color: #d8c08a;
+  color: #cbb98a;
   text-decoration: none;
-  font-family: 'Cinzel', 'Oswald', serif;
+  font-family: 'Oswald', 'Cinzel', sans-serif;
   font-size: 12px;
   letter-spacing: 0.04em;
   opacity: 0.9;
@@ -268,21 +249,23 @@
   position: absolute;
 }
 
-@media only screen and (max-height: 820px) and (min-width: 801px) {
+@media only screen and (max-height: 820px) and (min-width: 851px) {
   .navigation {
     padding-top: 18px;
   }
 
   .logo {
-    justify-content: flex-end;
+    margin-top: 8px;
+    justify-content: center;
     padding-top: 0;
-    padding-bottom: 2px;
+    padding-bottom: 0;
   }
 
   .buttons {
-    width: min(700px, calc(100% - 48px));
-    margin-bottom: 28px;
-    gap: 4px;
+    width: min(580px, calc(100% - 48px));
+    margin-top: 28px;
+    margin-bottom: 16px;
+    gap: 8px;
   }
 
   .mainButton {
@@ -290,27 +273,23 @@
   }
 
   .menuRow .mainButton {
-    height: 68px;
+    height: 46px;
   }
 
   .registerButton {
-    height: 88px;
-  }
-
-  .registerButton .button {
-    height: 88px;
+    height: 44px;
   }
 
   .registerButton span {
-    font-size: 18px;
+    font-size: 15px;
   }
 
   .rulesPanel {
-    padding: 12px 8px 8px;
+    padding: 0 8px;
   }
 }
 
-@media only screen and (max-width: 800px) {
+@media only screen and (max-width: 850px) {
   .hero {
     height: auto;
     min-height: 100vh;
@@ -324,14 +303,15 @@
 
   .logo {
     flex: 0 0 auto;
-    height: 360px;
-    margin-top: 0;
-    justify-content: flex-end;
+    height: auto;
+    margin-top: 8px;
+    padding: 0;
+    justify-content: flex-start;
   }
 
   .buttons {
     width: min(360px, calc(100% - 32px));
-    margin: 12px auto 0;
+    margin: 18px auto 0;
   }
 
   .menuRow {
@@ -348,37 +328,32 @@
   }
 
   .menuRow .mainButton {
-    height: 72px;
-  }
-
-  .menuRow .mainButton .button {
-    width: 100%;
-    pointer-events: auto;
-  }
-
-  .mainButton {
     height: 48px;
   }
 
-  .registerButton {
-    height: 84px;
+  .mainButton {
+    height: 46px;
   }
 
-  .registerButton .button {
-    height: 84px;
+  .registerButton {
+    height: 46px;
   }
 
   .registerButton span {
-    font-size: 17px;
+    font-size: 15px;
   }
 
   .rulesPanel {
     width: 100%;
   }
 
+  .navigation {
+    padding-top: 16px;
+  }
+
   .navigation button {
-    width: 188px;
-    height: 48px;
+    width: 168px;
+    height: 42px;
   }
 }
 
@@ -389,16 +364,12 @@
   width: fit-content;
   justify-content: center;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   margin-top: 4px;
-  padding: 7px 16px;
-  background:
-    linear-gradient(180deg, #2a2420, #12100e);
-  border: 1px solid #b08948;
-  box-shadow:
-    inset 0 0 0 1px rgba(12, 8, 6, 0.95),
-    inset 0 0 0 2px rgba(122, 90, 46, 0.35),
-    0 0 12px rgba(0, 0, 0, 0.35);
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
 }
 
 .social a,
@@ -413,8 +384,8 @@
 }
 
 .social a img {
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
   filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.6));
 }
 
@@ -438,27 +409,29 @@
   flex: 1 1 0;
   width: auto;
   min-width: 0;
-  min-height: 78px;
+  height: 52px;
+  min-height: 52px;
   box-sizing: border-box;
   margin-top: 0;
-  padding: 16px 10px 10px;
-  background: url('../../assets/background/d4-panel-frame.svg') center / 100% 100% no-repeat;
-  border: 0;
+  padding: 0 8px;
+  background: rgba(6, 5, 4, 0.86);
+  border: 1px solid rgba(156, 122, 66, 0.9);
 }
 
 .rulesTitle {
   position: absolute;
-  top: 8px;
+  top: 0;
   left: 50%;
   transform: translate(-50%, -50%);
-  padding: 0 10px;
-  background: #141210;
-  color: #e8d09a;
-  font-family: 'Cinzel', 'Oswald', serif;
-  font-size: 13px;
-  font-weight: 600;
+  padding: 0 8px;
+  background: #070504;
+  color: #e2cc96;
+  font-family: 'Oswald', 'Cinzel', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   text-align: center;
   white-space: nowrap;
 }
@@ -494,8 +467,8 @@
 .ruleIcon,
 .ruleIconDisabled {
   display: block;
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
   object-fit: cover;
   border: 1px solid rgba(176, 138, 72, 0.7);
   border-radius: 2px;
@@ -507,15 +480,17 @@
   opacity: 0.72;
 }
 
-@media only screen and (max-width: 800px) {
+@media only screen and (max-width: 850px) {
   .menuRow .rulesPanel {
     width: 100%;
-    min-height: 72px;
+    height: 52px;
+    min-height: 52px;
   }
 }
 
-@media only screen and (max-height: 820px) and (min-width: 801px) {
+@media only screen and (max-height: 820px) and (min-width: 851px) {
   .menuRow .rulesPanel {
-    min-height: 68px;
+    height: 46px;
+    min-height: 46px;
   }
 }
