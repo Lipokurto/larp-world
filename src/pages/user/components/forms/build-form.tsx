@@ -66,9 +66,9 @@ export function BuildForm(props: Props): JSX.Element {
 
   const renderButton = React.useMemo(() => {
     return isEditing
-      ? <div onClick={handleSubmit} className={props.isAdmin ? s.buttonAdmin : s.button}>Сохранить</div>
-      : <div onClick={() => setIsEditing(true)} className={props.isAdmin ? s.buttonAdmin : s.button}>Редактировать</div>;
-  }, [isEditing, buildingData]);
+      ? <button type='button' onClick={handleSubmit} className={s.action}>Сохранить</button>
+      : <button type='button' onClick={() => setIsEditing(true)} className={s.action}>Редактировать</button>;
+  }, [isEditing, buildingData, handleSubmit]);
 
   const buildingTypeName = buildings.find(p => p.id.toString() === buildingData.type)?.type || 'Без типа';
 

@@ -8,6 +8,8 @@ import { BuildingsData } from './builds-table';
 import { createBuilding } from '../../../../../api/buildings';
 import { useAppSelector } from '../../../../../redux/hooks';
 
+import s from './build-create.module.css';
+
 type Props = {
   onCreated?: () => void,
 }
@@ -104,7 +106,7 @@ export function BuildCreate(props: Props): JSX.Element {
         />
 
         <div>
-          <button onClick={handleSubmit}>СОЗДАТЬ строение</button>
+          <button type='button' className={s.submit} onClick={handleSubmit} disabled={isLoading}>Создать строение</button>
         </div>
       </div>
 
