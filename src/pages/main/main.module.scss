@@ -1,30 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Oswald:wght@400&display=swap');
+
 .logo {
-  margin-left: 50%;
-  margin-right: 50%;
-  height: 640px;
-  margin-bottom: 40px;
   position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 0;
+  margin: -34px 0 -20px;
+  height: auto;
+  padding: 0;
+  overflow: visible;
+  pointer-events: none;
 }
 
 .staticLogo {
   display: block;
-  margin: 24px auto 0;
+  margin: 8px auto 0;
 }
 
 .container {
+  position: relative;
   display: block;
   overflow-x: hidden;
+  min-height: 100vh;
+  color: #efe2c4;
+  font-family: 'Cinzel', 'Oswald', serif;
+  background-color: #140a08;
+  background-image:
+    radial-gradient(ellipse 78% 62% at 50% 32%, rgba(92, 30, 20, 0.46), rgba(48, 18, 14, 0.26) 46%, transparent 74%),
+    radial-gradient(ellipse at 50% 50%, transparent 38%, rgba(4, 2, 2, 0.55) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.42), transparent 22%, transparent 78%, rgba(0, 0, 0, 0.42)),
+    url('../../assets/background/g_back.png');
+  background-size: auto, auto, auto, 240px 240px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-blend-mode: normal, normal, normal, overlay;
 }
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100vh;
+  overflow: visible;
+}
+
+.frame {
+  display: none;
+}
+
+.corner {
+  display: none;
+}
+
+.tl { top: -8px; left: -8px; }
+.tr { top: -8px; right: -8px; }
+.bl { bottom: -8px; left: -8px; }
+.br { bottom: -8px; right: -8px; }
 
 .navigation {
   position: relative;
   z-index: 30;
-  padding-top: 8px;
+  width: 100%;
+  padding-top: 28px;
 }
 
-.navigation :global(button) {
-  margin-top: 4px;
-  margin-bottom: 0;
+.navigation > div:first-child {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.navigation > div:first-child::before {
+  display: none;
+}
+
+.navigation > div:first-child button,
+.navigation > div:nth-child(2) button {
+  margin: 0;
+}
+
+.navigation button {
+  width: 176px;
+  height: 44px;
+  background: rgba(6, 5, 4, 0.88);
+  border: 1px solid rgba(156, 122, 66, 0.9);
+  box-shadow: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.navigation button img {
+  display: none;
+}
+
+.navigation button span {
+  color: #f0e6d0;
+  font-family: 'Oswald', 'Cinzel', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: none;
+}
+
+.navigation button:hover {
+  transform: none;
+  filter: none;
+  background: rgba(28, 18, 12, 0.92);
+  border-color: #d4b06a;
 }
 
 .mainButton {
@@ -32,12 +120,12 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 260px;
-  height: 62px;
-  margin: 0 auto;
+  width: 100%;
+  height: 54px;
+  margin: 0;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.3s ease, filter 0.3s ease;
+  transition: transform 0.25s ease, filter 0.25s ease;
 }
 
 .mainButton span {
@@ -48,29 +136,73 @@
   width: 100%;
   height: 100%;
   white-space: nowrap;
-  color: #f3e0b5;
+  color: #efe4cc;
   position: absolute;
-  top: 0;
-  left: 0;
-  text-align: center;
-  pointer-events: none;
-  font-size: 18px;
-  letter-spacing: 0.04em;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 0 10px rgba(0, 0, 0, 0.55);
-}
-
-.button {
-  position: absolute;
-  width: 280px;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 10;
+  text-align: center;
+  pointer-events: none;
+  font-family: 'Oswald', 'Cinzel', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: none;
+}
+
+.button {
+  display: none;
+}
+
+.menuRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding-top: 16px;
+}
+
+.menuRow .mainButton,
+.menuRow .rulesPanel {
+  flex: 0 0 calc((100% - 20px) / 3);
+  width: calc((100% - 20px) / 3);
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.menuRow .mainButton {
+  height: 52px;
+  background: rgba(6, 5, 4, 0.86);
+  border: 1px solid rgba(156, 122, 66, 0.9);
+}
+
+.menuRow .mainButton .button {
+  display: none;
 }
 
 .mainButton:hover {
-  transform: scale(1.06);
-  filter: drop-shadow(0 0 8px rgba(180, 40, 30, 0.45));
+  transform: none;
+  filter: none;
+  border-color: #d4b06a;
+}
+
+.registerButton {
+  width: 100%;
+  height: 50px;
+  background: linear-gradient(180deg, #d7b56e, #c19a52);
+  border: 1px solid #e4c888;
+}
+
+.registerButton span {
+  color: #24180e;
+  font-size: 15px;
+  letter-spacing: 0.16em;
+}
+
+.registerButton:hover {
+  filter: brightness(1.06);
 }
 
 .subMenuContainer {
@@ -82,26 +214,24 @@
 }
 
 .buttons {
-  position: absolute;
+  position: relative;
+  z-index: 16;
   display: flex;
-  left: 50%;
-  top: 692px;
-  margin-left: -130px;
-  width: 260px;
-  color: black;
   flex-direction: column;
   align-items: center;
+  width: min(640px, calc(100% - 64px));
+  margin: 32px 0 18px;
   text-align: center;
-  z-index: 16;
   gap: 8px;
 }
 
 .policy {
-  margin-top: 6px;
-  color: #d8c08a;
+  margin-top: 2px;
+  color: #cbb98a;
   text-decoration: none;
-  font-size: 14px;
-  letter-spacing: 0.03em;
+  font-family: 'Oswald', 'Cinzel', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.04em;
   opacity: 0.9;
 }
 
@@ -121,40 +251,112 @@
   position: absolute;
 }
 
-@media only screen and (max-width: 1024px) {
-  .logo {
-    height: 560px;
-    margin-bottom: 0;
+@media only screen and (max-height: 820px) and (min-width: 851px) {
+  .navigation {
+    padding-top: 18px;
   }
 
-  .buttons {
-    top: 612px;
-  }
-}
-
-@media only screen and (max-width: 800px) {
   .logo {
-    display: flex;
-    align-items: flex-start;
+    margin-top: -28px;
+    margin-bottom: -22px;
     justify-content: center;
-    height: 250px;
-    margin-top: 12px;
-    margin-left: 0;
-    margin-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
   }
 
   .buttons {
-    top: 410px;
-    margin-left: -130px;
+    width: min(580px, calc(100% - 48px));
+    margin-top: 22px;
+    margin-bottom: 6px;
+    gap: 8px;
   }
 
   .mainButton {
-    width: 240px;
-    height: 56px;
+    height: 44px;
   }
 
-  .button {
-    width: 250px;
+  .menuRow .mainButton {
+    height: 46px;
+  }
+
+  .registerButton {
+    height: 44px;
+  }
+
+  .registerButton span {
+    font-size: 15px;
+  }
+
+  .rulesPanel {
+    padding: 0 8px;
+  }
+}
+
+@media only screen and (max-width: 850px) {
+  .hero {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    padding-bottom: 18px;
+  }
+
+  .frame {
+    inset: 10px;
+  }
+
+  .logo {
+    flex: 0 0 auto;
+    height: auto;
+    margin-top: -8px;
+    padding: 0;
+    justify-content: flex-start;
+  }
+
+  .buttons {
+    width: min(360px, calc(100% - 32px));
+    margin: 28px auto 0;
+  }
+
+  .menuRow {
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 10px;
+    padding-bottom: 18px;
+  }
+
+  .menuRow .mainButton,
+  .menuRow .rulesPanel {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .menuRow .mainButton {
+    height: 48px;
+  }
+
+  .mainButton {
+    height: 46px;
+  }
+
+  .registerButton {
+    height: 46px;
+  }
+
+  .registerButton span {
+    font-size: 15px;
+  }
+
+  .rulesPanel {
+    width: 100%;
+  }
+
+  .navigation {
+    padding-top: 16px;
+  }
+
+  .navigation button {
+    width: 168px;
+    height: 42px;
   }
 }
 
@@ -165,53 +367,76 @@
   width: fit-content;
   justify-content: center;
   align-items: center;
-  margin-top: 6px;
-  padding: 4px 8px;
-  background: rgba(8, 4, 4, 0.55);
-  border: 1px solid rgba(216, 192, 138, 0.28);
-  border-radius: 999px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  gap: 12px;
+  margin-top: 4px;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
 }
 
 .social a,
 .social > * {
-  transition: transform 0.25s ease-out, opacity 0.25s ease-out;
+  transition: transform 0.25s ease-out, opacity 0.25s ease-out, filter 0.25s ease-out;
   transform-origin: center center;
   display: inline-flex;
 }
 
 .social a {
-  margin: 8px;
+  margin: 0;
+}
+
+.social a img {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.6));
 }
 
 .social a:hover {
   opacity: 1;
   transform: scale(1.12);
+  filter: drop-shadow(0 0 8px rgba(214, 140, 60, 0.55));
 }
 
 .side_panel {
-  border-radius: 12px;
-
-  :global(.react-tooltip-lite) {
-    border-radius: 12px;
-  }
+  border-radius: 0;
+  color: #f0ddb0 !important;
+  border: 1px solid #8d7040;
 }
 
 .rulesPanel {
-  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  height: 52px;
+  min-height: 52px;
   box-sizing: border-box;
-  padding: 8px 12px 10px;
-  background: rgba(8, 6, 6, 0.92);
-  border: 1px solid #8d7340;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55);
+  margin-top: 0;
+  padding: 0 8px;
+  background: rgba(6, 5, 4, 0.86);
+  border: 1px solid rgba(156, 122, 66, 0.9);
 }
 
 .rulesTitle {
-  margin-bottom: 6px;
-  color: #c4a46a;
-  font-size: 15px;
-  letter-spacing: 0.06em;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0 8px;
+  background: #070504;
+  color: #e2cc96;
+  font-family: 'Oswald', 'Cinzel', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   text-align: center;
+  white-space: nowrap;
 }
 
 .rulesIcons {
@@ -234,6 +459,7 @@
 
 .ruleLink:hover {
   transform: scale(1.08);
+  filter: drop-shadow(0 0 8px rgba(214, 140, 60, 0.55));
 }
 
 .ruleLinkDisabled {
@@ -241,16 +467,33 @@
   pointer-events: none;
 }
 
-.ruleIcon {
+.ruleIcon,
+.ruleIconDisabled {
   display: block;
-  width: 40px;
-  height: 40px;
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border: 1px solid rgba(176, 138, 72, 0.7);
+  border-radius: 2px;
+  background: #120e0c;
 }
 
 .ruleIconDisabled {
-  display: block;
-  width: 40px;
-  height: 40px;
   filter: grayscale(1);
-  opacity: 0.55;
+  opacity: 0.72;
+}
+
+@media only screen and (max-width: 850px) {
+  .menuRow .rulesPanel {
+    width: 100%;
+    height: 52px;
+    min-height: 52px;
+  }
+}
+
+@media only screen and (max-height: 820px) and (min-width: 851px) {
+  .menuRow .rulesPanel {
+    height: 46px;
+    min-height: 46px;
+  }
 }

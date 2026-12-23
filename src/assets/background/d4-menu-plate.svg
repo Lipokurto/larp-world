@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" fill="none" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4c433c"/>
+      <stop offset="0.16" stop-color="#26211d"/>
+      <stop offset="0.58" stop-color="#12100e"/>
+      <stop offset="1" stop-color="#2a2521"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3dca8"/>
+      <stop offset="0.42" stop-color="#b48d4c"/>
+      <stop offset="1" stop-color="#6a4c22"/>
+    </linearGradient>
+    <radialGradient id="ruby" cx="35%" cy="28%" r="72%">
+      <stop offset="0" stop-color="#ff9278"/>
+      <stop offset="0.42" stop-color="#b01f1a"/>
+      <stop offset="1" stop-color="#3e0a08"/>
+    </radialGradient>
+  </defs>
+  <path d="M12 2 H348 L358 48 L348 94 H12 L2 48 Z" fill="url(#iron)" stroke="url(#gold)" stroke-width="2"/>
+  <path d="M18 8 H342 L350 48 L342 88 H18 L10 48 Z" fill="#100e0c" stroke="#2a2018" stroke-width="3"/>
+  <path d="M20 10 H340 L347 48 L340 86 H20 L13 48 Z" fill="url(#iron)" stroke="#c9a66a" stroke-width="0.8" opacity="0.95"/>
+  <path d="M48 14 H312" stroke="#f6e6c0" stroke-width="0.8" opacity="0.22"/>
+  <path d="M48 82 H312" stroke="#000" stroke-width="1.2" opacity="0.35"/>
+  <path d="M24 10 V22 M24 10 H36 M336 10 V22 M336 10 H324 M24 86 V74 M24 86 H36 M336 86 V74 M336 86 H324" stroke="#efd39a" stroke-width="1.4"/>
+  <path d="M180 2 L188 10 L180 18 L172 10 Z" fill="url(#ruby)" stroke="#e8c888" stroke-width="0.8"/>
+  <path d="M180 78 L188 86 L180 94 L172 86 Z" fill="url(#ruby)" stroke="#e8c888" stroke-width="0.8"/>
+  <circle cx="32" cy="48" r="2.2" fill="#d7b56e"/>
+  <circle cx="328" cy="48" r="2.2" fill="#d7b56e"/>
+</svg>

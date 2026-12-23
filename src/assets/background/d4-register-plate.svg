@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 148" fill="none" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a4c42"/>
+      <stop offset="0.14" stop-color="#2c241f"/>
+      <stop offset="0.55" stop-color="#14100e"/>
+      <stop offset="1" stop-color="#322820"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe7b4"/>
+      <stop offset="0.4" stop-color="#c49850"/>
+      <stop offset="1" stop-color="#735224"/>
+    </linearGradient>
+    <linearGradient id="ember" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a1612"/>
+      <stop offset="0.45" stop-color="#1a0c0a"/>
+      <stop offset="1" stop-color="#2a100e"/>
+    </linearGradient>
+    <radialGradient id="core" cx="50%" cy="78%" r="58%">
+      <stop offset="0" stop-color="#c43324" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#5a120e" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ruby" cx="34%" cy="28%" r="72%">
+      <stop offset="0" stop-color="#ff9a80"/>
+      <stop offset="0.38" stop-color="#c4261e"/>
+      <stop offset="1" stop-color="#4a0c0a"/>
+    </radialGradient>
+  </defs>
+  <path d="M22 3 H838 L858 74 L838 145 H22 L2 74 Z" fill="url(#iron)" stroke="url(#gold)" stroke-width="2.4"/>
+  <path d="M32 12 H828 L844 74 L828 136 H32 L16 74 Z" fill="#120e0c" stroke="#3a2a1c" stroke-width="4"/>
+  <path d="M36 16 H824 L838 74 L824 132 H36 L22 74 Z" fill="url(#ember)" stroke="#d4ae68" stroke-width="1"/>
+  <ellipse cx="430" cy="108" rx="250" ry="28" fill="url(#core)"/>
+  <path d="M90 24 H770" stroke="#ffe8c0" stroke-width="0.9" opacity="0.22"/>
+  <path d="M64 14 V30 M64 14 H82 M796 14 V30 M796 14 H778 M64 134 V118 M64 134 H82 M796 134 V118 M796 134 H778" stroke="#f0d49a" stroke-width="1.6"/>
+  <path d="M430 2 L444 16 L430 30 L416 16 Z" fill="url(#ruby)" stroke="#f0d090" stroke-width="1"/>
+  <path d="M430 118 L444 132 L430 146 L416 132 Z" fill="url(#ruby)" stroke="#f0d090" stroke-width="1"/>
+  <path d="M40 74 L52 62 L64 74 L52 86 Z" fill="url(#ruby)" stroke="#e0b56a" stroke-width="0.8"/>
+  <path d="M820 74 L808 62 L796 74 L808 86 Z" fill="url(#ruby)" stroke="#e0b56a" stroke-width="0.8"/>
+  <circle cx="90" cy="74" r="2.4" fill="#d8b56c"/>
+  <circle cx="770" cy="74" r="2.4" fill="#d8b56c"/>
+</svg>

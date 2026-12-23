@@ -1,42 +1,43 @@
 .container {
   position: relative;
-  font-family: inherit;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  /* центрирование кнопки по центру родителя */
-  margin: -30px auto -18px;
-
-  /* убираем стандартные стили кнопки */
+  margin: 0;
+  padding: 0;
   border: none;
   background: none;
-  padding: 0;
   cursor: pointer;
-
-  /* плавное увеличение */
-  transition: transform 0.2s ease;
+  transition: filter 0.2s ease, transform 0.2s ease;
 }
 
 .container:hover {
-  transform: scale(1.05);
+  transform: scale(1.04);
+  filter: brightness(1.08) drop-shadow(0 0 7px rgba(120, 28, 18, 0.45));
 }
 
 .navImg {
   display: block;
-  width: 175px;
-  height: 100px;
+  width: 208px;
+  height: auto;
 }
 
-/* текст поверх картинки по центру */
 .container span {
   position: absolute;
-  top: 48%;
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 1;
-
-  color: rgb(255, 255, 255);
-  font-size: 20px;
+  color: #f6e7c0;
+  font-size: 16px;
+  letter-spacing: 0.06em;
   white-space: nowrap;
+  text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, 0.8);
   pointer-events: none;
+}
+
+@media only screen and (max-width: 800px) {
+  .navImg {
+    width: 188px;
+  }
 }

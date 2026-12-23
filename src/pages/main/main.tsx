@@ -7,16 +7,16 @@ import Tooltip from 'react-tooltip-lite';
 
 import { SubMenu } from './sub-menu';
 import { Logo } from '../../components/logo';
-import { Navigation, useResize } from '../../components';
+import { Navigation } from '../../components';
 
 import commonPdfIcon from './../../assets/icons/social/commonPdfIcon.png';
 import battlePdfIcon from './../../assets/icons/social/battlePdfIcon.png';
 import votePdfIcon from './../../assets/icons/social/votePdfIcon.png';
-import mainButton from '../../assets/background/main_Button.png';
+import mainButton from '../../assets/background/d4-menu-plate.svg';
+import registerButton from '../../assets/background/d4-register-plate.svg';
 import { RulesPanel } from './rules-panel';
 
 import vkImage from '../../assets/icons/social/vk.png';
-import staticLogo from '../../assets/logo-2027.png';
 import { getRules, getVideos } from '../../api/materials';
 import { SidePanel } from './side-panel';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
@@ -58,8 +58,6 @@ export function Main(): JSX.Element {
       icon: '',
     },
   });
-
-  const { width } = useResize();
 
   React.useEffect(() => {
     const fetchPlayerInfo = async () => {
@@ -159,12 +157,8 @@ const handleLogin = React.useCallback(async (e: React.MouseEvent) => {
     }
   }, [dispatch]);
 
-  const renderLogo = React.useMemo(() => {
-    return width < 800 ? <img className={s.staticLogo} src={staticLogo} alt='' width={220} /> : <Logo />
-  }, [width]);
-
   const renderVideos = React.useMemo(() => {
-    if (isVideoLoading) {
+    if (isVideoLoading || videoObject.length === 0) {
       return null;
     }
 
@@ -185,7 +179,7 @@ const handleLogin = React.useCallback(async (e: React.MouseEvent) => {
 
   const renderAuthButton = React.useMemo(() => {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', color: '#f0ddb0' }}>
         <div style={{ fontSize: '15px' }}>Авторизация</div>
         <div style={{ marginBottom: 10, fontSize: '15px' }}>через ВК</div>
         <img ref={imgRef} src={vkImage} width={50} onClick={handleLogin} />
@@ -196,46 +190,58 @@ const handleLogin = React.useCallback(async (e: React.MouseEvent) => {
   return (
     <>
       <div className={s.container} style={{ opacity: isAuthOpen ? 0.8 : 1 }}>
-        <div className={s.navigation}>
-          <Navigation />
-        </div>
+        <div className={s.hero}>
+          <div className={s.frame} aria-hidden="true">
+            <span className={`${s.corner} ${s.tl}`} />
+            <span className={`${s.corner} ${s.tr}`} />
+            <span className={`${s.corner} ${s.bl}`} />
+            <span className={`${s.corner} ${s.br}`} />
+          </div>
 
-        <div className={s.buttons}>
-          <NavLink className={s.mainButton} to='/player/registration'>
-            <span>Регистрация на игру</span>
-            <img src={mainButton} className={s.button} />
-          </NavLink>
+          <div className={s.navigation}>
+            <Navigation />
+          </div>
 
-            <div ref={tooltipRef} className={s.mainButton} onClick={handleUserCheck} >
-              <Tooltip
-                content={renderAuthButton}
-                background='wheat'
-                direction="left"
-                isOpen={isAuthOpen}
-                useHover={false}
-                tipContentHover={false}
-              >
-                <span >Личный кабинет</span>
-                <img src={mainButton} className={s.button} />
-              </Tooltip>
-            </div>
+          <div className={s.logo}>
+            <Logo />
+          </div>
 
-            <NavLink className={s.mainButton} to='/about'>
-              <span>О мероприятии</span>
-              <img src={mainButton} className={s.button} />
+          <div className={s.buttons}>
+            <NavLink className={`${s.mainButton} ${s.registerButton}`} to='/player/registration'>
+              <span>Регистрация на игру</span>
+              <img src={registerButton} className={s.button} alt="" />
             </NavLink>
 
-            <RulesPanel rulesDTO={rulesDTO} />
+            <div className={s.menuRow}>
+              <div ref={tooltipRef} className={s.mainButton} onClick={handleUserCheck} >
+                <img src={mainButton} className={s.button} alt="" />
+                <Tooltip
+                  content={renderAuthButton}
+                  background='#1a1210'
+                  tipContentClassName={s.side_panel}
+                  direction="top"
+                  isOpen={isAuthOpen}
+                  useHover={false}
+                  tipContentHover={false}
+                >
+                  <span>Личный кабинет</span>
+                </Tooltip>
+              </div>
+
+              <RulesPanel rulesDTO={rulesDTO} />
+
+              <NavLink className={s.mainButton} to='/about'>
+                <span>О мероприятии</span>
+                <img src={mainButton} className={s.button} alt="" />
+              </NavLink>
+            </div>
 
             <div className={s.social}>
               <SidePanel />
             </div>
 
             <NavLink className={s.policy} to='/vk-policy'>Политика конфиденциальности</NavLink>
-        </div>
-
-        <div className={s.logo}>
-          {renderLogo}
+          </div>
         </div>
 
         {renderVideos}
