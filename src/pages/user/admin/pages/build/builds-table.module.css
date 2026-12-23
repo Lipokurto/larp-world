@@ -1,0 +1,54 @@
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.card {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
+  color: #efe2c4;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cardName {
+  font-family: 'Oswald', sans-serif;
+  font-size: 20px;
+  line-height: 1.2;
+  color: #efe2c4;
+}
+
+.cardId {
+  flex: 0 0 auto;
+  color: #e2cc96;
+  font-size: 14px;
+}
+
+.cardLink {
+  display: inline-block;
+  margin-top: 6px;
+  color: #d4b06a;
+  word-break: break-all;
+}
+
+.cardMeta {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 4px 8px;
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.cardLabel {
+  color: #e2cc96;
+}
