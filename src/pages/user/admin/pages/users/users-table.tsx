@@ -136,7 +136,7 @@ export function UsersTable(): JSX.Element {
   const renderUsersTable = React.useMemo(() => {
     const columns: TableColumn<PlayersData>[] = [
       { name: 'Ачивки', cell: (row: PlayersData) => renderAchivments(row.achivments), width: '50px' },
-      { name: '№', selector: (row: PlayersData, index) => (index || 0) + 1, width: '40px' },
+      { name: 'id', selector: (row: PlayersData) => row.id, width: '110px' },
       { name: 'ФИО', selector: (row: PlayersData) => row.fullName, width: '200px' },
       { name: 'ВК', cell: (row: PlayersData) => <a href={row.vkLink} target='_blank' rel="noreferrer" style={{ color: '#d4b06a' }}>{row.vkLink}</a>, width: '200px' },
       { name: 'Персонаж', selector: (row: PlayersData) => row.char || '-', maxWidth: '200px' },
@@ -148,8 +148,8 @@ export function UsersTable(): JSX.Element {
       { name: 'История', cell: (row: PlayersData) => <a href={row.story} target="_blank">{row.story ? 'Откр.' : renderStatusIcon(false)}</a>, width: '50px' },
     ];
 
-    const data: PlayersData[] = playersData.map((p, i) => ({
-      id: i,
+    const data: PlayersData[] = playersData.map((p) => ({
+      id: p.id,
       fullName: p.fullName,
       vkLink: p.vkLink,
       char: p.char,
