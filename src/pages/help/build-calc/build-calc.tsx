@@ -92,8 +92,6 @@ export function BuildCalc(): JSX.Element {
           <div className={s.schemeList}>
             {SCHEMES.filter((scheme) => scheme.category === category).map((scheme) => {
               const unitPrice = schemePrice(scheme.unitBoards, prices);
-              const optimumPrice = schemePrice(scheme.optimumBoards, prices);
-              const saving = unitPrice * scheme.stuffCount - optimumPrice;
 
               return (
                 <button
@@ -107,16 +105,8 @@ export function BuildCalc(): JSX.Element {
                     <img className={s.schemeImage} src={scheme.image} alt='' />
                   </div>
                   <div className={s.schemePrice}>
-                    <span>Цена за 1 шт</span>
+                    <span>Цена:</span>
                     <span>{formatMoney(unitPrice)}</span>
-                  </div>
-                  <div className={s.schemePrice}>
-                    <span>Цена за {scheme.stuffCount} шт</span>
-                    <span>{formatMoney(optimumPrice)}</span>
-                  </div>
-                  <div className={s.schemePrice}>
-                    <span>Экономия</span>
-                    <span>{formatMoney(saving)}</span>
                   </div>
                 </button>
               );
