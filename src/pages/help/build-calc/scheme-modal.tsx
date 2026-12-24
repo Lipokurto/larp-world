@@ -38,8 +38,6 @@ function LineList(props: LineListProps): JSX.Element | null {
 export function SchemeModal(props: Props): JSX.Element {
   const [showQr, setShowQr] = React.useState(false);
   const unitPrice = schemePrice(props.scheme.unitBoards, props.prices);
-  const optimumPrice = schemePrice(props.scheme.optimumBoards, props.prices);
-  const saving = unitPrice * props.scheme.stuffCount - optimumPrice;
 
   React.useEffect(() => {
     document.body.style.overflowY = 'hidden';
@@ -65,10 +63,6 @@ export function SchemeModal(props: Props): JSX.Element {
           <div className={s.priceGrid}>
             <div>Цена за 1 шт</div>
             <div>{formatMoney(unitPrice)}</div>
-            <div>Цена за {props.scheme.stuffCount} шт</div>
-            <div>{formatMoney(optimumPrice)}</div>
-            <div>Экономия</div>
-            <div>{formatMoney(saving)}</div>
           </div>
 
           <LineList title='Доски на 1 шт' lines={props.scheme.boards} />
