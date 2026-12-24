@@ -100,8 +100,13 @@
 
 .priceToggle img {
   display: block;
-  height: 22px;
+  height: 24px;
   width: auto;
+}
+
+.priceToggle span {
+  font-size: 18px;
+  line-height: 1;
 }
 
 .priceToggleOpen {

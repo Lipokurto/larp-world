@@ -1,8 +1,6 @@
 import React from 'react';
 
 import boardsIcon from '../../../assets/stroyak/icons/boards.png';
-import equalsIcon from '../../../assets/stroyak/icons/equals.png';
-import rubleIcon from '../../../assets/stroyak/icons/ruble.png';
 import { Chapter } from '../../../components';
 import { SchemeModal } from './scheme-modal';
 import {
@@ -41,9 +39,8 @@ export function BuildCalc(): JSX.Element {
       <Chapter chapter='Мой строяк' />
 
       <div className={s.notice}>
-        <b>ВНИМАНИЕ:</b> Этот калькулятор лишь помогает рассчитать стоимость отдельных досок исходя из куба леса. У каждого лесосклада могут быть свои цены и свои «погрешности». Калькулятор нужен для понимания базовых схем сбора и примерной стоимости материалов.
+        <b>ВНИМАНИЕ:</b> Этот калькулятор лишь помогает рассчитать стоимость отдельных досок исходя из куба леса. У каждого лесосклада могут быть свои цены и свои «погрешности».
         <div>Мы не продаем и не собираем мебель.</div>
-        <div>Цель данной страницы — облегчить расчёты и понимание сборки.</div>
       </div>
 
       <section className={s.calculator}>
@@ -57,8 +54,8 @@ export function BuildCalc(): JSX.Element {
             onClick={() => setShowBoardPrices((value) => !value)}
           >
             <img src={boardsIcon} alt='' />
-            <img src={equalsIcon} alt='' />
-            <img src={rubleIcon} alt='' />
+            <span>=</span>
+            <span>₽</span>
           </button>
           <input
             className={s.input}
