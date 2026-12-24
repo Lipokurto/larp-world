@@ -171,7 +171,7 @@ export function UsersTable(props: TableProps): JSX.Element {
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
   const [isCreateOpen, setIsCreateOpen] = React.useState<boolean>(false);
   const [isStatsOpen, setIsStatsOpen] = React.useState<boolean>(false);
-  const { allLocations } = useAppSelector((state) => state.appData);
+  const { allLocations, locations } = useAppSelector((state) => state.appData);
 
   const fetchPlayerInfo = React.useCallback(async () => {
     try {
@@ -378,7 +378,7 @@ export function UsersTable(props: TableProps): JSX.Element {
               name='locationId'
               value={filterLocation || '0'}
               onSelectChange={handleChangeFilter}
-              locationsList={allLocations}
+              locationsList={locations}
               isAdmin={true}
               width={isNarrow ? '100%' : '300px'}
               compact={true}

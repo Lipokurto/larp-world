@@ -1,0 +1,52 @@
+.history {
+  width: min(760px, calc(100% - 24px));
+  margin: 0 auto 28px;
+}
+
+.title {
+  margin: 0 0 10px 4px;
+  color: #e2cc96;
+  font-size: 18px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
+  color: #efe2c4;
+}
+
+.year {
+  margin-bottom: 10px;
+  color: #e2cc96;
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 6px 12px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.label {
+  color: #e2cc96;
+}
+
+@media only screen and (max-width: 600px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    margin-bottom: 8px;
+  }
+}

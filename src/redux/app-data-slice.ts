@@ -1,9 +1,8 @@
 import axios from 'axios';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-import { getAchivmentsList, getBuildingsList, getLocationsList } from '../api/lists';
+import { getAchivmentsList, getBuildingsList, getCurrentSeason, getLocationsList } from '../api/lists';
 import { addIconFromList } from './achivment-icon-builder';
-import { currentGameYear } from '../GAME_YEAR';
 
 export type LocationItem = {
   id: number,
@@ -17,6 +16,7 @@ type BuildingItem = {
   type: string,
   class: string,
   sign: boolean,
+  game_year: number,
 }
 
 export type AchivmentItem = {
@@ -28,6 +28,7 @@ export type AchivmentItem = {
 }
 
 interface AppDataState {
+  currentGameYear: number | null,
   locations: LocationItem[],
   allLocations: LocationItem[],
   buildings: BuildingItem[],
@@ -37,6 +38,7 @@ interface AppDataState {
 }
 
 const initialState: AppDataState = {
+  currentGameYear: null,
   locations: [],
   allLocations: [],
   buildings: [],
@@ -48,13 +50,15 @@ const initialState: AppDataState = {
 export const fetchAppData = createAsyncThunk(
   'appData/fetchAppData',
   async () => {
-    const [locationsResponse, buildingsResponse, achivmentsResponse] = await Promise.all([
+    const [seasonResponse, locationsResponse, buildingsResponse, achivmentsResponse] = await Promise.all([
+      axios.get<{ game_year: number }>(getCurrentSeason),
       axios.get<LocationItem[]>(getLocationsList),
       axios.get<BuildingItem[]>(getBuildingsList),
       axios.get<AchivmentItem[]>(getAchivmentsList),
     ]);
 
     return {
+      currentGameYear: seasonResponse.data.game_year,
       locations: locationsResponse.data,
       buildings: buildingsResponse.data,
       achivments: achivmentsResponse.data.map((achivment) => (addIconFromList(achivment))),
@@ -74,9 +78,10 @@ const appDataSlice = createSlice({
       })
       .addCase(fetchAppData.fulfilled, (state, action) => {
         state.loading = false;
+        state.currentGameYear = action.payload.currentGameYear;
         state.allLocations = action.payload.locations;
-        state.locations = action.payload.locations.filter(p => p.game_year === currentGameYear);
-        state.buildings = action.payload.buildings;
+        state.locations = action.payload.locations.filter(p => p.game_year === action.payload.currentGameYear);
+        state.buildings = action.payload.buildings.filter(p => p.game_year === action.payload.currentGameYear);
         state.achivments = action.payload.achivments;
       })
       .addCase(fetchAppData.rejected, (state, action) => {

@@ -148,7 +148,7 @@ export function BuildsTable(): JSX.Element {
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
   const [editingBuilding, setEditingBuilding] = React.useState<BuildingsData | undefined>(undefined);
   const [isCreateOpen, setIsCreateOpen] = React.useState<boolean>(false);
-  const { allLocations } = useAppSelector((state) => state.appData);
+  const { allLocations, locations } = useAppSelector((state) => state.appData);
 
   React.useEffect(() => {
     const media = window.matchMedia('(max-width: 1330px)');
@@ -365,7 +365,7 @@ export function BuildsTable(): JSX.Element {
               name='locationId'
               value={filterLocation || '0'}
               onSelectChange={handleChangeLocation}
-              locationsList={allLocations}
+              locationsList={locations}
               isAdmin={true}
               width={isNarrow ? '100%' : '220px'}
               compact={true}

@@ -13,6 +13,7 @@ import { useAppDispatch } from '../../redux/hooks';
 import { logout } from '../../redux/user-slice';
 import { RegionalSelector } from './regional';
 import { Chapter } from '../../components';
+import { TableLoader } from './components/ui-kit';
 
 import s from './user.module.scss';
 
@@ -45,10 +46,17 @@ export function UserPage(props: Props): JSX.Element {
         status: response.data.status,
         story: response.data.story_link,
         achivments: response.data.achivments || [],
+        characterHistory: (response.data.character_history || []).map((item: any) => ({
+          gameYear: item.game_year,
+          charName: item.char_name || '',
+          role: item.role || '',
+          locationId: item.location_id ?? null,
+        })),
       }
       setUserData(validResponse);
       setIsLoading(false);
     } catch (err) {
+      setIsLoading(false);
       toast.error('Пользователь не найден');
     }
   }
@@ -63,6 +71,10 @@ const handleLogout = React.useCallback(() => {
 }, []);
 
 const renderElement = React.useMemo(() => {
+  if (isLoading && !userData) {
+    return <TableLoader />;
+  }
+
   if (userData) {
     if (userData.status === 'ADMIN' || userData.status === 'QUEST') {
       return <AdminSelector status={userData.status} />;
