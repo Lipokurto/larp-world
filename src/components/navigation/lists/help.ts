@@ -13,4 +13,8 @@ export const help: ListItem[] = [
     label: 'Мое строение',
     link: '/house-calc',
   },
+  {
+    label: 'Мой строяк',
+    link: '/build-calc',
+  },
 ]

@@ -40,6 +40,7 @@ export function Main(): JSX.Element {
   const dispatch = useAppDispatch();
   const tooltipRef = React.useRef<HTMLDivElement>(null);
   const imgRef = React.useRef<HTMLImageElement>(null);
+  const [isRulesLoading, setIsRulesLoading] = React.useState<boolean>(true);
   const [rulesDTO, setRulesDTO] = React.useState<Rules>({
     common: {
       label: '',
@@ -80,6 +81,7 @@ export function Main(): JSX.Element {
     }
 
     const fetchRules = async () => {
+      setIsRulesLoading(true);
       try {
         const response = await axios.get(getRules);
         const rulesDTO = {
@@ -103,6 +105,8 @@ export function Main(): JSX.Element {
         setRulesDTO(rulesDTO);
       } catch (err) {
         toast.error('Ошибка при получении данных');
+      } finally {
+        setIsRulesLoading(false);
       }
     }
 
@@ -224,7 +228,7 @@ export function Main(): JSX.Element {
                 </Tooltip>
               </div>
 
-              <RulesPanel rulesDTO={rulesDTO} />
+              <RulesPanel rulesDTO={rulesDTO} isLoading={isRulesLoading} />
 
               <NavLink className={s.mainButton} to='/about'>
                 <span>О мероприятии</span>

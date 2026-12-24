@@ -9,6 +9,7 @@ import s from './main.module.scss';
 
 type Props = {
   rulesDTO: Rules,
+  isLoading: boolean,
 }
 
 type RuleButtonProps = {
@@ -54,27 +55,33 @@ function RuleButton({ href, icon, label }: RuleButtonProps): JSX.Element {
   )
 }
 
-export function RulesPanel({ rulesDTO }: Props): JSX.Element {
+export function RulesPanel({ rulesDTO, isLoading }: Props): JSX.Element {
   return (
     <div className={s.rulesPanel}>
       <div className={s.rulesTitle}>Правила</div>
-      <div className={s.rulesIcons}>
-        <RuleButton
-          href={rulesDTO.common.link}
-          icon={rulesIcon}
-          label={rulesDTO.common.label || 'Общие правила'}
-        />
-        <RuleButton
-          href={rulesDTO.battle.link}
-          icon={battleIcon}
-          label={rulesDTO.battle.label || 'Боевые ивенты'}
-        />
-        <RuleButton
-          href={rulesDTO.vote.link}
-          icon={voteIcon}
-          label={rulesDTO.vote.label || 'Политика'}
-        />
-      </div>
+      {isLoading ? (
+        <div className={s.rulesLoader} role='status' aria-live='polite' aria-label='Загрузка'>
+          <span className={s.rulesSpinner} />
+        </div>
+      ) : (
+        <div className={s.rulesIcons}>
+          <RuleButton
+            href={rulesDTO.common.link}
+            icon={rulesIcon}
+            label={rulesDTO.common.label || 'Общие правила'}
+          />
+          <RuleButton
+            href={rulesDTO.battle.link}
+            icon={battleIcon}
+            label={rulesDTO.battle.label || 'Боевые ивенты'}
+          />
+          <RuleButton
+            href={rulesDTO.vote.link}
+            icon={voteIcon}
+            label={rulesDTO.vote.label || 'Политика'}
+          />
+        </div>
+      )}
     </div>
   )
 }

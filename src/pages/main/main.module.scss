@@ -205,16 +205,46 @@
   white-space: nowrap;
 }
 
+.rulesLoader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rulesSpinner {
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  border: 2px solid rgba(168, 132, 70, 0.35);
+  border-top-color: #d4b06a;
+  border-radius: 50%;
+  animation: rulesSpin 0.8s linear infinite;
+}
+
+@keyframes rulesSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .rulesIcons {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 14px;
+  line-height: 0;
+}
+
+.rulesIcons > div {
+  display: flex;
+  align-items: center;
+  line-height: 0;
 }
 
 .ruleLink,
 .ruleLinkDisabled {
   display: inline-flex;
+  align-items: center;
   line-height: 0;
 }
 
