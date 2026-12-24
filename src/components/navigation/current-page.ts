@@ -10,7 +10,7 @@ const extraPages: Record<string, PageMatch> = {
   '/world/war-bands': { section: 'Мир', label: 'Отряды' },
   '/world/people': { section: 'Мир', label: 'Жители города' },
   '/help/cargo-calc': { section: 'Материалы', label: 'Грузоподъемность' },
-  '/help/build-calc': { section: 'Материалы', label: 'Строения' },
+  '/help/build-calc': { section: 'Материалы', label: 'Мой строяк' },
   '/player/regband': { section: 'Игроку', label: 'Регистрация команды' },
 };
 
