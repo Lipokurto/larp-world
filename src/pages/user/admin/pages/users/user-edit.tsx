@@ -86,7 +86,7 @@ export function UserEdit(props: Props): JSX.Element {
   const [isModalOpen, setIsModalOpen] = React.useState<boolean>(false);
   const [achivmentId, setAchivmentId] = React.useState<string>('0');
   const [activeAchivment, setActiveAchivment] = React.useState<AchivmentItem | null>(null);
-  const { achivments, allLocations } = useAppSelector((state) => state.appData);
+  const { achivments, locations } = useAppSelector((state) => state.appData);
   const isAdmin = props.status === 'ADMIN';
   const locationName = getLocationNameById(Number(isEditing ? draft?.locationId : userData?.locationId.value));
 
@@ -381,7 +381,7 @@ export function UserEdit(props: Props): JSX.Element {
                 name='locationId'
                 value={draft.locationId}
                 onSelectChange={handleDraftChange}
-                locationsList={allLocations}
+                locationsList={locations}
                 isAdmin={isAdmin}
                 wide
               />

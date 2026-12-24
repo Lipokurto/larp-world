@@ -27,7 +27,7 @@ export function BuildForm(props: Props): JSX.Element {
     type: props.type?.toString() || '0',
     locationId: props.locationId?.toString() || '',
   });
-  const { allLocations, buildings } = useAppSelector((state) => state.appData);
+  const { locations, buildings } = useAppSelector((state) => state.appData);
 
   const handleChange = React.useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -134,7 +134,7 @@ export function BuildForm(props: Props): JSX.Element {
         name='locationId'
         disabled={!isEditing}
         onSelectChange={handleChange}
-        locationsList={allLocations}
+        locationsList={locations}
         isAdmin
       />
     </div>
