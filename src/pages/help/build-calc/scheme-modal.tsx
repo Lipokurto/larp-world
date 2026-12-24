@@ -61,7 +61,7 @@ export function SchemeModal(props: Props): JSX.Element {
           </div>
 
           <div className={s.priceGrid}>
-            <div>Цена за 1 шт</div>
+            <div>Цена:</div>
             <div>{formatMoney(unitPrice)}</div>
           </div>
 

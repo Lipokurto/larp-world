@@ -105,7 +105,7 @@ export function BuildCalc(): JSX.Element {
                     <img className={s.schemeImage} src={scheme.image} alt='' />
                   </div>
                   <div className={s.schemePrice}>
-                    <span>Цена за 1 шт</span>
+                    <span>Цена:</span>
                     <span>{formatMoney(unitPrice)}</span>
                   </div>
                 </button>
