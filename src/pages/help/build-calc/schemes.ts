@@ -15,8 +15,6 @@ import wallImage from '../../../assets/stroyak/def/wall_type_b.png';
 import wallQr from '../../../assets/stroyak/def/stena200020001000.gif';
 import gateImage from '../../../assets/stroyak/def/vorota300025002000.png';
 import gateQr from '../../../assets/stroyak/def/VorotaGif.gif';
-import towerImage from '../../../assets/stroyak/def/tower500015002000.png';
-import towerQr from '../../../assets/stroyak/def/towerqr.gif';
 
 import fireImage from '../../../assets/stroyak/camp/torch_type_a.png';
 import fireQr from '../../../assets/stroyak/camp/Kostravishe20002000450.gif';
@@ -252,36 +250,6 @@ export const SCHEMES: Scheme[] = [
     rests: [
       { label: '50*50*1000', count: 1 },
       { label: '50*50*500', count: 1 },
-    ],
-  },
-  {
-    id: 'tower',
-    category: 'Оборона',
-    name: 'Башня 5000*1500*2000',
-    image: towerImage,
-    qr: towerQr,
-    unitBoards: [2, 2, 2, 5, 0],
-    optimumBoards: [2, 2, 2, 5, 0],
-    stuffCount: 1,
-    boards: [
-      { label: '100*25*6000', count: 2 },
-      { label: '150*25*6000', count: 2 },
-      { label: '50*50*6000', count: 2 },
-      { label: '50*100*6000', count: 5 },
-    ],
-    cuts: [
-      { label: '150*25*3000', count: 4 },
-      { label: '50*100*5000', count: 4 },
-      { label: '50*100*1000', count: 4 },
-      { label: '50*100*1500', count: 4 },
-      { label: '50*50*1500', count: 8 },
-      { label: '100*25*1750', count: 4 },
-      { label: '100*25*1000', count: 1 },
-      { label: '100*25*1500', count: 1 },
-    ],
-    rests: [
-      { label: '100*25*750', count: 1 },
-      { label: '100*25*250', count: 1 },
     ],
   },
   {

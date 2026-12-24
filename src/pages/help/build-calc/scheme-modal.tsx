@@ -58,7 +58,9 @@ export function SchemeModal(props: Props): JSX.Element {
         </button>
         <div className={s.modalBody}>
           <h2 className={s.modalTitle}>{props.scheme.name}</h2>
-          <img className={s.modalImage} src={props.scheme.image} alt={props.scheme.name} />
+          <div className={s.drawing}>
+            <img className={s.modalImage} src={props.scheme.image} alt={props.scheme.name} />
+          </div>
 
           <div className={s.priceGrid}>
             <div>Цена за 1 шт</div>

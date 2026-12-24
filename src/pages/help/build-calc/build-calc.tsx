@@ -19,6 +19,7 @@ export function BuildCalc(): JSX.Element {
   const [cubePrice, setCubePrice] = React.useState(0);
   const [error, setError] = React.useState('');
   const [selected, setSelected] = React.useState<Scheme | null>(null);
+  const [showBoardPrices, setShowBoardPrices] = React.useState(false);
   const prices = boardPrices(cubePrice);
 
   const handleCalculate = React.useCallback(() => {
@@ -42,6 +43,12 @@ export function BuildCalc(): JSX.Element {
     <div className={s.container}>
       <Chapter chapter='Мой строяк' />
 
+      <div className={s.notice}>
+        <b>ВНИМАНИЕ:</b> Этот калькулятор лишь помогает рассчитать стоимость отдельных досок исходя из куба леса. У каждого лесосклада могут быть свои цены и свои «погрешности». Калькулятор нужен для понимания базовых схем сбора и примерной стоимости материалов.
+        <div>Мы не продаем и не собираем мебель.</div>
+        <div>Цель данной страницы — облегчить расчёты и понимание сборки.</div>
+      </div>
+
       <section className={s.calculator}>
         <h2 className={s.sectionTitle}>Стоимость куба леса</h2>
         <div className={s.calcRow}>
@@ -61,14 +68,24 @@ export function BuildCalc(): JSX.Element {
         </div>
         {error && <div className={s.error}>{error}</div>}
 
-        <div className={s.boardPrices}>
-          {WOOD_SIZES.map((size, index) => (
-            <div className={s.boardRow} key={size}>
-              <span>{size}</span>
-              <span>{formatMoney(prices[index])}</span>
-            </div>
-          ))}
-        </div>
+        <button
+          type='button'
+          className={s.calcButton}
+          onClick={() => setShowBoardPrices((value) => !value)}
+        >
+          Показать/скрыть цены на отдельные позиции
+        </button>
+
+        {showBoardPrices && (
+          <div className={s.boardPrices}>
+            {WOOD_SIZES.map((size, index) => (
+              <div className={s.boardRow} key={size}>
+                <span>{size}</span>
+                <span>{formatMoney(prices[index])}</span>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       {SCHEME_CATEGORIES.map((category) => (
@@ -88,7 +105,9 @@ export function BuildCalc(): JSX.Element {
                   onClick={() => setSelected(scheme)}
                 >
                   <div className={s.schemeName}>{scheme.name}</div>
-                  <img className={s.schemeImage} src={scheme.image} alt='' />
+                  <div className={s.drawing}>
+                    <img className={s.schemeImage} src={scheme.image} alt='' />
+                  </div>
                   <div className={s.schemePrice}>
                     <span>Цена за 1 шт</span>
                     <span>{formatMoney(unitPrice)}</span>
