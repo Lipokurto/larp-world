@@ -210,11 +210,19 @@
   justify-content: center;
   align-items: center;
   gap: 14px;
+  line-height: 0;
+}
+
+.rulesIcons > div {
+  display: flex;
+  align-items: center;
+  line-height: 0;
 }
 
 .ruleLink,
 .ruleLinkDisabled {
   display: inline-flex;
+  align-items: center;
   line-height: 0;
 }
 
