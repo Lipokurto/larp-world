@@ -1,15 +1,18 @@
 import React from 'react';
 
+import boardsIcon from '../../../assets/stroyak/icons/boards.png';
+import equalsIcon from '../../../assets/stroyak/icons/equals.png';
+import rubleIcon from '../../../assets/stroyak/icons/ruble.png';
 import { Chapter } from '../../../components';
 import { SchemeModal } from './scheme-modal';
 import {
+  boardPriceRows,
   boardPrices,
   formatMoney,
   SCHEME_CATEGORIES,
   SCHEMES,
   Scheme,
   schemePrice,
-  WOOD_SIZES,
 } from './schemes';
 
 import s from './build-calc.module.css';
@@ -21,22 +24,16 @@ export function BuildCalc(): JSX.Element {
   const [selected, setSelected] = React.useState<Scheme | null>(null);
   const [showBoardPrices, setShowBoardPrices] = React.useState(false);
   const prices = boardPrices(cubePrice);
+  const priceRows = boardPriceRows(cubePrice);
 
   const handleCalculate = React.useCallback(() => {
-    const normalized = draftPrice.trim().replace(',', '.');
-
-    if (normalized === '' || Number.isNaN(Number(normalized))) {
+    if (draftPrice === '') {
       setError('Введено неверное значение');
       return;
     }
 
-    if (normalized.length > 10) {
-      setError('Введите число меньше 10 знаков');
-      return;
-    }
-
     setError('');
-    setCubePrice(Number(normalized));
+    setCubePrice(Number(draftPrice));
   }, [draftPrice]);
 
   return (
@@ -52,12 +49,24 @@ export function BuildCalc(): JSX.Element {
       <section className={s.calculator}>
         <h2 className={s.sectionTitle}>Стоимость куба леса</h2>
         <div className={s.calcRow}>
+          <button
+            type='button'
+            className={`${s.priceToggle} ${showBoardPrices ? s.priceToggleOpen : ''}`}
+            aria-pressed={showBoardPrices}
+            aria-label='Показать/скрыть цены на отдельные позиции'
+            onClick={() => setShowBoardPrices((value) => !value)}
+          >
+            <img src={boardsIcon} alt='' />
+            <img src={equalsIcon} alt='' />
+            <img src={rubleIcon} alt='' />
+          </button>
           <input
             className={s.input}
             value={draftPrice}
-            inputMode='decimal'
-            placeholder='Введите стоимость куба леса'
-            onChange={(event) => setDraftPrice(event.target.value)}
+            inputMode='numeric'
+            pattern='[0-9]*'
+            placeholder='Цена куба'
+            onChange={(event) => setDraftPrice(event.target.value.replace(/\D/g, '').slice(0, 10))}
             onKeyDown={(event) => {
               if (event.key === 'Enter') {
                 handleCalculate();
@@ -68,20 +77,12 @@ export function BuildCalc(): JSX.Element {
         </div>
         {error && <div className={s.error}>{error}</div>}
 
-        <button
-          type='button'
-          className={s.calcButton}
-          onClick={() => setShowBoardPrices((value) => !value)}
-        >
-          Показать/скрыть цены на отдельные позиции
-        </button>
-
         {showBoardPrices && (
           <div className={s.boardPrices}>
-            {WOOD_SIZES.map((size, index) => (
-              <div className={s.boardRow} key={size}>
-                <span>{size}</span>
-                <span>{formatMoney(prices[index])}</span>
+            {priceRows.map((row) => (
+              <div className={s.boardRow} key={row.size}>
+                <span>{row.size}</span>
+                <span>{formatMoney(row.price)}</span>
               </div>
             ))}
           </div>

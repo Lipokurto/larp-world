@@ -31,6 +31,7 @@ import trashQr from '../../../assets/stroyak/camp/musorka750500500qr.gif';
 
 export const WOOD_SIZES = ['100*25*6000', '150*25*6000', '50*50*6000', '50*100*6000', '100*100*6000'];
 export const BOARDS_PER_CUBE = [66, 44, 66, 33, 16];
+const BOARDS_125_PER_CUBE = 53;
 
 export type SchemeLine = {
   label: string,
@@ -385,6 +386,22 @@ export const SCHEMES: Scheme[] = [
 
 export function boardPrices(cubePrice: number): number[] {
   return BOARDS_PER_CUBE.map((count) => cubePrice / count);
+}
+
+export type BoardPriceRow = {
+  size: string,
+  price: number,
+};
+
+export function boardPriceRows(cubePrice: number): BoardPriceRow[] {
+  const prices = boardPrices(cubePrice);
+
+  return [
+    ...WOOD_SIZES.map((size, index) => ({ size, price: prices[index] })),
+    { size: '100*25*3000', price: prices[0] / 2 },
+    { size: '125*25*3000', price: (cubePrice / BOARDS_125_PER_CUBE) / 2 },
+    { size: '50*50*3000', price: prices[2] / 2 },
+  ];
 }
 
 export function schemePrice(boards: number[], prices: number[]): number {
