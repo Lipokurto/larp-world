@@ -3,6 +3,13 @@ export type Item = {
   error?: string,
 }
 
+export type CharacterHistoryItem = {
+  gameYear: number,
+  charName: string,
+  role: string,
+  locationId: number | null,
+}
+
 export type UserData = {
   lastName: Item,
   firstName: Item,
@@ -16,4 +23,5 @@ export type UserData = {
   status: string,
   story: string,
   achivments: Item[],
+  characterHistory?: CharacterHistoryItem[],
 }

@@ -6,6 +6,7 @@ import { AchivmentModal } from '../components/forms/achivment-modal/achivment-mo
 import { AchivmentItem } from '../../../redux/app-data-slice';
 import { useAppSelector } from '../../../redux/hooks';
 import { getLocationNameById } from '../utils/get-location-name-by-id';
+import { CharacterHistory } from '../character-history';
 
 import s from '../admin/pages/users/user-edit.module.css';
 
@@ -124,6 +125,8 @@ export function CaptainPlayerCard(props: Props): JSX.Element {
           </div>
         </section>
       </div>
+
+      <CharacterHistory items={userData.characterHistory} />
 
       {activeAchivment && (
         <AchivmentModal
