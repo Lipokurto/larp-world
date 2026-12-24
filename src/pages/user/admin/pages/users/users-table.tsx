@@ -433,12 +433,12 @@ export function UsersTable(props: TableProps): JSX.Element {
               <button
                 type='button'
                 className={s.actionButton}
-                aria-label='Добавить пользователя'
-                title='Добавить пользователя'
+                aria-label='Добавить игрока'
+                title='Добавить игрока'
                 onClick={() => setIsCreateOpen(true)}
               >
                 <BsFillPersonPlusFill className={s.actionIcon} />
-                <span className={s.actionLabel}>Добавить пользователя</span>
+                <span className={s.actionLabel}>Добавить игрока</span>
               </button>
             )}
             <button
