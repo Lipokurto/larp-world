@@ -1,0 +1,79 @@
+import React from 'react';
+
+import editIcon from '../../../assets/icons/edit-player.png';
+import { priorityLabel, segmentLabel, TaskTicket } from './types';
+
+import s from './task-board.module.css';
+
+type Props = {
+  ticket: TaskTicket,
+  canEdit: boolean,
+  showSegment: boolean,
+  onDetails: (id: number) => void,
+  onEdit: (id: number) => void,
+  onDragStart: (id: number) => void,
+};
+
+function priorityClass(priority: TaskTicket['priority']): string {
+  if (priority === 'CRITICAL') {
+    return s.priorityCritical;
+  }
+
+  if (priority === 'REQUIRED') {
+    return s.priorityRequired;
+  }
+
+  return s.priorityNormal;
+}
+
+export function TaskCard(props: Props): JSX.Element {
+  const { ticket } = props;
+  const importance = priorityLabel(ticket.priority);
+
+  return (
+    <article
+      className={s.card}
+      draggable
+      onDragStart={(event) => {
+        event.dataTransfer.setData('text/plain', String(ticket.id));
+        event.dataTransfer.effectAllowed = 'move';
+        props.onDragStart(ticket.id);
+      }}
+    >
+      <div className={s.cardHead}>
+        {props.canEdit && (
+          <button
+            type='button'
+            className={s.editButton}
+            aria-label='Редактировать тикет'
+            onClick={() => props.onEdit(ticket.id)}
+          >
+            <img src={editIcon} alt='' className={s.editIcon} />
+          </button>
+        )}
+        <h3 className={s.cardTitle}>{ticket.title}</h3>
+        <span className={s.priorityWrap}>
+          <span
+            className={`${s.priority} ${priorityClass(ticket.priority)}`}
+            aria-label={importance}
+          />
+          <span className={s.priorityTooltip}>{importance}</span>
+        </span>
+      </div>
+      {props.showSegment && <div className={s.cardSegment}>{segmentLabel(ticket.segment)}</div>}
+      <div className={s.meta}>
+        <div className={s.metaLabel}>Исполнитель</div>
+        <div>{ticket.assignee || 'Не назначен'}</div>
+        <div className={s.metaLabel}>Создатель</div>
+        <div>{ticket.creator}</div>
+      </div>
+      <button
+        type='button'
+        className={s.detailsButton}
+        onClick={() => props.onDetails(ticket.id)}
+      >
+        Детали
+      </button>
+    </article>
+  );
+}

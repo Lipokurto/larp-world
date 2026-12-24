@@ -12,6 +12,7 @@ import {
   editPlayerStatus,
   info,
 } from '../../../../../api/user';
+import { updateUserRole } from '../../../../../api/tasks';
 import { InputForm, SelectForm, SelectAchivmentForm } from '../../../components/ui-kit';
 import { SelectStatusForm } from '../../../components/ui-kit/select-status-form';
 import { charNameValidation, nameValidation } from '../../../components/forms/form-validation';
@@ -39,6 +40,7 @@ type Draft = {
   payment: string,
   photoCheck: string,
   story: string,
+  userStatus: string,
 };
 
 type DraftErrors = {
@@ -61,7 +63,21 @@ function createDraft(userData: UserData): Draft {
     payment: userData.payment?.toString() || '',
     photoCheck: userData.photoCheck?.toString() || '0',
     story: userData.story || '',
+    userStatus: userData.status || 'PLAYER',
   };
+}
+
+const USER_STATUS_OPTIONS = [
+  { id: 'PLAYER', label: 'Игрок' },
+  { id: 'CAPTAIN', label: 'Капитан' },
+  { id: 'REGIONAL', label: 'Регионал' },
+  { id: 'QUEST', label: 'Квест' },
+  { id: 'IGROTECH', label: 'Игротех' },
+  { id: 'ADMIN', label: 'Админ' },
+];
+
+function statusLabel(status: string): string {
+  return USER_STATUS_OPTIONS.find((item) => item.id === status)?.label || status;
 }
 
 function photoLabel(value: string): string {
@@ -87,6 +103,7 @@ export function UserEdit(props: Props): JSX.Element {
   const [achivmentId, setAchivmentId] = React.useState<string>('0');
   const [activeAchivment, setActiveAchivment] = React.useState<AchivmentItem | null>(null);
   const { achivments, locations } = useAppSelector((state) => state.appData);
+  const { user } = useAppSelector((state) => state.user);
   const isAdmin = props.status === 'ADMIN';
   const locationName = getLocationNameById(Number(isEditing ? draft?.locationId : userData?.locationId.value));
 
@@ -191,8 +208,9 @@ export function UserEdit(props: Props): JSX.Element {
         draft.photoCheck !== current.photoCheck
       ))
     );
+    const roleChanged = isAdmin && draft.userStatus !== current.userStatus;
 
-    if (!playerChanged && !charChanged && !statusChanged) {
+    if (!playerChanged && !charChanged && !statusChanged && !roleChanged) {
       setIsEditing(false);
       return;
     }
@@ -228,6 +246,10 @@ export function UserEdit(props: Props): JSX.Element {
         });
       }
 
+      if (roleChanged && user?.id) {
+        await updateUserRole(user.id, userId, draft.userStatus);
+      }
+
       toast.success('Данные успешно обновлены');
       await fetchUserInfo(userId);
       setIsEditing(false);
@@ -236,7 +258,7 @@ export function UserEdit(props: Props): JSX.Element {
     } finally {
       setIsSaving(false);
     }
-  }, [draft, fetchUserInfo, isAdmin, userData, userId]);
+  }, [draft, fetchUserInfo, isAdmin, user, userData, userId]);
 
   const refreshAchivments = React.useCallback(async () => {
     await fetchUserInfo(userId, true);
@@ -461,6 +483,12 @@ export function UserEdit(props: Props): JSX.Element {
           <div className={s.participation}>
           {!isEditing && (
             <div className={s.marks}>
+              {isAdmin && (
+                <div className={s.mark}>
+                  <span>Статус</span>
+                  <strong>{statusLabel(userData.status)}</strong>
+                </div>
+              )}
               <div className={s.mark}>
                 <span>Заявка</span>
                 <strong>{userData.playerRequest ? 'Есть' : 'Нет'}</strong>
@@ -490,6 +518,21 @@ export function UserEdit(props: Props): JSX.Element {
 
           {isEditing && (
             <div className={s.fields}>
+              {isAdmin && (
+                <label className={s.statusField}>
+                  Статус
+                  <select
+                    className={s.statusSelect}
+                    name='userStatus'
+                    value={draft.userStatus}
+                    onChange={handleDraftChange}
+                  >
+                    {USER_STATUS_OPTIONS.map((item) => (
+                      <option key={item.id} value={item.id}>{item.label}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
               <SelectStatusForm
                 label='Заявка'
                 name='playerRequest'
