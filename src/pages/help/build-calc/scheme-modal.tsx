@@ -36,7 +36,6 @@ function LineList(props: LineListProps): JSX.Element | null {
 }
 
 export function SchemeModal(props: Props): JSX.Element {
-  const [showQr, setShowQr] = React.useState(false);
   const unitPrice = schemePrice(props.scheme.unitBoards, props.prices);
 
   React.useEffect(() => {
@@ -56,8 +55,12 @@ export function SchemeModal(props: Props): JSX.Element {
         </button>
         <div className={s.modalBody}>
           <h2 className={s.modalTitle}>{props.scheme.name}</h2>
-          <div className={s.drawing}>
+          <div className={`${s.drawing} ${s.modalDrawing}`}>
             <img className={s.modalImage} src={props.scheme.image} alt={props.scheme.name} />
+            <div className={s.cutQr}>
+              <div className={s.cutQrTitle}>Список распила</div>
+              <img className={s.qrImage} src={props.scheme.qr} alt={`Список распила ${props.scheme.name}`} />
+            </div>
           </div>
 
           <div className={s.priceGrid}>
@@ -68,11 +71,6 @@ export function SchemeModal(props: Props): JSX.Element {
           <LineList title='Доски на 1 шт' lines={props.scheme.boards} />
           <LineList title='Распил' lines={props.scheme.cuts} />
           <LineList title='Остатки' lines={props.scheme.rests} />
-
-          <button type='button' className={s.qrButton} onClick={() => setShowQr((value) => !value)}>
-            {showQr ? 'Скрыть QR-code' : 'Показать QR-code'}
-          </button>
-          {showQr && <img className={s.qrImage} src={props.scheme.qr} alt={`QR-code ${props.scheme.name}`} />}
         </div>
         <div className={s.modalActions}>
           <NavButton text='Закрыть' onclick={props.onClose} />
