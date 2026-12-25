@@ -2,6 +2,7 @@ import React from 'react';
 
 import editIcon from '../../../assets/icons/edit-player.png';
 import seeAllIcon from '../../../assets/icons/admin/see-all.png';
+import trashIcon from '../../../assets/icons/admin/trash.png';
 import { priorityLabel, segmentLabel, TaskTicket } from './types';
 
 import s from './task-board.module.css';
@@ -13,6 +14,7 @@ type Props = {
   dragging: boolean,
   onDetails: (id: number) => void,
   onEdit: (id: number) => void,
+  onDelete: (id: number) => void,
   onDragStart: (id: number) => void,
   onDragEnd: () => void,
 };
@@ -83,6 +85,27 @@ export function TaskCard(props: Props): JSX.Element {
         <div className={s.metaLabel}>Создатель</div>
         <div>{ticket.creator}</div>
       </div>
+      {props.canEdit && (
+        <button
+          type='button'
+          className={s.deleteButton}
+          aria-label='Удалить задачу'
+          draggable={false}
+          onDragStart={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+          }}
+          onClick={() => props.onDelete(ticket.id)}
+        >
+          <span
+            className={s.deleteIcon}
+            style={{
+              WebkitMaskImage: `url(${trashIcon})`,
+              maskImage: `url(${trashIcon})`,
+            }}
+          />
+        </button>
+      )}
       <div className={s.cardActions}>
         <span className={s.detailsWrap}>
           <button

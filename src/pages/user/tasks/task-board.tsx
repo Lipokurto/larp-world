@@ -3,8 +3,9 @@ import toast from 'react-hot-toast';
 
 import seeAllIcon from '../../../assets/icons/admin/see-all.png';
 
-import { createTask, editTask, fetchTaskStaff, fetchTasks, moveTask } from '../../../api/tasks';
+import { createTask, deleteTask, editTask, fetchTaskStaff, fetchTasks, moveTask } from '../../../api/tasks';
 import { TaskCard } from './task-card';
+import { TaskDeleteModal } from './task-delete-modal';
 import { TaskDetailsModal } from './task-details-modal';
 import { TaskFormModal } from './task-form-modal';
 import { TaskResultModal } from './task-result-modal';
@@ -36,6 +37,7 @@ export function TaskBoard(props: Props): JSX.Element {
   const [editingId, setEditingId] = React.useState<number | null>(null);
   const [isCreateOpen, setIsCreateOpen] = React.useState<boolean>(false);
   const [resultTicketId, setResultTicketId] = React.useState<number | null>(null);
+  const [deletingId, setDeletingId] = React.useState<number | null>(null);
   const [mineOnly, setMineOnly] = React.useState<boolean>(false);
   const [unassignedOnly, setUnassignedOnly] = React.useState<boolean>(false);
   const [allTasksLocked, setAllTasksLocked] = React.useState<boolean>(false);
@@ -147,6 +149,27 @@ export function TaskBoard(props: Props): JSX.Element {
       setDropColumn(null);
     }
   }, [props.vkId, resultTicketId]);
+
+  const deletingTicket = tickets.find((ticket) => ticket.id === deletingId) || null;
+
+  const handleDelete = React.useCallback(async () => {
+    if (!deletingId) {
+      return;
+    }
+
+    setIsMoving(true);
+
+    try {
+      await deleteTask(props.vkId, deletingId);
+      setTickets((items) => items.filter((item) => item.id !== deletingId));
+      setDeletingId(null);
+      setSelectedId((current) => (current === deletingId ? null : current));
+    } catch (error) {
+      toast.error('Не удалось удалить тикет');
+    } finally {
+      setIsMoving(false);
+    }
+  }, [deletingId, props.vkId]);
 
   const handleCreate = React.useCallback(async (payload: TaskDraft) => {
     try {
@@ -329,6 +352,7 @@ export function TaskBoard(props: Props): JSX.Element {
                     showSegment={!isIgrotech && segment === 'ALL'}
                     onDetails={setSelectedId}
                     onEdit={setEditingId}
+                    onDelete={setDeletingId}
                     dragging={draggingId === ticket.id}
                     onDragStart={setDraggingId}
                     onDragEnd={() => {
@@ -368,6 +392,19 @@ export function TaskBoard(props: Props): JSX.Element {
             }
           }}
           onSubmit={handleResultSave}
+        />
+      )}
+
+      {deletingTicket && (
+        <TaskDeleteModal
+          title={deletingTicket.title}
+          saving={isMoving}
+          onClose={() => {
+            if (!isMoving) {
+              setDeletingId(null);
+            }
+          }}
+          onConfirm={handleDelete}
         />
       )}
 

@@ -65,6 +65,13 @@ export async function moveTask(
   return response.data;
 }
 
+export async function deleteTask(vkId: string, id: number): Promise<void> {
+  await axios.post(`${host}/api/task-delete`, {
+    vk_id: vkId,
+    id,
+  });
+}
+
 export async function updateUserRole(vkId: string, targetVkId: string, status: string): Promise<void> {
   await axios.post(`${host}/api/user-role`, {
     vk_id: vkId,

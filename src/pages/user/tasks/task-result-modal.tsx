@@ -67,18 +67,18 @@ export function TaskResultModal(props: Props): JSX.Element {
           <button
             type='button'
             className={s.actionButton}
-            onClick={props.onClose}
-            disabled={props.saving}
-          >
-            Отмена
-          </button>
-          <button
-            type='button'
-            className={s.actionButton}
             onClick={handleSubmit}
             disabled={props.saving}
           >
             Сохранить
+          </button>
+          <button
+            type='button'
+            className={s.actionButton}
+            onClick={props.onClose}
+            disabled={props.saving}
+          >
+            Отмена
           </button>
         </div>
       </div>
