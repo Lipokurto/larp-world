@@ -54,6 +54,9 @@ export function UserPage(props: Props): JSX.Element {
           charName: item.char_name || '',
           role: item.role || '',
           locationId: item.location_id ?? null,
+          playerRequest: Boolean(item.player_request),
+          payment: item.payment?.toString() || '',
+          photoCheck: item.photo_check?.toString() || '0',
         })),
       }
       setUserData(validResponse);
