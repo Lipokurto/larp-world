@@ -69,21 +69,23 @@ export function TaskCard(props: Props): JSX.Element {
         <div>{ticket.creator}</div>
       </div>
       <div className={s.cardActions}>
-        <button
-          type='button'
-          className={s.detailsButton}
-          aria-label='Детали'
-          title='Детали'
-          onClick={() => props.onDetails(ticket.id)}
-        >
-          <span
-            className={s.detailsIcon}
-            style={{
-              WebkitMaskImage: `url(${seeAllIcon})`,
-              maskImage: `url(${seeAllIcon})`,
-            }}
-          />
-        </button>
+        <span className={s.detailsWrap}>
+          <button
+            type='button'
+            className={s.detailsButton}
+            aria-label='Открыть задачу'
+            onClick={() => props.onDetails(ticket.id)}
+          >
+            <span
+              className={s.detailsIcon}
+              style={{
+                WebkitMaskImage: `url(${seeAllIcon})`,
+                maskImage: `url(${seeAllIcon})`,
+              }}
+            />
+          </button>
+          <span className={s.detailsTooltip}>Открыть задачу</span>
+        </span>
       </div>
     </article>
   );

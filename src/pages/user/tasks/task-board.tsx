@@ -36,6 +36,7 @@ export function TaskBoard(props: Props): JSX.Element {
   const [isCreateOpen, setIsCreateOpen] = React.useState<boolean>(false);
   const [mineOnly, setMineOnly] = React.useState<boolean>(false);
   const [unassignedOnly, setUnassignedOnly] = React.useState<boolean>(false);
+  const [allTasksLocked, setAllTasksLocked] = React.useState<boolean>(false);
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
   const [loadError, setLoadError] = React.useState<string>('');
   const [collapsed, setCollapsed] = React.useState<Record<TaskColumn, boolean>>({
@@ -147,6 +148,7 @@ export function TaskBoard(props: Props): JSX.Element {
             onClick={() => {
               setMineOnly((value) => !value);
               setUnassignedOnly(false);
+              setAllTasksLocked(false);
             }}
           >
             {mineOnly ? 'Покажи все' : 'Показать мои'}
@@ -158,6 +160,7 @@ export function TaskBoard(props: Props): JSX.Element {
             onClick={() => {
               setUnassignedOnly((value) => !value);
               setMineOnly(false);
+              setAllTasksLocked(false);
             }}
           >
             {unassignedOnly ? 'Покажи все' : 'Показать не назначенные'}
@@ -181,7 +184,11 @@ export function TaskBoard(props: Props): JSX.Element {
             role='tab'
             aria-selected={segment === 'ALL'}
             className={`${s.segment} ${segment === 'ALL' ? s.active : ''}`}
-            onClick={() => setSegment('ALL')}
+            disabled={allTasksLocked}
+            onClick={() => {
+              setSegment('ALL');
+              setAllTasksLocked(true);
+            }}
           >
             <span
               className={s.segmentIconImage}
@@ -209,6 +216,7 @@ export function TaskBoard(props: Props): JSX.Element {
               onClick={() => {
                 if (!isIgrotech) {
                   setSegment(item.id);
+                  setAllTasksLocked(false);
                 }
               }}
             >

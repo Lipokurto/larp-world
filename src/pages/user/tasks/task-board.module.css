@@ -61,18 +61,43 @@
 }
 
 .cardActions {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 10px;
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+}
+
+.detailsWrap {
+  position: relative;
+  display: inline-flex;
 }
 
 .detailsButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  min-height: 32px;
+  width: 36px;
+  min-height: 36px;
   padding: 5px;
+  border-radius: 0 0 20px 0;
+}
+
+.detailsTooltip {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 3;
+  padding: 4px 8px;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: #000;
+  color: #efe2c4;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.detailsWrap:hover .detailsTooltip,
+.detailsWrap:focus-within .detailsTooltip {
+  display: block;
 }
 
 .detailsIcon,
@@ -107,13 +132,18 @@
   flex: 0 0 auto;
 }
 
-.segment:hover,
+.segment:hover:not(:disabled),
 .actionButton:hover,
 .detailsButton:hover,
 .active {
   background: rgba(24, 16, 10, 0.95);
   border-color: #d4b06a;
   color: #f3e2b8;
+}
+
+.segment:disabled {
+  cursor: default;
+  opacity: 0.72;
 }
 
 .columns {
@@ -160,8 +190,9 @@
 }
 
 .card {
+  position: relative;
   margin-bottom: 8px;
-  padding: 10px;
+  padding: 10px 10px 48px;
   border: 1px solid rgba(168, 132, 70, 0.85);
   border-top-style: dashed;
   border-bottom-right-radius: 28px;
