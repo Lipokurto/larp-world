@@ -106,6 +106,20 @@ export function TaskBoard(props: Props): JSX.Element {
       return;
     }
 
+    if (current.status === 'DONE') {
+      setDraggingId(null);
+      setDropColumn(null);
+      toast.error('Тикет из колонки «Готово» нельзя переместить');
+      return;
+    }
+
+    if ((status === 'IN_PROGRESS' || status === 'DONE') && !current.assigneeVkId) {
+      setDraggingId(null);
+      setDropColumn(null);
+      toast.error('В эту колонку можно перенести только тикет с исполнителем');
+      return;
+    }
+
     if (status === 'DONE') {
       setDraggingId(null);
       setDropColumn(null);

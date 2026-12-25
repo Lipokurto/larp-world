@@ -37,8 +37,8 @@ export function TaskCard(props: Props): JSX.Element {
 
   return (
     <article
-      className={`${s.card} ${props.dragging ? s.cardDragging : ''}`}
-      draggable
+      className={`${s.card} ${props.dragging ? s.cardDragging : ''} ${ticket.status === 'DONE' ? s.cardLocked : ''}`}
+      draggable={ticket.status !== 'DONE'}
       onDragStart={(event) => {
         const card = event.currentTarget;
         const rect = card.getBoundingClientRect();

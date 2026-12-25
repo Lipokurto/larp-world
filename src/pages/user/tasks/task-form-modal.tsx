@@ -50,6 +50,11 @@ export function TaskFormModal(props: Props): JSX.Element {
       return;
     }
 
+    if ((props.ticket?.status === 'IN_PROGRESS' || props.ticket?.status === 'DONE') && !assigneeVkId) {
+      setError('В этой колонке у тикета должен быть исполнитель.');
+      return;
+    }
+
     props.onSubmit({
       segment,
       title: nextTitle,
@@ -96,11 +101,16 @@ export function TaskFormModal(props: Props): JSX.Element {
             />
           </label>
           <label className={s.field}>
-            Исполнитель (необязательно)
+            {props.ticket?.status === 'IN_PROGRESS' || props.ticket?.status === 'DONE'
+              ? 'Исполнитель'
+              : 'Исполнитель (необязательно)'}
             <select
               className={s.input}
               value={assigneeVkId}
-              onChange={(event) => setAssigneeVkId(event.target.value)}
+              onChange={(event) => {
+                setAssigneeVkId(event.target.value);
+                setError('');
+              }}
             >
               <option value=''>Не назначен</option>
               {props.staff.map((person) => (

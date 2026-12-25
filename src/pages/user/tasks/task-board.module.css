@@ -282,6 +282,10 @@
   margin-bottom: 0;
 }
 
+.cardLocked {
+  cursor: default;
+}
+
 .cardDragging {
   opacity: 0.38;
   border-color: #f3e2b8;
