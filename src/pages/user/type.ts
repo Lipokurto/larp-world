@@ -8,6 +8,9 @@ export type CharacterHistoryItem = {
   charName: string,
   role: string,
   locationId: number | null,
+  playerRequest: boolean,
+  payment: string,
+  photoCheck: string,
 }
 
 export type UserData = {
