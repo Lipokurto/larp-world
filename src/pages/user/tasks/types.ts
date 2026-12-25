@@ -20,6 +20,7 @@ export type TaskTicket = {
   lastStatusChangedBy: string,
   priority: TaskPriority,
   deadline: string,
+  result: string,
 };
 
 export type TaskDraft = {

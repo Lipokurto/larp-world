@@ -49,11 +49,17 @@ export async function editTask(vkId: string, id: number, draft: TaskDraft): Prom
   return response.data;
 }
 
-export async function moveTask(vkId: string, id: number, status: TaskColumn): Promise<TaskTicket> {
+export async function moveTask(
+  vkId: string,
+  id: number,
+  status: TaskColumn,
+  result?: string,
+): Promise<TaskTicket> {
   const response = await axios.post(`${host}/api/task-status`, {
     vk_id: vkId,
     id,
     board_status: status,
+    result: result || '',
   });
 
   return response.data;

@@ -468,6 +468,10 @@
   resize: vertical;
 }
 
+.resultText {
+  min-height: 220px;
+}
+
 .error {
   color: #e7b0a4;
   font-size: 14px;

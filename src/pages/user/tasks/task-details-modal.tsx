@@ -53,6 +53,12 @@ export function TaskDetailsModal(props: Props): JSX.Element {
             <div className={s.metaLabel}>Суть задачи</div>
             <div className={s.fullBody}>{ticket.body}</div>
           </div>
+          {ticket.result && (
+            <div>
+              <div className={s.metaLabel}>ИТОГ</div>
+              <div className={s.fullBody}>{ticket.result}</div>
+            </div>
+          )}
         </div>
         <div className={s.modalActions}>
           <NavButton text='Закрыть' onclick={props.onClose} />

@@ -7,6 +7,7 @@ import { createTask, editTask, fetchTaskStaff, fetchTasks, moveTask } from '../.
 import { TaskCard } from './task-card';
 import { TaskDetailsModal } from './task-details-modal';
 import { TaskFormModal } from './task-form-modal';
+import { TaskResultModal } from './task-result-modal';
 import {
   TASK_COLUMNS,
   TASK_SEGMENTS,
@@ -34,6 +35,7 @@ export function TaskBoard(props: Props): JSX.Element {
   const [selectedId, setSelectedId] = React.useState<number | null>(null);
   const [editingId, setEditingId] = React.useState<number | null>(null);
   const [isCreateOpen, setIsCreateOpen] = React.useState<boolean>(false);
+  const [resultTicketId, setResultTicketId] = React.useState<number | null>(null);
   const [mineOnly, setMineOnly] = React.useState<boolean>(false);
   const [unassignedOnly, setUnassignedOnly] = React.useState<boolean>(false);
   const [allTasksLocked, setAllTasksLocked] = React.useState<boolean>(false);
@@ -102,6 +104,13 @@ export function TaskBoard(props: Props): JSX.Element {
       return;
     }
 
+    if (status === 'DONE') {
+      setDraggingId(null);
+      setDropColumn(null);
+      setResultTicketId(id);
+      return;
+    }
+
     setIsMoving(true);
 
     try {
@@ -117,6 +126,27 @@ export function TaskBoard(props: Props): JSX.Element {
       setDropColumn(null);
     }
   }, [loadBoard, props.vkId, tickets]);
+
+  const handleResultSave = React.useCallback(async (result: string) => {
+    if (!resultTicketId) {
+      return;
+    }
+
+    setIsMoving(true);
+
+    try {
+      const ticket = await moveTask(props.vkId, resultTicketId, 'DONE', result);
+      setTickets((items) => items.map((item) => (item.id === resultTicketId ? ticket : item)));
+      setCollapsed((value) => ({ ...value, DONE: false }));
+      setResultTicketId(null);
+    } catch (error) {
+      toast.error('Не удалось сохранить итог');
+    } finally {
+      setIsMoving(false);
+      setDraggingId(null);
+      setDropColumn(null);
+    }
+  }, [props.vkId, resultTicketId]);
 
   const handleCreate = React.useCallback(async (payload: TaskDraft) => {
     try {
@@ -326,6 +356,18 @@ export function TaskBoard(props: Props): JSX.Element {
           staff={staff}
           onClose={() => setIsCreateOpen(false)}
           onSubmit={handleCreate}
+        />
+      )}
+
+      {resultTicketId && (
+        <TaskResultModal
+          saving={isMoving}
+          onClose={() => {
+            if (!isMoving) {
+              setResultTicketId(null);
+            }
+          }}
+          onSubmit={handleResultSave}
         />
       )}
 
