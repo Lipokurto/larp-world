@@ -38,6 +38,7 @@ export function TaskBoard(props: Props): JSX.Element {
   const [unassignedOnly, setUnassignedOnly] = React.useState<boolean>(false);
   const [allTasksLocked, setAllTasksLocked] = React.useState<boolean>(false);
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
+  const [isMoving, setIsMoving] = React.useState<boolean>(false);
   const [loadError, setLoadError] = React.useState<string>('');
   const [collapsed, setCollapsed] = React.useState<Record<TaskColumn, boolean>>({
     NEW: false,
@@ -101,6 +102,8 @@ export function TaskBoard(props: Props): JSX.Element {
       return;
     }
 
+    setIsMoving(true);
+
     try {
       const ticket = await moveTask(props.vkId, id, status);
       setTickets((items) => items.map((item) => (item.id === id ? ticket : item)));
@@ -109,6 +112,7 @@ export function TaskBoard(props: Props): JSX.Element {
       toast.error('Не удалось перенести тикет');
       await loadBoard();
     } finally {
+      setIsMoving(false);
       setDraggingId(null);
       setDropColumn(null);
     }
@@ -142,6 +146,12 @@ export function TaskBoard(props: Props): JSX.Element {
 
   return (
     <section className={s.board}>
+      {isMoving && (
+        <div className={s.boardLoader} role='status' aria-live='polite' aria-label='Загрузка'>
+          <span className={s.boardSpinner} />
+          <span>Загрузка</span>
+        </div>
+      )}
       <div className={s.boardHead}>
         <div className={s.headFilters}>
           <button
