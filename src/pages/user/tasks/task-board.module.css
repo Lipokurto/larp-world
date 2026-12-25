@@ -60,6 +60,36 @@
   cursor: pointer;
 }
 
+.cardActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.detailsButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  min-height: 32px;
+  padding: 5px;
+}
+
+.detailsIcon,
+.segmentIconImage {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
 .segment {
   display: inline-flex;
   align-items: center;
@@ -70,6 +100,10 @@
 .segmentIcon {
   width: 18px;
   height: 18px;
+  flex: 0 0 auto;
+}
+
+.segmentIconImage {
   flex: 0 0 auto;
 }
 
@@ -129,6 +163,8 @@
   margin-bottom: 8px;
   padding: 10px;
   border: 1px solid rgba(168, 132, 70, 0.85);
+  border-top-style: dashed;
+  border-bottom-right-radius: 28px;
   background: rgba(8, 6, 5, 0.96);
   cursor: grab;
 }
@@ -234,11 +270,6 @@
 
 .metaLabel {
   color: #e2cc96;
-}
-
-.detailsButton {
-  width: 100%;
-  margin-top: 10px;
 }
 
 .darkBG {

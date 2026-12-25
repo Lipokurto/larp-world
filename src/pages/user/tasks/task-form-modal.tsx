@@ -96,7 +96,7 @@ export function TaskFormModal(props: Props): JSX.Element {
             />
           </label>
           <label className={s.field}>
-            Исполнитель
+            Исполнитель (необязательно)
             <select
               className={s.input}
               value={assigneeVkId}

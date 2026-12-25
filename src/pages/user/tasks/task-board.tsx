@@ -1,6 +1,7 @@
 import React from 'react';
-import { HiOutlineEye } from 'react-icons/hi';
 import toast from 'react-hot-toast';
+
+import seeAllIcon from '../../../assets/icons/admin/see-all.png';
 
 import { createTask, editTask, fetchTaskStaff, fetchTasks, moveTask } from '../../../api/tasks';
 import { TaskCard } from './task-card';
@@ -26,13 +27,15 @@ type Props = {
 };
 
 export function TaskBoard(props: Props): JSX.Element {
-  const [segment, setSegment] = React.useState<BoardSegment>('AHCH');
+  const isIgrotech = props.status === 'IGROTECH';
+  const [segment, setSegment] = React.useState<BoardSegment>(isIgrotech ? 'IGROTECH' : 'AHCH');
   const [tickets, setTickets] = React.useState<TaskTicket[]>([]);
   const [staff, setStaff] = React.useState<TaskStaff[]>([]);
   const [selectedId, setSelectedId] = React.useState<number | null>(null);
   const [editingId, setEditingId] = React.useState<number | null>(null);
   const [isCreateOpen, setIsCreateOpen] = React.useState<boolean>(false);
   const [mineOnly, setMineOnly] = React.useState<boolean>(false);
+  const [unassignedOnly, setUnassignedOnly] = React.useState<boolean>(false);
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
   const [loadError, setLoadError] = React.useState<string>('');
   const [collapsed, setCollapsed] = React.useState<Record<TaskColumn, boolean>>({
@@ -68,11 +71,19 @@ export function TaskBoard(props: Props): JSX.Element {
   }, [loadBoard]);
 
   const visibleTickets = tickets.filter((ticket) => {
-    if (segment !== 'ALL' && ticket.segment !== segment) {
+    if (isIgrotech && ticket.segment !== 'IGROTECH') {
+      return false;
+    }
+
+    if (!isIgrotech && segment !== 'ALL' && ticket.segment !== segment) {
       return false;
     }
 
     if (mineOnly && ticket.assigneeVkId !== props.vkId) {
+      return false;
+    }
+
+    if (unassignedOnly && ticket.assigneeVkId) {
       return false;
     }
 
@@ -103,12 +114,12 @@ export function TaskBoard(props: Props): JSX.Element {
     try {
       const ticket = await createTask(props.vkId, payload);
       setTickets((items) => [ticket, ...items]);
-      setSegment((current) => (current === 'ALL' ? current : payload.segment));
+      setSegment((current) => (current === 'ALL' || isIgrotech ? current : payload.segment));
       setIsCreateOpen(false);
     } catch (error) {
       toast.error('Не удалось создать тикет');
     }
-  }, [props.vkId]);
+  }, [isIgrotech, props.vkId]);
 
   const handleEdit = React.useCallback(async (payload: TaskDraft) => {
     if (!editingId) {
@@ -118,12 +129,12 @@ export function TaskBoard(props: Props): JSX.Element {
     try {
       const ticket = await editTask(props.vkId, editingId, payload);
       setTickets((items) => items.map((item) => (item.id === editingId ? ticket : item)));
-      setSegment((current) => (current === 'ALL' ? current : payload.segment));
+      setSegment((current) => (current === 'ALL' || isIgrotech ? current : payload.segment));
       setEditingId(null);
     } catch (error) {
       toast.error('Не удалось сохранить тикет');
     }
-  }, [editingId, props.vkId]);
+  }, [editingId, isIgrotech, props.vkId]);
 
   return (
     <section className={s.board}>
@@ -136,9 +147,23 @@ export function TaskBoard(props: Props): JSX.Element {
             type='button'
             className={`${s.actionButton} ${mineOnly ? s.active : ''}`}
             aria-pressed={mineOnly}
-            onClick={() => setMineOnly((value) => !value)}
+            onClick={() => {
+              setMineOnly((value) => !value);
+              setUnassignedOnly(false);
+            }}
           >
             {mineOnly ? 'Покажи все' : 'Посмотреть мои'}
+          </button>
+          <button
+            type='button'
+            className={`${s.actionButton} ${unassignedOnly ? s.active : ''}`}
+            aria-pressed={unassignedOnly}
+            onClick={() => {
+              setUnassignedOnly((value) => !value);
+              setMineOnly(false);
+            }}
+          >
+            {unassignedOnly ? 'Покажи все' : 'Показать не назначенные'}
           </button>
           {canManage && (
             <button
@@ -153,24 +178,40 @@ export function TaskBoard(props: Props): JSX.Element {
       </div>
 
       <div className={s.segments} role='tablist' aria-label='Сегменты доски'>
-        <button
-          type='button'
-          role='tab'
-          aria-selected={segment === 'ALL'}
-          className={`${s.segment} ${segment === 'ALL' ? s.active : ''}`}
-          onClick={() => setSegment('ALL')}
-        >
-          <HiOutlineEye className={s.segmentIcon} aria-hidden />
-          Все задачи
-        </button>
-        {TASK_SEGMENTS.map((item) => (
+        {!isIgrotech && (
+          <button
+            type='button'
+            role='tab'
+            aria-selected={segment === 'ALL'}
+            className={`${s.segment} ${segment === 'ALL' ? s.active : ''}`}
+            onClick={() => setSegment('ALL')}
+          >
+            <span
+              className={s.segmentIconImage}
+              style={{
+                WebkitMaskImage: `url(${seeAllIcon})`,
+                maskImage: `url(${seeAllIcon})`,
+              }}
+              aria-hidden
+            />
+            Все задачи
+          </button>
+        )}
+        {(isIgrotech
+          ? TASK_SEGMENTS.filter((item) => item.id === 'IGROTECH')
+          : TASK_SEGMENTS
+        ).map((item) => (
           <button
             key={item.id}
             type='button'
             role='tab'
-            aria-selected={segment === item.id}
-            className={`${s.segment} ${segment === item.id ? s.active : ''}`}
-            onClick={() => setSegment(item.id)}
+            aria-selected={isIgrotech || segment === item.id}
+            className={`${s.segment} ${isIgrotech || segment === item.id ? s.active : ''}`}
+            onClick={() => {
+              if (!isIgrotech) {
+                setSegment(item.id);
+              }
+            }}
           >
             {item.label}
           </button>
@@ -216,7 +257,11 @@ export function TaskBoard(props: Props): JSX.Element {
                 </button>
                 {!isCollapsed && columnTickets.length === 0 && (
                   <p className={s.empty}>
-                    {mineOnly ? 'Среди ваших задач здесь пусто.' : 'В этой колонке пока нет тикетов.'}
+                    {mineOnly
+                      ? 'Среди ваших задач здесь пусто.'
+                      : unassignedOnly
+                        ? 'Неназначенных задач здесь нет.'
+                        : 'В этой колонке пока нет тикетов.'}
                   </p>
                 )}
                 {!isCollapsed && columnTickets.map((ticket) => (
@@ -224,7 +269,7 @@ export function TaskBoard(props: Props): JSX.Element {
                     key={ticket.id}
                     ticket={ticket}
                     canEdit={canManage}
-                    showSegment={segment === 'ALL'}
+                    showSegment={!isIgrotech && segment === 'ALL'}
                     onDetails={setSelectedId}
                     onEdit={setEditingId}
                     onDragStart={setDraggingId}

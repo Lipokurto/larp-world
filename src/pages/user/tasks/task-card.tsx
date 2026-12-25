@@ -1,6 +1,7 @@
 import React from 'react';
 
 import editIcon from '../../../assets/icons/edit-player.png';
+import seeAllIcon from '../../../assets/icons/admin/see-all.png';
 import { priorityLabel, segmentLabel, TaskTicket } from './types';
 
 import s from './task-board.module.css';
@@ -67,13 +68,23 @@ export function TaskCard(props: Props): JSX.Element {
         <div className={s.metaLabel}>Создатель</div>
         <div>{ticket.creator}</div>
       </div>
-      <button
-        type='button'
-        className={s.detailsButton}
-        onClick={() => props.onDetails(ticket.id)}
-      >
-        Детали
-      </button>
+      <div className={s.cardActions}>
+        <button
+          type='button'
+          className={s.detailsButton}
+          aria-label='Детали'
+          title='Детали'
+          onClick={() => props.onDetails(ticket.id)}
+        >
+          <span
+            className={s.detailsIcon}
+            style={{
+              WebkitMaskImage: `url(${seeAllIcon})`,
+              maskImage: `url(${seeAllIcon})`,
+            }}
+          />
+        </button>
+      </div>
     </article>
   );
 }
