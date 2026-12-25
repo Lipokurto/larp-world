@@ -194,25 +194,28 @@ export function TaskBoard(props: Props): JSX.Element {
             Все задачи
           </button>
         )}
-        {(isIgrotech
-          ? TASK_SEGMENTS.filter((item) => item.id === 'IGROTECH')
-          : TASK_SEGMENTS
-        ).map((item) => (
-          <button
-            key={item.id}
-            type='button'
-            role='tab'
-            aria-selected={isIgrotech || segment === item.id}
-            className={`${s.segment} ${isIgrotech || segment === item.id ? s.active : ''}`}
-            onClick={() => {
-              if (!isIgrotech) {
-                setSegment(item.id);
-              }
-            }}
-          >
-            {item.label}
-          </button>
-        ))}
+        <div className={s.boardGroup} role='group' aria-label='Доски'>
+          <span className={s.boardsLabel}>Доски:</span>
+          {(isIgrotech
+            ? TASK_SEGMENTS.filter((item) => item.id === 'IGROTECH')
+            : TASK_SEGMENTS
+          ).map((item) => (
+            <button
+              key={item.id}
+              type='button'
+              role='tab'
+              aria-selected={isIgrotech || segment === item.id}
+              className={`${s.segment} ${isIgrotech || segment === item.id ? s.active : ''}`}
+              onClick={() => {
+                if (!isIgrotech) {
+                  setSegment(item.id);
+                }
+              }}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {isLoading && <p className={s.empty}>Загружаем задачи...</p>}
