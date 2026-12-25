@@ -1,10 +1,12 @@
 import React from 'react';
 
 import { Rules, Videos, UsersSelector, BuildsSelector } from './pages';
+import { useCabinetBoard } from '../cabinet-board-context';
 import playersIcon from '../../../assets/icons/admin/players.svg';
 import buildingsIcon from '../../../assets/icons/admin/buildings.png';
 import rulesIcon from '../../../assets/icons/admin/rules.png';
 import videosIcon from '../../../assets/icons/admin/videos.png';
+import tasksIcon from '../../../assets/icons/admin/tasks.svg';
 
 import s from './admin-selector.module.css';
 
@@ -46,18 +48,30 @@ export function AdminSelector(props: Props): JSX.Element {
   const [page, setPage] = React.useState<string>('users');
   const [usersReset, setUsersReset] = React.useState<number>(0);
   const [editingUserId, setEditingUserId] = React.useState<string | undefined>(undefined);
+  const boardNav = useCabinetBoard();
+  const boardOpen = Boolean(boardNav?.boardOpen);
 
   const openPlayers = React.useCallback(() => {
+    boardNav?.closeBoard();
     setPage('users');
     setUsersReset((value) => value + 1);
     setEditingUserId(undefined);
-  }, []);
+  }, [boardNav]);
 
   const handleEditingIdChange = React.useCallback((id?: string) => {
     setEditingUserId(id);
   }, []);
 
+  const openAdminPage = React.useCallback((nextPage: string) => {
+    boardNav?.closeBoard();
+    setPage(nextPage);
+  }, [boardNav]);
+
   const renderPage = React.useMemo(() => {
+    if (boardOpen && boardNav) {
+      return boardNav.board;
+    }
+
     if (page === 'rules') {
       return (
         <Rules />
@@ -83,7 +97,7 @@ export function AdminSelector(props: Props): JSX.Element {
         onEditingIdChange={handleEditingIdChange}
       />
     )
-  }, [page, props.status, usersReset, handleEditingIdChange]);
+  }, [boardNav, boardOpen, page, props.status, usersReset, handleEditingIdChange]);
 
   return (
     <div>
@@ -91,16 +105,24 @@ export function AdminSelector(props: Props): JSX.Element {
         <AdminTab
           label={editingUserId ? 'Игрок' : 'Игроки'}
           icon={playersIcon}
-          active={page === 'users'}
+          active={!boardOpen && page === 'users'}
           caption={editingUserId}
           onClick={openPlayers}
         />
         {props.status === 'ADMIN' && (
           <>
-            <AdminTab label='Строения' icon={buildingsIcon} active={page === 'build'} onClick={() => setPage('build')} />
-            <AdminTab label='Правила' icon={rulesIcon} active={page === 'rules'} onClick={() => setPage('rules')} />
-            <AdminTab label='Видео' icon={videosIcon} active={page === 'videos'} onClick={() => setPage('videos')} />
+            <AdminTab label='Строения' icon={buildingsIcon} active={!boardOpen && page === 'build'} onClick={() => openAdminPage('build')} />
+            <AdminTab label='Правила' icon={rulesIcon} active={!boardOpen && page === 'rules'} onClick={() => openAdminPage('rules')} />
+            <AdminTab label='Видео' icon={videosIcon} active={!boardOpen && page === 'videos'} onClick={() => openAdminPage('videos')} />
           </>
+        )}
+        {boardNav && (
+          <AdminTab
+            label='Доска задач'
+            icon={tasksIcon}
+            active={boardOpen}
+            onClick={boardNav.openBoard}
+          />
         )}
       </div>
 

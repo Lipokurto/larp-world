@@ -14,6 +14,9 @@ import { logout } from '../../redux/user-slice';
 import { RegionalSelector } from './regional';
 import { Chapter } from '../../components';
 import { TableLoader } from './components/ui-kit';
+import { CabinetShell } from './cabinet-shell';
+import { PlayerCabinet } from './player-cabinet';
+import { canSeeTaskBoard, TaskBoard } from './tasks';
 
 import s from './user.module.scss';
 
@@ -70,41 +73,62 @@ const handleLogout = React.useCallback(() => {
   navigate('/')
 }, []);
 
+const renderCabinet = React.useMemo(() => {
+  if (!userData) {
+    return null;
+  }
+
+  if (userData.status === 'ADMIN' || userData.status === 'QUEST') {
+    return <AdminSelector status={userData.status} />;
+  }
+
+  if (userData.status === 'REGIONAL') {
+    return (
+      <RegionalSelector
+        userData={userData}
+        vkId={props.vkId}
+        isLoading={isLoading}
+        onCallback={fetchPlayerInfo}
+      />
+    )
+  }
+
+  if (userData.status === 'CAPTAIN') {
+    return (
+      <CaptainSelector
+        userData={userData}
+        vkId={props.vkId}
+        isLoading={isLoading}
+        onCallback={fetchPlayerInfo}
+      />
+    )
+  }
+
+  if (canSeeTaskBoard(userData.status)) {
+    return <PlayerCabinet userData={userData} />;
+  }
+
+  return (
+    <PlayerCard userData={userData} />
+  )
+}, [userData, props, isLoading]);
+
 const renderElement = React.useMemo(() => {
   if (isLoading && !userData) {
     return <TableLoader />;
   }
 
-  if (userData) {
-    if (userData.status === 'ADMIN' || userData.status === 'QUEST') {
-      return <AdminSelector status={userData.status} />;
-    }
-
-    if (userData.status === 'REGIONAL') {
+  if (userData && renderCabinet) {
+    if (canSeeTaskBoard(userData.status)) {
       return (
-        <RegionalSelector
-          userData={userData}
-          vkId={props.vkId}
-          isLoading={isLoading}
-          onCallback={fetchPlayerInfo}
+        <CabinetShell
+          cabinet={renderCabinet}
+          board={<TaskBoard status={userData.status} vkId={props.vkId} />}
         />
-      )
+      );
     }
 
-    if (userData.status === 'CAPTAIN') {
-      return (
-        <CaptainSelector
-          userData={userData}
-          vkId={props.vkId}
-          isLoading={isLoading}
-          onCallback={fetchPlayerInfo}
-        />
-      )
-    }
-
-    return (
-      <PlayerCard userData={userData} />
-    )
+    return renderCabinet;
   }
 
   return (
@@ -113,7 +137,7 @@ const renderElement = React.useMemo(() => {
       <div>Чтобы разблокировать свой личный кабинет пройдите <NavLink to='/player/registration'>регистрацию</NavLink></div>
     </div>
   );
-}, [userData, props, isLoading]);
+}, [userData, props, isLoading, renderCabinet]);
 
   return (
   <>

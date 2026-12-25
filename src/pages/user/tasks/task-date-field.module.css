@@ -1,0 +1,131 @@
+.field {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.input {
+  width: 100%;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 8px 44px 8px 8px;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: #120d09;
+  color: #efe2c4;
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+}
+
+.toggle {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  width: 40px;
+  border: none;
+  border-left: 1px solid rgba(168, 132, 70, 0.55);
+  background: rgba(24, 16, 10, 0.95);
+  color: #e2cc96;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.calendar {
+  position: fixed;
+  z-index: 40;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.98);
+  color: #efe2c4;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.calendarHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.month {
+  font-family: 'Oswald', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: #f3e2b8;
+}
+
+.nav,
+.action,
+.day {
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
+  color: #e7d3a4;
+  font-family: 'Oswald', sans-serif;
+  cursor: pointer;
+}
+
+.nav {
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.weekdays,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.weekdays {
+  margin-bottom: 4px;
+  color: #e2cc96;
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  text-align: center;
+}
+
+.day {
+  min-height: 32px;
+  padding: 0;
+  font-size: 15px;
+}
+
+.day:hover,
+.nav:hover,
+.action:hover {
+  border-color: #d4b06a;
+  color: #f3e2b8;
+  background: rgba(24, 16, 10, 0.95);
+}
+
+.outside {
+  color: #8d7a55;
+}
+
+.today {
+  border-color: #d4b06a;
+}
+
+.selected {
+  background: #d4b06a;
+  border-color: #d4b06a;
+  color: #1a120c;
+}
+
+.calendarActions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.action {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}

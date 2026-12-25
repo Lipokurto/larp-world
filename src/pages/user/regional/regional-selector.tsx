@@ -1,12 +1,14 @@
 import React from 'react';
 
 import { UserData } from '../type';
+import { useCabinetBoard } from '../cabinet-board-context';
 import { RegionalTeam } from './regional-team';
 import { RegionalBuild } from './regional-build';
 import { RegionalAllPlayers } from './regional-all-players';
 import playersIcon from '../../../assets/icons/regional/players.svg';
 import teamIcon from '../../../assets/icons/captain/team.png';
 import buildingsIcon from '../../../assets/icons/captain/buildings.svg';
+import tasksIcon from '../../../assets/icons/admin/tasks.svg';
 
 import s from './regional-selector.module.css';
 
@@ -25,6 +27,8 @@ const tabs = [
 
 export function RegionalSelector(props: Props): JSX.Element {
   const [page, setPage] = React.useState<string>('all');
+  const boardNav = useCabinetBoard();
+  const boardOpen = Boolean(boardNav?.boardOpen);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -33,9 +37,12 @@ export function RegionalSelector(props: Props): JSX.Element {
           <button
             key={tab.id}
             type='button'
-            className={`${s.tab} ${page === tab.id ? s.active : ''}`}
-            aria-pressed={page === tab.id}
-            onClick={() => setPage(tab.id)}
+            className={`${s.tab} ${!boardOpen && page === tab.id ? s.active : ''}`}
+            aria-pressed={!boardOpen && page === tab.id}
+            onClick={() => {
+              boardNav?.closeBoard();
+              setPage(tab.id);
+            }}
           >
             <span
               className={`${s.icon} ${tab.iconClass}`}
@@ -47,11 +54,32 @@ export function RegionalSelector(props: Props): JSX.Element {
             {tab.label}
           </button>
         ))}
+        {boardNav && (
+          <button
+            type='button'
+            className={`${s.tab} ${boardOpen ? s.active : ''}`}
+            aria-pressed={boardOpen}
+            onClick={boardNav.openBoard}
+          >
+            <span
+              className={s.icon}
+              style={{
+                WebkitMaskImage: `url(${tasksIcon})`,
+                maskImage: `url(${tasksIcon})`,
+              }}
+            />
+            Доска задач
+          </button>
+        )}
       </div>
 
-      {page === 'all' && <RegionalAllPlayers />}
-      {page === 'team' && <RegionalTeam locationId={props.userData.locationId.value} />}
-      {page === 'build' && <RegionalBuild locationId={props.userData.locationId.value} />}
+      {boardOpen && boardNav ? boardNav.board : (
+        <>
+          {page === 'all' && <RegionalAllPlayers />}
+          {page === 'team' && <RegionalTeam locationId={props.userData.locationId.value} />}
+          {page === 'build' && <RegionalBuild locationId={props.userData.locationId.value} />}
+        </>
+      )}
     </div>
   )
 }

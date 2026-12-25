@@ -6,13 +6,6 @@
   width: 100%;
 }
 
-.stats {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  margin-bottom: 8px;
-}
-
 .box {
   display: flex;
   flex-direction: column;

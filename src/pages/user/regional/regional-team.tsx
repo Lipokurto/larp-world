@@ -6,7 +6,7 @@ import toast, { Toaster } from 'react-hot-toast';
 import { darkTheme, PlayersData } from '../admin/pages/users/users-table';
 import { renderStatusIcon, renderStatusIconFloat } from '../components/ui-kit/status';
 import { playersTable } from '../../../api/user';
-import { renderAchivments, Statistic, TableLoader } from '../components/ui-kit';
+import { renderAchivments, TableLoader } from '../components/ui-kit';
 import { getLocationNameById } from '../utils/get-location-name-by-id';
 import { useAppSelector } from '../../../redux/hooks';
 
@@ -158,10 +158,6 @@ export function RegionalTeam(props: Props): JSX.Element {
     }
   }, [playersData, searchQuery, isNarrow, allLocations]);
 
-  const requestAmount = storePlayersData.filter((player) => player.request).length;
-  const photoAmount = storePlayersData.filter((player) => player.photo).length;
-  const paymentAmount = storePlayersData.filter((player) => player.payment).length;
-
   const columns: TableColumn<PlayersData>[] = [
     { name: 'Ачивки', cell: (row: PlayersData) => renderAchivments(row.achivments), width: '50px' },
     { name: 'id', selector: (row: PlayersData) => row.id, width: '110px' },
@@ -182,14 +178,6 @@ export function RegionalTeam(props: Props): JSX.Element {
 
   return (
     <div className={s.page}>
-      {isLoaded && (
-        <div className={s.stats}>
-          <Statistic label='Заявки' value={`${requestAmount}/${storePlayersData.length}`} />
-          <Statistic label='Фотодопуск' value={`${photoAmount}/${storePlayersData.length}`} />
-          <Statistic label='Взносы' value={`${paymentAmount}/${storePlayersData.length}`} />
-        </div>
-      )}
-
       <div
         className={`${s.box} ${isNarrow ? s.boxNarrow : ''}`}
         style={!isNarrow && tableWidth ? { width: `${tableWidth}px` } : undefined}

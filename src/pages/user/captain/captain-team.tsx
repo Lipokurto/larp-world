@@ -5,7 +5,7 @@ import Tooltip from 'react-tooltip-lite';
 
 import { PlayersData } from '../admin/pages/users/users-table';
 import { playersTable } from '../../../api/user';
-import { Statistic, TableLoader } from '../components/ui-kit';
+import { TableLoader } from '../components/ui-kit';
 import { getLocationNameById } from '../utils/get-location-name-by-id';
 import { useAppSelector } from '../../../redux/hooks';
 import { AchivmentItem } from '../../../redux/app-data-slice';
@@ -161,21 +161,10 @@ export function CaptainTeam(props: Props): JSX.Element {
     fetchPlayerInfo();
   }, [props.locationId]);
 
-  const requestAmount = playersData.filter((player) => player.request).length;
-  const photoAmount = playersData.filter((player) => player.photo?.toString() === '1').length;
-  const paymentAmount = playersData.filter((player) => Boolean(player.payment)).length;
   const visiblePlayers = playersData.filter((player) => matchesSearch(player, nameQuery));
 
   return (
     <div className={s.page}>
-      {isLoaded && (
-        <div className={s.stats}>
-          <Statistic label='Заявки' value={`${requestAmount}/${playersData.length}`} />
-          <Statistic label='Фотодопуск' value={`${photoAmount}/${playersData.length}`} />
-          <Statistic label='Взносы' value={`${paymentAmount}/${playersData.length}`} />
-        </div>
-      )}
-
       <div className={s.search}>
         <div className={s.searchLabel}>Поиск по ФИО или ссылке ВК</div>
         <div className={s.searchField}>
