@@ -139,10 +139,7 @@ export function TaskBoard(props: Props): JSX.Element {
   return (
     <section className={s.board}>
       <div className={s.boardHead}>
-        <div>
-          <h2 className={s.title}>Доска задач</h2>
-        </div>
-        <div className={s.headActions}>
+        <div className={s.headFilters}>
           <button
             type='button'
             className={`${s.actionButton} ${mineOnly ? s.active : ''}`}
@@ -152,7 +149,7 @@ export function TaskBoard(props: Props): JSX.Element {
               setUnassignedOnly(false);
             }}
           >
-            {mineOnly ? 'Покажи все' : 'Посмотреть мои'}
+            {mineOnly ? 'Покажи все' : 'Показать мои'}
           </button>
           <button
             type='button'
@@ -165,16 +162,16 @@ export function TaskBoard(props: Props): JSX.Element {
           >
             {unassignedOnly ? 'Покажи все' : 'Показать не назначенные'}
           </button>
-          {canManage && (
-            <button
-              type='button'
-              className={s.actionButton}
-              onClick={() => setIsCreateOpen(true)}
-            >
-              Создать тикет
-            </button>
-          )}
         </div>
+        {canManage && (
+          <button
+            type='button'
+            className={s.actionButton}
+            onClick={() => setIsCreateOpen(true)}
+          >
+            Создать тикет
+          </button>
+        )}
       </div>
 
       <div className={s.segments} role='tablist' aria-label='Сегменты доски'>
