@@ -296,12 +296,17 @@
 
 .editButton {
   flex: 0 0 auto;
-  width: 28px;
-  height: 28px;
-  padding: 3px;
-  border: 1px solid rgba(168, 132, 70, 0.85);
-  background: rgba(8, 6, 5, 0.92);
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  background: transparent;
   cursor: pointer;
+}
+
+.editButton:hover,
+.editButton:focus-visible {
+  opacity: 0.8;
 }
 
 .editIcon {
