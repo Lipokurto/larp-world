@@ -10,9 +10,11 @@ type Props = {
   ticket: TaskTicket,
   canEdit: boolean,
   showSegment: boolean,
+  dragging: boolean,
   onDetails: (id: number) => void,
   onEdit: (id: number) => void,
   onDragStart: (id: number) => void,
+  onDragEnd: () => void,
 };
 
 function priorityClass(priority: TaskTicket['priority']): string {
@@ -33,13 +35,26 @@ export function TaskCard(props: Props): JSX.Element {
 
   return (
     <article
-      className={s.card}
+      className={`${s.card} ${props.dragging ? s.cardDragging : ''}`}
       draggable
       onDragStart={(event) => {
+        const card = event.currentTarget;
+        const rect = card.getBoundingClientRect();
+        const preview = card.cloneNode(true) as HTMLElement;
+        preview.classList.add(s.cardDragImage);
+        preview.style.width = `${rect.width}px`;
+        document.body.appendChild(preview);
+        event.dataTransfer.setDragImage(
+          preview,
+          event.clientX - rect.left,
+          event.clientY - rect.top,
+        );
+        window.setTimeout(() => preview.remove(), 0);
         event.dataTransfer.setData('text/plain', String(ticket.id));
         event.dataTransfer.effectAllowed = 'move';
         props.onDragStart(ticket.id);
       }}
+      onDragEnd={() => props.onDragEnd()}
     >
       <div className={s.cardHead}>
         {props.canEdit && (

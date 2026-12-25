@@ -45,6 +45,7 @@ export function TaskBoard(props: Props): JSX.Element {
     DONE: false,
   });
   const [draggingId, setDraggingId] = React.useState<number | null>(null);
+  const [dropColumn, setDropColumn] = React.useState<TaskColumn | null>(null);
 
   const selectedTicket = tickets.find((ticket) => ticket.id === selectedId) || null;
   const editingTicket = tickets.find((ticket) => ticket.id === editingId) || null;
@@ -96,6 +97,7 @@ export function TaskBoard(props: Props): JSX.Element {
 
     if (!current || current.status === status) {
       setDraggingId(null);
+      setDropColumn(null);
       return;
     }
 
@@ -108,6 +110,7 @@ export function TaskBoard(props: Props): JSX.Element {
       await loadBoard();
     } finally {
       setDraggingId(null);
+      setDropColumn(null);
     }
   }, [loadBoard, props.vkId, tickets]);
 
@@ -238,10 +241,16 @@ export function TaskBoard(props: Props): JSX.Element {
             return (
               <div
                 key={column.id}
-                className={`${s.column} ${draggingId ? s.columnDrop : ''}`}
+                className={`${s.column} ${draggingId ? s.columnDrop : ''} ${dropColumn === column.id ? s.columnDropActive : ''}`}
                 onDragOver={(event) => {
                   event.preventDefault();
                   event.dataTransfer.dropEffect = 'move';
+                  setDropColumn(column.id);
+                }}
+                onDragLeave={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+                    setDropColumn((current) => (current === column.id ? null : current));
+                  }
                 }}
                 onDrop={(event) => {
                   event.preventDefault();
@@ -280,7 +289,12 @@ export function TaskBoard(props: Props): JSX.Element {
                     showSegment={!isIgrotech && segment === 'ALL'}
                     onDetails={setSelectedId}
                     onEdit={setEditingId}
+                    dragging={draggingId === ticket.id}
                     onDragStart={setDraggingId}
+                    onDragEnd={() => {
+                      setDraggingId(null);
+                      setDropColumn(null);
+                    }}
                   />
                 ))}
               </div>

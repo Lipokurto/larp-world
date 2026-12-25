@@ -162,7 +162,15 @@
 }
 
 .columnDrop {
-  border-color: rgba(212, 176, 106, 0.8);
+  border-color: #d4b06a;
+  background: rgba(212, 176, 106, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(212, 176, 106, 0.7);
+}
+
+.columnDropActive {
+  border-color: #f3e2b8;
+  background: rgba(212, 176, 106, 0.22);
+  box-shadow: inset 0 0 0 2px #f3e2b8;
 }
 
 .columnToggle {
@@ -204,6 +212,26 @@
 
 .card:last-child {
   margin-bottom: 0;
+}
+
+.cardDragging {
+  opacity: 0.38;
+  border-color: #f3e2b8;
+  box-shadow: 0 0 0 1px #f3e2b8;
+}
+
+.cardDragImage {
+  position: fixed;
+  top: -1200px;
+  left: -1200px;
+  z-index: 20;
+  margin: 0;
+  opacity: 1;
+  pointer-events: none;
+  border: 2px solid #f3e2b8;
+  background: rgba(32, 22, 12, 0.98);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7), 0 0 0 2px #f3e2b8;
+  cursor: grabbing;
 }
 
 .cardHead {
