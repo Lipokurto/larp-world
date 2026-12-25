@@ -3,6 +3,7 @@ import React from 'react';
 import { UserData } from './type';
 import { PlayerCard } from './player-card';
 import { useCabinetBoard } from './cabinet-board-context';
+import playerIcon from '../../assets/icons/captain/player.svg';
 import tasksIcon from '../../assets/icons/admin/tasks.svg';
 
 import s from './cabinet-shell.module.css';
@@ -24,16 +25,24 @@ export function PlayerCabinet(props: Props): JSX.Element {
       <div className={s.tabs}>
         <button
           type='button'
+          className={`${s.tab} ${boardOpen ? '' : s.active}`}
+          aria-pressed={!boardOpen}
+          onClick={() => boardNav.closeBoard()}
+        >
+          <span
+            className={s.icon}
+            style={{
+              WebkitMaskImage: `url(${playerIcon})`,
+              maskImage: `url(${playerIcon})`,
+            }}
+          />
+          Игрок
+        </button>
+        <button
+          type='button'
           className={`${s.tab} ${boardOpen ? s.active : ''}`}
           aria-pressed={boardOpen}
-          onClick={() => {
-            if (boardOpen) {
-              boardNav.closeBoard();
-              return;
-            }
-
-            boardNav.openBoard();
-          }}
+          onClick={() => boardNav.openBoard()}
         >
           <span
             className={s.icon}
