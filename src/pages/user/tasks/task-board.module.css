@@ -62,8 +62,8 @@
 
 .cardActions {
   position: absolute;
-  right: 6px;
-  bottom: 6px;
+  right: -1px;
+  bottom: -1px;
 }
 
 .detailsWrap {
@@ -72,13 +72,15 @@
 }
 
 .detailsButton {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  min-height: 36px;
-  padding: 5px;
-  border-radius: 0 0 20px 0;
+  width: 42px;
+  min-height: 42px;
+  padding: 0 4px 4px 0;
+  border-radius: 0 0 28px 0;
+  background: rgba(18, 12, 8, 0.98);
 }
 
 .detailsTooltip {
@@ -192,7 +194,7 @@
 .card {
   position: relative;
   margin-bottom: 8px;
-  padding: 10px 10px 48px;
+  padding: 10px 10px 52px;
   border: 1px solid rgba(168, 132, 70, 0.85);
   border-top-style: dashed;
   border-bottom-right-radius: 28px;
