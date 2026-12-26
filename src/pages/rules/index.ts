@@ -5,7 +5,6 @@ export { Resources } from './resources/resources';
 export { Camp } from './camp/camp';
 export { FinalBattle } from './activity/final-battle';
 export { Psycho } from './psycho/psycho';
-export { Role } from './role/role';
 export { Injury } from './injury/injury';
 export { Plague } from './plague/plague';
 export { Priesthood } from './priesthood/priesthood';
