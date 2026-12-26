@@ -4,6 +4,7 @@ import toast, { Toaster } from 'react-hot-toast';
 import { NavigateFunction, NavLink, useNavigate } from 'react-router-dom';
 
 import { info } from '../../api/user';
+import { clearCabinetMissing, markCabinetMissing } from './utils/cabinet-missing';
 import { UserData } from './type';
 import { AdminSelector } from './admin';
 import { CaptainSelector } from './captain';
@@ -60,9 +61,13 @@ export function UserPage(props: Props): JSX.Element {
         })),
       }
       setUserData(validResponse);
+      clearCabinetMissing();
       setIsLoading(false);
     } catch (err) {
       setIsLoading(false);
+      if (axios.isAxiosError(err) && err.response?.status === 404) {
+        markCabinetMissing();
+      }
       toast.error('Пользователь не найден');
     }
   }
@@ -82,7 +87,7 @@ const renderCabinet = React.useMemo(() => {
   }
 
   if (userData.status === 'ADMIN' || userData.status === 'QUEST') {
-    return <AdminSelector status={userData.status} />;
+    return <AdminSelector status={userData.status} vkId={props.vkId} />;
   }
 
   if (userData.status === 'REGIONAL') {

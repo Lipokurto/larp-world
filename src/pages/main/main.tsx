@@ -15,6 +15,9 @@ import votePdfIcon from './../../assets/icons/social/votePdfIcon.png';
 import { RulesPanel } from './rules-panel';
 
 import vkImage from '../../assets/icons/social/vk.png';
+import createCabinetImage from '../../assets/icons/social/create-cabinet.svg';
+import { CabinetRequestModal, CabinetRequestSuccessModal } from './cabinet-request-modal';
+import { isCabinetMissing } from '../user/utils/cabinet-missing';
 import { getRules, getVideos } from '../../api/materials';
 import { SidePanel } from './side-panel';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
@@ -35,11 +38,14 @@ export function Main(): JSX.Element {
   const [videoObject, setVideoObject] = React.useState<Link[]>([]);
   const [isVideoLoading, setIsVideoLoading] = React.useState<boolean>(false);
   const [isAuthOpen, setIsAuthOpen] = React.useState<boolean>(false);
+  const [isCabinetRequestOpen, setIsCabinetRequestOpen] = React.useState<boolean>(false);
+  const [isCabinetSuccessOpen, setIsCabinetSuccessOpen] = React.useState<boolean>(false);
+  const [vkAuthDisabled, setVkAuthDisabled] = React.useState<boolean>(isCabinetMissing());
   const { isAuthenticated } = useAppSelector((state) => state.user);
   const navigate: NavigateFunction = useNavigate();
   const dispatch = useAppDispatch();
   const tooltipRef = React.useRef<HTMLDivElement>(null);
-  const imgRef = React.useRef<HTMLImageElement>(null);
+  const authPanelRef = React.useRef<HTMLDivElement>(null);
   const [isRulesLoading, setIsRulesLoading] = React.useState<boolean>(true);
   const [rulesDTO, setRulesDTO] = React.useState<Rules>({
     common: {
@@ -120,7 +126,7 @@ export function Main(): JSX.Element {
         tooltipRef.current &&
         event.target instanceof Node &&
         !tooltipRef.current.contains(event.target) &&
-        !imgRef.current?.contains(event.target)
+        !authPanelRef.current?.contains(event.target)
       ) {
         setIsAuthOpen(false);
       }
@@ -136,6 +142,7 @@ export function Main(): JSX.Element {
     }
 
     if (!isAuthOpen) {
+      setVkAuthDisabled(isCabinetMissing());
       return setIsAuthOpen(true);
     }
 
@@ -144,6 +151,10 @@ export function Main(): JSX.Element {
 
   const handleLogin = React.useCallback(async (e: React.MouseEvent) => {
     e.nativeEvent.stopImmediatePropagation();
+
+    if (vkAuthDisabled) {
+      return;
+    }
 
     try {
       dispatch(loginStart());
@@ -164,7 +175,13 @@ export function Main(): JSX.Element {
       dispatch(loginFailure(error.message));
       toast.error('Ошибка авторизации');
     }
-  }, [dispatch, navigate]);
+  }, [dispatch, navigate, vkAuthDisabled]);
+
+  const handleOpenCabinetRequest = React.useCallback((e: React.MouseEvent) => {
+    e.nativeEvent.stopImmediatePropagation();
+    setIsAuthOpen(false);
+    setIsCabinetRequestOpen(true);
+  }, []);
 
   const renderVideos = React.useMemo(() => {
     if (isVideoLoading || videoObject.length === 0) {
@@ -188,13 +205,34 @@ export function Main(): JSX.Element {
 
   const renderAuthButton = React.useMemo(() => {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', color: '#f0ddb0' }}>
-        <div style={{ fontSize: '15px' }}>Авторизация</div>
-        <div style={{ marginBottom: 10, fontSize: '15px' }}>через ВК</div>
-        <img ref={imgRef} src={vkImage} width={50} onClick={handleLogin} alt="" />
+      <div ref={authPanelRef} className={s.authPanel}>
+        <div className={s.authAction}>
+          <div className={s.authCaption}>Авторизация</div>
+          <div className={s.authCaption}>через ВК</div>
+          <button
+            type='button'
+            className={vkAuthDisabled ? s.authIconButtonDisabled : s.authIconButton}
+            onClick={handleLogin}
+            disabled={vkAuthDisabled}
+            aria-label='Авторизация через ВК'
+          >
+            <img src={vkImage} width={50} alt='' />
+          </button>
+        </div>
+        <div className={s.authAction}>
+          <div className={s.authCaption}>Создать личный кабинет</div>
+          <button
+            type='button'
+            className={s.authIconButton}
+            onClick={handleOpenCabinetRequest}
+            aria-label='Создать личный кабинет'
+          >
+            <img src={createCabinetImage} width={50} alt='' />
+          </button>
+        </div>
       </div>
     )
-  }, [handleLogin]);
+  }, [handleLogin, handleOpenCabinetRequest, vkAuthDisabled]);
 
   return (
     <>
@@ -245,6 +283,20 @@ export function Main(): JSX.Element {
 
         {renderVideos}
       </div>
+
+      {isCabinetRequestOpen && (
+        <CabinetRequestModal
+          onClose={() => setIsCabinetRequestOpen(false)}
+          onCreated={() => {
+            setIsCabinetRequestOpen(false);
+            setIsCabinetSuccessOpen(true);
+          }}
+        />
+      )}
+
+      {isCabinetSuccessOpen && (
+        <CabinetRequestSuccessModal onClose={() => setIsCabinetSuccessOpen(false)} />
+      )}
 
       <Toaster
         position="bottom-left"

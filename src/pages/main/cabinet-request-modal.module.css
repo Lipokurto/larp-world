@@ -1,0 +1,155 @@
+.darkBG {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 41;
+  width: min(420px, calc(100vw - 32px));
+  transform: translate(-50%, -50%);
+  padding: 28px 22px 22px;
+  box-sizing: border-box;
+  background: rgba(8, 6, 5, 0.96);
+  color: #efe2c4;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  box-shadow: 0 0 40px -12px rgba(0, 0, 0, 0.9);
+}
+
+.title {
+  margin: 0 0 16px;
+  color: #f0ddb0;
+  font-family: 'Oswald', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.label {
+  color: #e2cc96;
+  font-family: 'Oswald', sans-serif;
+  font-size: 15px;
+}
+
+.input,
+.inputError {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  color: #efe2c4;
+  background: rgba(8, 6, 5, 0.92);
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+}
+
+.inputError {
+  border-color: #d35b5b;
+  box-shadow: 0 0 0 1px rgba(211, 91, 91, 0.45);
+}
+
+.error {
+  color: #f0a0a0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.button,
+.buttonSecondary {
+  min-width: 150px;
+  padding: 10px 14px;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(24, 16, 10, 0.95);
+  color: #f0ddb0;
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.buttonSecondary {
+  background: rgba(8, 6, 5, 0.92);
+  color: #e2cc96;
+}
+
+.button:disabled,
+.buttonSecondary:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.hint {
+  margin-top: 10px;
+  color: #cbb98a;
+  font-size: 13px;
+  text-align: center;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 4px 0 8px;
+  color: #e2cc96;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.consent input {
+  margin-top: 3px;
+  flex: 0 0 auto;
+}
+
+.consent a {
+  color: #f0ddb0;
+}
+
+.consentError {
+  color: #f0a0a0;
+}
+
+.successText {
+  margin: 0 0 8px;
+  color: #efe2c4;
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 2px solid rgba(240, 221, 176, 0.35);
+  border-top-color: #f0ddb0;
+  border-radius: 50%;
+  animation: cabinetSpin 0.8s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes cabinetSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

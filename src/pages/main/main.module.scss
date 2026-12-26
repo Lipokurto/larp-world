@@ -313,6 +313,52 @@
   border: 1px solid #8d7040;
 }
 
+.authPanel {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+  color: #f0ddb0;
+}
+
+.authAction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 108px;
+}
+
+.authCaption {
+  margin-bottom: 10px;
+  font-size: 15px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.authAction .authCaption + .authCaption {
+  margin-top: -10px;
+}
+
+.authIconButton,
+.authIconButtonDisabled {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  line-height: 0;
+}
+
+.authIconButton {
+  cursor: pointer;
+}
+
+.authIconButtonDisabled {
+  cursor: default;
+  opacity: 0.38;
+  filter: grayscale(1);
+}
+
 .subMenuContainer {
   display: flex;
   flex-direction: column;

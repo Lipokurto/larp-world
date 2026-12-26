@@ -2,16 +2,21 @@ import React from 'react';
 
 import { Rules, Videos, UsersSelector, BuildsSelector } from './pages';
 import { useCabinetBoard } from '../cabinet-board-context';
+import { fetchModerateCounts } from '../../../api/moderate';
+import { ModerationBoard } from '../moderation/moderation-board';
+import { ModerateCounts } from '../moderation/types';
 import playersIcon from '../../../assets/icons/admin/players.svg';
 import buildingsIcon from '../../../assets/icons/admin/buildings.png';
 import rulesIcon from '../../../assets/icons/admin/rules.png';
 import videosIcon from '../../../assets/icons/admin/videos.png';
 import tasksIcon from '../../../assets/icons/admin/tasks.svg';
+import moderationIcon from '../../../assets/icons/admin/moderation.svg';
 
 import s from './admin-selector.module.css';
 
 type Props = {
   status: string,
+  vkId: string,
 };
 
 type TabProps = {
@@ -50,9 +55,29 @@ export function AdminSelector(props: Props): JSX.Element {
   const [editingUserId, setEditingUserId] = React.useState<string | undefined>(undefined);
   const boardNav = useCabinetBoard();
   const boardOpen = Boolean(boardNav?.boardOpen);
+  const [moderationOpen, setModerationOpen] = React.useState<boolean>(false);
+  const [counts, setCounts] = React.useState<ModerateCounts>({ user: 0, quest: 0, foto: 0 });
+
+  const loadCounts = React.useCallback(async () => {
+    if (props.status !== 'ADMIN') {
+      return;
+    }
+
+    try {
+      const nextCounts = await fetchModerateCounts(props.vkId);
+      setCounts(nextCounts);
+    } catch (error) {
+      setCounts({ user: 0, quest: 0, foto: 0 });
+    }
+  }, [props.status, props.vkId]);
+
+  React.useEffect(() => {
+    loadCounts();
+  }, [loadCounts]);
 
   const openPlayers = React.useCallback(() => {
     boardNav?.closeBoard();
+    setModerationOpen(false);
     setPage('users');
     setUsersReset((value) => value + 1);
     setEditingUserId(undefined);
@@ -64,10 +89,15 @@ export function AdminSelector(props: Props): JSX.Element {
 
   const openAdminPage = React.useCallback((nextPage: string) => {
     boardNav?.closeBoard();
+    setModerationOpen(false);
     setPage(nextPage);
   }, [boardNav]);
 
   const renderPage = React.useMemo(() => {
+    if (moderationOpen) {
+      return <ModerationBoard vkId={props.vkId} onChanged={loadCounts} />;
+    }
+
     if (boardOpen && boardNav) {
       return boardNav.board;
     }
@@ -97,7 +127,7 @@ export function AdminSelector(props: Props): JSX.Element {
         onEditingIdChange={handleEditingIdChange}
       />
     )
-  }, [boardNav, boardOpen, page, props.status, usersReset, handleEditingIdChange]);
+  }, [boardNav, boardOpen, moderationOpen, page, props.status, props.vkId, usersReset, handleEditingIdChange, loadCounts]);
 
   return (
     <div>
@@ -105,24 +135,53 @@ export function AdminSelector(props: Props): JSX.Element {
         <AdminTab
           label={editingUserId ? 'Игрок' : 'Игроки'}
           icon={playersIcon}
-          active={!boardOpen && page === 'users'}
+          active={!boardOpen && !moderationOpen && page === 'users'}
           caption={editingUserId}
           onClick={openPlayers}
         />
         {props.status === 'ADMIN' && (
           <>
-            <AdminTab label='Строения' icon={buildingsIcon} active={!boardOpen && page === 'build'} onClick={() => openAdminPage('build')} />
-            <AdminTab label='Правила' icon={rulesIcon} active={!boardOpen && page === 'rules'} onClick={() => openAdminPage('rules')} />
-            <AdminTab label='Видео' icon={videosIcon} active={!boardOpen && page === 'videos'} onClick={() => openAdminPage('videos')} />
+            <AdminTab label='Строения' icon={buildingsIcon} active={!boardOpen && !moderationOpen && page === 'build'} onClick={() => openAdminPage('build')} />
+            <AdminTab label='Правила' icon={rulesIcon} active={!boardOpen && !moderationOpen && page === 'rules'} onClick={() => openAdminPage('rules')} />
+            <AdminTab label='Видео' icon={videosIcon} active={!boardOpen && !moderationOpen && page === 'videos'} onClick={() => openAdminPage('videos')} />
           </>
         )}
         {boardNav && (
           <AdminTab
             label='Доска задач'
             icon={tasksIcon}
-            active={boardOpen}
-            onClick={boardNav.openBoard}
+            active={boardOpen && !moderationOpen}
+            onClick={() => {
+              setModerationOpen(false);
+              boardNav.openBoard();
+            }}
           />
+        )}
+        {props.status === 'ADMIN' && (
+          <button
+            type='button'
+            className={`${s.tab} ${moderationOpen ? s.active : ''}`}
+            aria-label='Модерация'
+            onClick={() => {
+              boardNav?.closeBoard();
+              setModerationOpen(true);
+              loadCounts();
+            }}
+          >
+            <span
+              className={s.icon}
+              style={{
+                WebkitMaskImage: `url(${moderationIcon})`,
+                maskImage: `url(${moderationIcon})`,
+              }}
+            />
+            <span className={s.badges}>
+              {counts.user > 0 && <span className={`${s.badge} ${s.badgeUser}`}>{counts.user}</span>}
+              {counts.quest > 0 && <span className={`${s.badge} ${s.badgeQuest}`}>{counts.quest}</span>}
+              {counts.foto > 0 && <span className={`${s.badge} ${s.badgeFoto}`}>{counts.foto}</span>}
+            </span>
+            <span className={s.label}>Модерация</span>
+          </button>
         )}
       </div>
 
