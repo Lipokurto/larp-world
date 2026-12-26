@@ -1,15 +1,2 @@
 export { captain } from './captain';
-export { owner } from './owner';
-export { foreman } from './foreman';
 export { quartermaster } from './quartermaster';
-export { fighter } from './fighter';
-export { inquisitor } from './inquisitor';
-export { civil } from './civil';
-export { craftsman } from './craftsman';
-export { artist } from './artist';
-export { monk } from './monk';
-export { burgomaster } from './burgomaster';
-export { apostol } from './apostol';
-export { obsessed } from './obsessed';
-export { dungeonMaster } from './dungeon-master';
-export { wild } from './wild';
