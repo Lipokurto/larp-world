@@ -103,6 +103,16 @@
   gap: 6px;
 }
 
+.markTip {
+  display: inline-flex;
+}
+
+.tip {
+  max-width: 280px;
+  text-align: left;
+  line-height: 1.35;
+}
+
 .mark {
   display: inline-flex;
   flex-direction: column;
