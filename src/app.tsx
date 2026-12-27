@@ -17,7 +17,7 @@ import {
 import {
   Culture, GlobalMap, People,
   Politic, WarBands, Cities,
-  Monsters, Activities,
+  Monsters, Activities, RoleGridPage,
 } from './pages/world';
 
 import {
@@ -63,6 +63,7 @@ function AppContent(): JSX.Element {
         <Route path='/world/culture' element={<Culture />} />
         <Route path='/world/map' element={<GlobalMap />} />
         <Route path='/world/cities' element={<Cities />} />
+        <Route path='/world/roles' element={<RoleGridPage />} />
         <Route path='/world/war-bands' element={<WarBands />} />
         <Route path='/world/people' element={<People />} />
         <Route path='/world/monsters' element={<Monsters />} />

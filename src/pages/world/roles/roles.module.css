@@ -1,0 +1,220 @@
+.container {
+  display: flex;
+  width: min(1120px, calc(100% - 24px));
+  color: #efe2c4;
+  flex-direction: column;
+  text-align: left;
+  padding: 20px 0 40px;
+  margin: 0 auto;
+}
+
+.intro,
+.description,
+.details,
+.mechanics,
+.adminNote {
+  margin: 12px 0 0;
+  line-height: 1.45;
+}
+
+.intro {
+  text-align: center;
+}
+
+.city,
+.sectionTitle {
+  margin: 28px 0 0;
+  color: #e2cc96;
+  text-align: center;
+  font-weight: 500;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.adminNote {
+  text-align: center;
+  color: #e2cc96;
+}
+
+.card {
+  margin-top: 22px;
+  padding: 16px;
+  border: 1px solid rgba(168, 132, 70, 0.7);
+  background: rgba(8, 6, 5, 0.72);
+}
+
+.sectionTitle {
+  margin-top: 0;
+  text-align: left;
+}
+
+.mechanics {
+  color: #e2cc96;
+}
+
+.intendant {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.columns,
+.columnsSingle {
+  display: grid;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.columns {
+  grid-template-columns: minmax(0, 1.6fr) minmax(220px, 0.8fr);
+}
+
+.column h3 {
+  margin: 0 0 8px;
+  color: #e2cc96;
+  font-weight: 500;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid rgba(168, 132, 70, 0.35);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table th {
+  color: #e2cc96;
+  font-weight: 500;
+}
+
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mark {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 72px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  line-height: 1.15;
+}
+
+.markKind {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.markValue {
+  font-size: 13px;
+}
+
+.easy {
+  background: rgba(62, 110, 68, 0.55);
+  color: #d7efc8;
+}
+
+.medium {
+  background: rgba(150, 112, 42, 0.55);
+  color: #f3e0ae;
+}
+
+.hard {
+  background: rgba(132, 48, 42, 0.62);
+  color: #f6c7bf;
+}
+
+.none {
+  background: rgba(90, 82, 70, 0.45);
+  color: #cfc3ae;
+}
+
+.slots {
+  white-space: nowrap;
+}
+
+.slotEdit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.slotInput,
+.select,
+.addForm input,
+.addForm select {
+  color: #efe2c4;
+  background: rgba(8, 6, 5, 0.92);
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  padding: 4px 6px;
+}
+
+.slotInput {
+  width: 52px;
+}
+
+.select {
+  min-width: 180px;
+}
+
+.addForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.addForm input[name='name'] {
+  min-width: 160px;
+  flex: 1;
+}
+
+.addForm button,
+.deleteButton {
+  color: #efe2c4;
+  background: rgba(8, 6, 5, 0.92);
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.addForm button:hover,
+.deleteButton:hover {
+  background: #e2cc96;
+  color: #000;
+}
+
+.error {
+  color: #f0b4a8;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    width: calc(100% - 16px);
+  }
+}
