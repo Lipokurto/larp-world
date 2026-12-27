@@ -9,13 +9,14 @@ import {
   CabinetRequestErrors,
   sanitizeName,
   sanitizeSurname,
-  sanitizeVkLink,
   validateCabinetRequest,
 } from './cabinet-request-validation';
 
 import s from './cabinet-request-modal.module.css';
 
 type Props = {
+  accessToken: string,
+  vkLink: string,
   onClose: () => void,
   onCreated: () => void,
 };
@@ -24,7 +25,6 @@ const EMPTY_DRAFT: CabinetRequestDraft = {
   lastName: '',
   firstName: '',
   middleName: '',
-  vkLink: '',
 };
 
 function readErrorMessage(error: unknown): { message: string; field?: string; retryAfterMs?: number } {
@@ -67,6 +67,7 @@ export function CabinetRequestModal(props: Props): JSX.Element {
   const [draft, setDraft] = React.useState<CabinetRequestDraft>(EMPTY_DRAFT);
   const [consent, setConsent] = React.useState(false);
   const [errors, setErrors] = React.useState<CabinetRequestErrors>({});
+  const [formError, setFormError] = React.useState('');
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [cooldownUntil, setCooldownUntil] = React.useState(0);
   const [now, setNow] = React.useState(Date.now());
@@ -114,12 +115,11 @@ export function CabinetRequestModal(props: Props): JSX.Element {
       nextValue = sanitizeSurname(value);
     } else if (name === 'firstName' || name === 'middleName') {
       nextValue = sanitizeName(value);
-    } else if (name === 'vkLink') {
-      nextValue = sanitizeVkLink(value);
     }
 
     setDraft((prev) => ({ ...prev, [name]: nextValue }));
     setErrors((prev) => ({ ...prev, [name]: undefined }));
+    setFormError('');
   };
 
   const handleSubmit = async () => {
@@ -137,38 +137,34 @@ export function CabinetRequestModal(props: Props): JSX.Element {
       last_name: draft.lastName.trim(),
       first_name: draft.firstName.trim(),
       middle_name: draft.middleName.trim(),
-      vk_link: draft.vkLink.trim().replace(/\/$/, ''),
       consent: true,
+      access_token: props.accessToken,
     };
 
     setIsSubmitting(true);
 
     try {
-      const checkResponse = await axios.post(cabinetRequestCheck, payload);
-      await axios.post(cabinetRequestCreate, {
-        ...payload,
-        vk_id: checkResponse.data.vk_id,
-      });
+      await axios.post(cabinetRequestCheck, payload);
+      await axios.post(cabinetRequestCreate, payload);
       props.onCreated();
     } catch (error) {
       const parsed = readErrorMessage(error);
 
-      if (parsed.field === 'vk_link' || parsed.message.includes('пользовател') || parsed.message.includes('заявка')) {
-        setErrors({ vkLink: parsed.message });
-      } else if (axios.isAxiosError(error) && error.response?.data?.errors) {
+      if (axios.isAxiosError(error) && error.response?.data?.errors) {
         const serverErrors = error.response.data.errors;
         setErrors({
           lastName: serverErrors.last_name,
           firstName: serverErrors.first_name,
           middleName: serverErrors.middle_name,
-          vkLink: serverErrors.vk_link,
           consent: serverErrors.consent,
         });
+      } else if (parsed.message) {
+        setFormError(parsed.message);
       } else {
-        toast.error(parsed.message);
+        toast.error('Что-то пошло не так');
       }
 
-      if (parsed.retryAfterMs || parsed.field === 'vk_link') {
+      if (parsed.retryAfterMs) {
         startCooldown(parsed.retryAfterMs);
       }
     } finally {
@@ -181,6 +177,7 @@ export function CabinetRequestModal(props: Props): JSX.Element {
       <div className={s.darkBG} onClick={handleClose} />
       <div className={s.modal} role='dialog' aria-modal='true' aria-labelledby='cabinet-request-title'>
         <h2 className={s.title} id='cabinet-request-title'>Создать личный кабинет</h2>
+        <p className={s.vkAccount}>Страница ВК: {props.vkLink}</p>
 
         <label className={s.field}>
           <span className={s.label}>Фамилия</span>
@@ -224,20 +221,6 @@ export function CabinetRequestModal(props: Props): JSX.Element {
           {errors.middleName && <span className={s.error}>{errors.middleName}</span>}
         </label>
 
-        <label className={s.field}>
-          <span className={s.label}>Ссылка на страницу ВК (формат https://vk.ru/#######)</span>
-          <input
-            className={errors.vkLink ? s.inputError : s.input}
-            name='vkLink'
-            value={draft.vkLink}
-            onChange={handleChange}
-            maxLength={128}
-            autoComplete='off'
-            disabled={fieldsDisabled}
-          />
-          {errors.vkLink && <span className={s.error}>{errors.vkLink}</span>}
-        </label>
-
         <label className={errors.consent ? `${s.consent} ${s.consentError}` : s.consent}>
           <input
             type='checkbox'
@@ -246,6 +229,7 @@ export function CabinetRequestModal(props: Props): JSX.Element {
             onChange={(event) => {
               setConsent(event.target.checked);
               setErrors((prev) => ({ ...prev, consent: undefined }));
+              setFormError('');
             }}
           />
           <span>
@@ -255,6 +239,7 @@ export function CabinetRequestModal(props: Props): JSX.Element {
           </span>
         </label>
         {errors.consent && <span className={s.error}>{errors.consent}</span>}
+        {formError && <span className={s.error}>{formError}</span>}
 
         <div className={s.actions}>
           <button type='button' className={s.button} onClick={handleSubmit} disabled={formLocked}>

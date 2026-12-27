@@ -1,6 +1,6 @@
 // eslint-disable jsx-a11y/anchor-is-valid
 import React from 'react';
-import { NavigateFunction, NavLink, useNavigate } from 'react-router-dom';
+import { NavigateFunction, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
 import Tooltip from 'react-tooltip-lite';
@@ -22,9 +22,10 @@ import { getRules, getVideos } from '../../api/materials';
 import { SidePanel } from './side-panel';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { loginFailure, loginStart, loginSuccess } from '../../redux/user-slice';
-import { Link, Rules } from './type';
+import { Link, Rules, User } from './type';
 import { getAuthUrl } from '../user/utils/auth-utils';
 import { confirmDevAuth } from './dev-user';
+import { clearCabinetRequestIntent, markCabinetRequestIntent, readCabinetSession } from './cabinet-request-auth';
 
 import s from './main.module.scss';
 
@@ -40,9 +41,11 @@ export function Main(): JSX.Element {
   const [isAuthOpen, setIsAuthOpen] = React.useState<boolean>(false);
   const [isCabinetRequestOpen, setIsCabinetRequestOpen] = React.useState<boolean>(false);
   const [isCabinetSuccessOpen, setIsCabinetSuccessOpen] = React.useState<boolean>(false);
+  const [cabinetVkLink, setCabinetVkLink] = React.useState<string>('');
   const [vkAuthDisabled, setVkAuthDisabled] = React.useState<boolean>(isCabinetMissing());
-  const { isAuthenticated } = useAppSelector((state) => state.user);
+  const { isAuthenticated, user } = useAppSelector((state) => state.user);
   const navigate: NavigateFunction = useNavigate();
+  const location = useLocation();
   const dispatch = useAppDispatch();
   const tooltipRef = React.useRef<HTMLDivElement>(null);
   const authPanelRef = React.useRef<HTMLDivElement>(null);
@@ -158,6 +161,7 @@ export function Main(): JSX.Element {
 
     try {
       dispatch(loginStart());
+      clearCabinetRequestIntent();
 
       if (process.env.REACT_APP_NEW === 'prod') {
         const clientId = process.env.REACT_APP_VK_ID;
@@ -177,11 +181,63 @@ export function Main(): JSX.Element {
     }
   }, [dispatch, navigate, vkAuthDisabled]);
 
-  const handleOpenCabinetRequest = React.useCallback((e: React.MouseEvent) => {
+  const openCabinetForm = React.useCallback(async (signedIn: User) => {
+    const session = await readCabinetSession(signedIn);
+
+    if (session.kind === 'cabinet') {
+      navigate('/user');
+      return;
+    }
+
+    if (session.kind === 'blocked') {
+      toast.error(session.message);
+      return;
+    }
+
+    setCabinetVkLink(session.vkLink);
+    setIsCabinetRequestOpen(true);
+  }, [navigate]);
+
+  React.useEffect(() => {
+    const params = new URLSearchParams(location.search);
+
+    if (params.get('cabinet') !== 'request' || !user?.accessToken) {
+      return;
+    }
+
+    navigate('/', { replace: true });
+    openCabinetForm(user);
+  }, [location.search, navigate, openCabinetForm, user]);
+
+  const handleOpenCabinetRequest = React.useCallback(async (e: React.MouseEvent) => {
     e.nativeEvent.stopImmediatePropagation();
     setIsAuthOpen(false);
-    setIsCabinetRequestOpen(true);
-  }, []);
+
+    if (user?.accessToken) {
+      await openCabinetForm(user);
+      return;
+    }
+
+    try {
+      dispatch(loginStart());
+      markCabinetRequestIntent();
+
+      if (process.env.REACT_APP_NEW === 'prod') {
+        const clientId = process.env.REACT_APP_VK_ID;
+        const redirectUri = `${window.location.origin}/auth/callback`;
+        const authUrl = await getAuthUrl(clientId, redirectUri, 'offline');
+        window.location.href = authUrl;
+        return;
+      }
+
+      const signedIn = await confirmDevAuth(true);
+      dispatch(loginSuccess(signedIn));
+      await openCabinetForm(signedIn);
+    } catch (error: any) {
+      dispatch(loginFailure(error.message));
+      toast.error('Ошибка авторизации');
+    }
+  }, [dispatch, openCabinetForm, user]);
 
   const renderVideos = React.useMemo(() => {
     if (isVideoLoading || videoObject.length === 0) {
@@ -284,8 +340,10 @@ export function Main(): JSX.Element {
         {renderVideos}
       </div>
 
-      {isCabinetRequestOpen && (
+      {isCabinetRequestOpen && user?.accessToken && (
         <CabinetRequestModal
+          accessToken={user.accessToken}
+          vkLink={cabinetVkLink}
           onClose={() => setIsCabinetRequestOpen(false)}
           onCreated={() => {
             setIsCabinetRequestOpen(false);

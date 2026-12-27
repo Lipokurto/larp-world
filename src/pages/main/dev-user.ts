@@ -1,11 +1,12 @@
 import { User } from './type';
 
-export async function confirmDevAuth(): Promise<User> {
+export async function confirmDevAuth(cabinetRequest = false): Promise<User> {
   const response = await fetch(`${process.env.REACT_APP_HOST}/auth/dev`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
+    body: JSON.stringify(cabinetRequest ? { cabinet_request: true } : {}),
   });
   const data = await response.json();
 
