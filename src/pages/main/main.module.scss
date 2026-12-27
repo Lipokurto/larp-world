@@ -231,7 +231,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
   line-height: 0;
 }
 
@@ -271,6 +271,14 @@
 .ruleIconDisabled {
   filter: grayscale(1);
   opacity: 0.72;
+}
+
+.roleGridIcon {
+  object-fit: contain;
+  padding: 3px;
+  box-sizing: border-box;
+  background: #120e0c;
+  filter: invert(1);
 }
 
 .social {
