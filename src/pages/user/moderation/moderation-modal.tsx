@@ -33,6 +33,14 @@ function modalText(ticket: ModerateTicket): string {
     return `Заявка на удаление личного кабинета:\n${requestName}\n${ticket.vkLink}`;
   }
 
+  if (ticket.type === 'NEW_CHAR') {
+    return `Заявка на создание персонажа:\n${ticket.charName}\n${ticket.role}\n${ticket.locationName || '—'}`;
+  }
+
+  if (ticket.type === 'CHANGE_CHAR') {
+    return `Заявка на изменение персонажа:\nТекущее: ${ticket.currentCharName || '—'}, ${ticket.currentRole || '—'}, ${ticket.currentLocationName || '—'}\nБудущее: ${ticket.charName}, ${ticket.role}, ${ticket.locationName || '—'}`;
+  }
+
   return 'В разработке';
 }
 

@@ -49,21 +49,23 @@ function HistoryCard(props: { item: CharacterHistoryItem }): JSX.Element {
         <div className={s.label}>Локация</div>
         <div>{locationName}</div>
       </div>
-      <div className={s.row}>
-        <div className={s.label}>Заявка</div>
-        <div><StatusCheck value={props.item.playerRequest} /></div>
-      </div>
-      <div className={s.row}>
-        <div className={s.label}>Фотодопуск</div>
-        <div><StatusCheck value={props.item.photoCheck} /></div>
-      </div>
-      <div className={s.row}>
-        <div className={s.label}>Взнос</div>
-        <div><StatusCheck value={props.item.payment} /></div>
-      </div>
-      <div className={s.row}>
-        <div className={s.label}>Квента</div>
-        <div><StatusCheck value={props.item.story} /></div>
+      <div className={s.marks}>
+        <div className={s.mark}>
+          <span>Заявка</span>
+          <StatusCheck value={props.item.playerRequest} />
+        </div>
+        <div className={s.mark}>
+          <span>Фотодопуск</span>
+          <StatusCheck value={props.item.photoCheck} />
+        </div>
+        <div className={s.mark}>
+          <span>Взнос</span>
+          <StatusCheck value={props.item.payment} />
+        </div>
+        <div className={s.mark}>
+          <span>Квента</span>
+          <StatusCheck value={props.item.story} />
+        </div>
       </div>
     </section>
   );
