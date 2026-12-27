@@ -14,6 +14,7 @@ function Options(props: {
 
   const camps = locationList.filter(p => p.type === 'CAMP');
   const city = locationList.filter(p => p.type === 'CITY');
+  const bands = locationList.filter(p => p.type === 'BAND');
   const secrets = locationList.filter(p => p.type === 'SECRET');
 
   return (
@@ -26,6 +27,12 @@ function Options(props: {
       <optgroup label="Город Айзенбург">
         {city.map(p => <option value={p.id} key={p.id}>{p.name}</option>)}
       </optgroup>
+
+      {bands.length > 0 && (
+        <optgroup label="Отряды">
+          {bands.map(p => <option value={p.id} key={p.id}>{p.name}</option>)}
+        </optgroup>
+      )}
 
       {isAdmin && (
         <optgroup label="Скрытые локации">
