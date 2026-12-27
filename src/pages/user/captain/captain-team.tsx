@@ -10,23 +10,12 @@ import { getLocationNameById } from '../utils/get-location-name-by-id';
 import { useAppSelector } from '../../../redux/hooks';
 import { AchivmentItem } from '../../../redux/app-data-slice';
 import { AchivmentModal } from '../components/forms/achivment-modal/achivment-modal';
+import { StatusCheck } from '../status-check';
 
 import s from './captain-team.module.css';
 
 type Props = {
   locationId: string,
-}
-
-function photoLabel(value: string): string {
-  if (value === '0.5') {
-    return 'Условно';
-  }
-
-  if (value === '1') {
-    return 'Есть';
-  }
-
-  return 'Нет';
 }
 
 function normalizeSearch(query: string): string {
@@ -106,15 +95,21 @@ function TeamCard(props: { player: PlayersData }): JSX.Element {
         <div className={s.marks}>
           <div className={s.mark}>
             <span>Заявка</span>
-            <strong>{player.request ? 'Есть' : 'Нет'}</strong>
+            <StatusCheck value={player.request} />
           </div>
           <div className={s.mark}>
-            <span>Фото</span>
-            <strong>{photoLabel(player.photo?.toString() || '0')}</strong>
+            <span>Фотодопуск</span>
+            <StatusCheck value={player.photo} />
           </div>
           <div className={s.mark}>
             <span>Взнос</span>
-            <strong>{player.payment?.toString() || 'Нет'}</strong>
+            <StatusCheck value={player.payment} />
+          </div>
+          <div className={s.mark}>
+            <span>Квента</span>
+            {player.story
+              ? <a href={player.story} target='_blank' rel='noreferrer'><StatusCheck value={player.story} /></a>
+              : <StatusCheck value={player.story} />}
           </div>
         </div>
       </article>
@@ -148,6 +143,7 @@ export function CaptainTeam(props: Props): JSX.Element {
             role: p.role,
             photo: p.photo_check,
             payment: p.payment,
+            story: p.story_link,
             achivments: p.achivments || [],
           }));
         setPlayersData(playersDataDTO);
