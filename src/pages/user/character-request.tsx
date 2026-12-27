@@ -158,14 +158,32 @@ export function CharacterRequest(props: Props): JSX.Element | null {
       ) : (
         <>
           <div>Персонаж на сезон {gameYear} год не найден</div>
-          <button
-            type='button'
-            className={s.actionButton}
-            onClick={openCreate}
-            disabled={createPending}
-          >
-            Создать персонажа
-          </button>
+          {createPending ? (
+            <Tooltip
+              content='Создаем нового персонажа'
+              background='black'
+              color='#efe2c4'
+              direction='top'
+            >
+              <span className={s.tooltipWrap}>
+                <button
+                  type='button'
+                  className={s.actionButton}
+                  disabled
+                >
+                  Создать персонажа
+                </button>
+              </span>
+            </Tooltip>
+          ) : (
+            <button
+              type='button'
+              className={s.actionButton}
+              onClick={openCreate}
+            >
+              Создать персонажа
+            </button>
+          )}
         </>
       )}
 
