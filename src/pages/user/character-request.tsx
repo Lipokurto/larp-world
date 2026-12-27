@@ -146,7 +146,12 @@ export function CharacterRequest(props: Props): JSX.Element | null {
     <div className={s.block}>
       {state.has_character ? (
         state.change_pending ? (
-          <Tooltip content='Обрабатываем изменение данных вашего персонажа' background='black' direction='top'>
+          <Tooltip
+            content='Обрабатываем изменение данных вашего персонажа'
+            background='black'
+            color='#efe2c4'
+            direction='top'
+          >
             <span className={s.tooltipWrap}>{editButton}</span>
           </Tooltip>
         ) : editButton

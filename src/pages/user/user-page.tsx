@@ -177,7 +177,7 @@ const renderElement = React.useMemo(() => {
 
     {renderElement}
 
-    {userData && (
+    {userData?.status === 'PLAYER' && (
       <CabinetDelete
         vkId={props.vkId}
         pending={deletePending}
