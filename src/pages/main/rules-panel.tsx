@@ -92,7 +92,7 @@ export function RulesPanel({ rulesDTO, isLoading }: Props): JSX.Element {
           tipContentClassName={s.side_panel}
         >
           <Link to='/player/roles' aria-label='Сетка ролей' className={s.ruleLink}>
-            <img src={roleGridIcon} alt='Сетка ролей' className={`${s.ruleIcon} ${s.roleGridIcon}`} />
+            <img src={roleGridIcon} alt='Сетка ролей' className={s.ruleIcon} />
           </Link>
         </Tooltip>
       </div>
