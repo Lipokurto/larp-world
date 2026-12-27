@@ -10,6 +10,8 @@ import s from './cabinet-shell.module.css';
 
 type Props = {
   userData: UserData,
+  vkId: string,
+  onSaved: () => void,
 };
 
 export function PlayerCabinet(props: Props): JSX.Element {
@@ -17,7 +19,7 @@ export function PlayerCabinet(props: Props): JSX.Element {
   const boardOpen = Boolean(boardNav?.boardOpen);
 
   if (!boardNav) {
-    return <PlayerCard userData={props.userData} />;
+    return <PlayerCard userData={props.userData} vkId={props.vkId} onSaved={props.onSaved} />;
   }
 
   return (
@@ -54,7 +56,7 @@ export function PlayerCabinet(props: Props): JSX.Element {
           Доска задач
         </button>
       </div>
-      {boardOpen ? boardNav.board : <PlayerCard userData={props.userData} />}
+      {boardOpen ? boardNav.board : <PlayerCard userData={props.userData} vkId={props.vkId} onSaved={props.onSaved} />}
     </div>
   );
 }

@@ -24,6 +24,13 @@ export type ModerateTicket = {
   currentLastName: string,
   currentFirstName: string,
   currentMiddleName: string,
+  charName: string,
+  role: string,
+  locationId: number | null,
+  locationName: string,
+  currentCharName: string,
+  currentRole: string,
+  currentLocationName: string,
 };
 
 export type ModerateCounts = {
@@ -73,7 +80,7 @@ export function personName(lastName: string, firstName: string, middleName: stri
 }
 
 export function canApprove(type: string): boolean {
-  return type === 'NEW_USER' || type === 'CHANGE_USER' || type === 'DELETE_USER';
+  return type === 'NEW_USER' || type === 'CHANGE_USER' || type === 'DELETE_USER' || type === 'NEW_CHAR' || type === 'CHANGE_CHAR';
 }
 
 export function isClosedStatus(status: string): boolean {
