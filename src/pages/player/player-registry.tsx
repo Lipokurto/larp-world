@@ -16,7 +16,7 @@ export function PlayerRegistry(): JSX.Element {
 
       <RegistrationStep index={1} label='Введение'>
         <div>Ознакомьтесь с <a className={s.link} href='https://larpdarkage.ru/rules/general' target='_blank' rel='noreferrer'>правилами мероприятия</a></div>
-        <div>Ознакомьтесь с <a className={s.link} href='https://docs.google.com/spreadsheets/d/10qtHRKDqcJN79-8Ef9Kjys25EFVoEp_bvDABDTudrRA/edit?usp=sharing' target='_blank' rel='noreferrer'>таблицей ролей</a></div>
+        <div>Ознакомьтесь с <a className={s.link} href='/player/roles'>сеткой ролей</a></div>
       </RegistrationStep>
 
       <RegistrationStep index={2} label='Бронь'>

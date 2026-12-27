@@ -6,4 +6,3 @@ export { People } from './people/people';
 export { Cities } from './map/cities/cities';
 export { Monsters } from './monsters/monsters';
 export { Activities } from './activities/activities';
-export { RoleGridPage } from './roles/roles';

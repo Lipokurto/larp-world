@@ -18,10 +18,6 @@ export const world: ListItem[] = [
     link: '/cities',
   },
   {
-    label: 'Сетка ролей',
-    link: '/roles',
-  },
-  {
     label: 'Бестиарий',
     link: '/monsters',
   },
