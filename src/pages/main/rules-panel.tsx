@@ -60,7 +60,7 @@ function RuleButton({ href, icon, label }: RuleButtonProps): JSX.Element {
 export function RulesPanel({ rulesDTO, isLoading }: Props): JSX.Element {
   return (
     <div className={s.rulesPanel}>
-      <div className={s.rulesTitle}>Правила</div>
+      <div className={s.rulesTitle}>Правила и роли</div>
       <div className={s.rulesIcons}>
         {isLoading ? (
           <div className={s.rulesLoader} role='status' aria-live='polite' aria-label='Загрузка'>
