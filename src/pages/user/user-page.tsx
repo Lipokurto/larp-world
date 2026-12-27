@@ -129,11 +129,11 @@ const renderCabinet = React.useMemo(() => {
   }
 
   if (canSeeTaskBoard(userData.status)) {
-    return <PlayerCabinet userData={userData} />;
+    return <PlayerCabinet userData={userData} vkId={props.vkId} onSaved={fetchPlayerInfo} />;
   }
 
   return (
-    <PlayerCard userData={userData} />
+    <PlayerCard userData={userData} vkId={props.vkId} onSaved={fetchPlayerInfo} />
   )
 }, [userData, props, isLoading]);
 

@@ -1,8 +1,8 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
 import Tooltip from 'react-tooltip-lite';
 
 import { UserData } from './type';
+import { CharacterRequest } from './character-request';
 import { AchivmentModal } from './components/forms/achivment-modal/achivment-modal';
 import { AchivmentItem } from '../../redux/app-data-slice';
 import { useAppSelector } from '../../redux/hooks';
@@ -11,10 +11,11 @@ import { CharacterHistory } from './character-history';
 import { StatusCheck } from './status-check';
 
 import s from './admin/pages/users/user-edit.module.css';
-import local from './player-card.module.css';
 
 type Props = {
   userData: UserData,
+  vkId: string,
+  onSaved: () => void,
 }
 
 export function PlayerCard(props: Props): JSX.Element {
@@ -24,7 +25,7 @@ export function PlayerCard(props: Props): JSX.Element {
   const fullName = [userData.lastName.value, userData.firstName.value, userData.middleName.value]
     .filter(Boolean)
     .join(' ');
-  const hasChar = Boolean(userData.locationId.value);
+  const hasChar = Boolean(userData.charName.value || userData.role.value || userData.locationId.value);
   const locationName = getLocationNameById(Number(userData.locationId.value));
   const currentAchivments = achivments.filter((item) => (
     userData.achivments.some((owned: any) => owned.achivment_id === item.id)
@@ -49,14 +50,9 @@ export function PlayerCard(props: Props): JSX.Element {
               <div className={s.metaLabel}>Локация</div>
               <div>{locationName}</div>
             </div>
-          ) : (
-            <div className={local.register}>
-              <div>Персонаж не найден</div>
-              <div>
-                Чтобы создать персонажа пройдите <NavLink to='/player/registration'>регистрацию</NavLink>
-              </div>
-            </div>
-          )}
+          ) : null}
+
+          <CharacterRequest vkId={props.vkId} onSaved={props.onSaved} />
 
           <div className={s.achievements}>
             <div className={s.sectionLabel}>Достижения</div>

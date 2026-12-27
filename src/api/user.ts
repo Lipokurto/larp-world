@@ -11,3 +11,5 @@ export const achivmentDelete = `${process.env.REACT_APP_HOST}/api/achivment-dele
 export const cabinetRequestCheck = `${process.env.REACT_APP_HOST}/api/cabinet-request/check`;
 export const cabinetRequestCreate = `${process.env.REACT_APP_HOST}/api/cabinet-request`;
 export const cabinetDelete = `${process.env.REACT_APP_HOST}/api/cabinet-delete`;
+export const cabinetCharacter = `${process.env.REACT_APP_HOST}/api/cabinet-character`;
+
