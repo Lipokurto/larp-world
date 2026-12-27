@@ -3,7 +3,8 @@ import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
 import { NavigateFunction, NavLink, useNavigate } from 'react-router-dom';
 
-import { info } from '../../api/user';
+import { cabinetDelete, info } from '../../api/user';
+import { CabinetDelete } from './cabinet-delete';
 import { clearCabinetMissing, markCabinetMissing } from './utils/cabinet-missing';
 import { UserData } from './type';
 import { AdminSelector } from './admin';
@@ -28,6 +29,7 @@ type Props = {
 export function UserPage(props: Props): JSX.Element {
   const [userData, setUserData] = React.useState<UserData | undefined>(undefined);
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
+  const [deletePending, setDeletePending] = React.useState<boolean>(false);
   const dispatch = useAppDispatch();
   const navigate: NavigateFunction = useNavigate();
 
@@ -76,6 +78,19 @@ export function UserPage(props: Props): JSX.Element {
   React.useEffect(() => {
     fetchPlayerInfo();
   }, [props]);
+
+  React.useEffect(() => {
+    const loadDeleteState = async () => {
+      try {
+        const response = await axios.get(cabinetDelete, { params: { vk_id: props.vkId } });
+        setDeletePending(Boolean(response.data?.pending));
+      } catch (error) {
+        setDeletePending(false);
+      }
+    };
+
+    loadDeleteState();
+  }, [props.vkId]);
 
 const handleLogout = React.useCallback(() => {
   dispatch(logout());
@@ -161,6 +176,14 @@ const renderElement = React.useMemo(() => {
     </div>
 
     {renderElement}
+
+    {userData && (
+      <CabinetDelete
+        vkId={props.vkId}
+        pending={deletePending}
+        onPending={() => setDeletePending(true)}
+      />
+    )}
 
     <Toaster
       position="bottom-left"
