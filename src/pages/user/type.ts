@@ -11,6 +11,7 @@ export type CharacterHistoryItem = {
   playerRequest: boolean,
   payment: string,
   photoCheck: string,
+  story: string,
 }
 
 export type UserData = {

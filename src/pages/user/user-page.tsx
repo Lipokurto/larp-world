@@ -58,6 +58,7 @@ export function UserPage(props: Props): JSX.Element {
           playerRequest: Boolean(item.player_request),
           payment: item.payment?.toString() || '',
           photoCheck: item.photo_check?.toString() || '0',
+          story: item.story_link || '',
         })),
       }
       setUserData(validResponse);

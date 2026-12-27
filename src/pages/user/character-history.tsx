@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { CharacterHistoryItem } from './type';
+import { StatusCheck } from './status-check';
 import { getLocationNameById } from './utils/get-location-name-by-id';
 
 import s from './character-history.module.css';
@@ -28,18 +29,6 @@ export function CharacterHistory(props: Props): JSX.Element | null {
   );
 }
 
-function photoLabel(value: string): string {
-  if (value === '0.5') {
-    return 'Условно';
-  }
-
-  if (value === '1') {
-    return 'Есть';
-  }
-
-  return 'Нет';
-}
-
 function HistoryCard(props: { item: CharacterHistoryItem }): JSX.Element {
   const locationName = props.item.locationId
     ? getLocationNameById(props.item.locationId)
@@ -62,15 +51,19 @@ function HistoryCard(props: { item: CharacterHistoryItem }): JSX.Element {
       </div>
       <div className={s.row}>
         <div className={s.label}>Заявка</div>
-        <div>{props.item.playerRequest ? 'Есть' : 'Нет'}</div>
+        <div><StatusCheck value={props.item.playerRequest} /></div>
       </div>
       <div className={s.row}>
         <div className={s.label}>Фотодопуск</div>
-        <div>{photoLabel(props.item.photoCheck || '0')}</div>
+        <div><StatusCheck value={props.item.photoCheck} /></div>
       </div>
       <div className={s.row}>
         <div className={s.label}>Взнос</div>
-        <div>{props.item.payment || 'Нет'}</div>
+        <div><StatusCheck value={props.item.payment} /></div>
+      </div>
+      <div className={s.row}>
+        <div className={s.label}>Квента</div>
+        <div><StatusCheck value={props.item.story} /></div>
       </div>
     </section>
   );
