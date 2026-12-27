@@ -1,0 +1,24 @@
+.check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.ok {
+  background: #2f9e44;
+}
+
+.partial {
+  background: #e0a100;
+}
+
+.missing {
+  background: #c92a2a;
+}
