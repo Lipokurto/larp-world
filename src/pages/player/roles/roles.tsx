@@ -40,6 +40,18 @@ function errorMessage(error: unknown, fallback: string): string {
   return fallback;
 }
 
+function slotTone(occupied: number, limit: number): string {
+  if (occupied >= limit) {
+    return s.slotsFull;
+  }
+
+  if (occupied === 0) {
+    return s.slotsEmpty;
+  }
+
+  return s.slotsPartial;
+}
+
 function SlotFields(props: {
   occupied: number,
   limit: number,
@@ -55,7 +67,7 @@ function SlotFields(props: {
   }, [props.occupied, props.limit]);
 
   if (!props.editable) {
-    return <span className={s.slots}>{props.occupied}/{props.limit}</span>;
+    return <span className={`${s.slots} ${slotTone(props.occupied, props.limit)}`}>{props.occupied}/{props.limit}</span>;
   }
 
   const commit = (event: React.FocusEvent<HTMLInputElement>) => {
@@ -72,7 +84,7 @@ function SlotFields(props: {
   };
 
   return (
-    <span className={s.slotEdit}>
+    <span className={`${s.slotEdit} ${slotTone(props.occupied, props.limit)}`}>
       <input
         className={s.slotInput}
         type='number'
@@ -343,9 +355,9 @@ export function RoleGridPage(): JSX.Element {
                     <td>{role.name}</td>
                     <td>
                       <div className={s.marks}>
-                        <DifficultyMark kind='Бой' value={role.combat} />
-                        <DifficultyMark kind='Соц' value={role.social} />
-                        <DifficultyMark kind='Ант' value={role.intrigue} />
+                        <DifficultyMark kind='Боевка' value={role.combat} />
+                        <DifficultyMark kind='Социалка' value={role.social} />
+                        <DifficultyMark kind='Антураж' value={role.intrigue} />
                       </div>
                     </td>
                     <td>
@@ -377,19 +389,19 @@ export function RoleGridPage(): JSX.Element {
               }}
             >
               <input name='name' placeholder='Новая роль' required maxLength={120} />
-              <select name='combat' defaultValue='none' aria-label='Бой'>
+              <select name='combat' defaultValue='none' aria-label='Боевка'>
                 {DIFFICULTY_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>Бой: {option.label}</option>
+                  <option key={option.value} value={option.value}>Боевка: {option.label}</option>
                 ))}
               </select>
-              <select name='social' defaultValue='none' aria-label='Соц'>
+              <select name='social' defaultValue='none' aria-label='Социалка'>
                 {DIFFICULTY_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>Соц: {option.label}</option>
+                  <option key={option.value} value={option.value}>Социалка: {option.label}</option>
                 ))}
               </select>
-              <select name='intrigue' defaultValue='none' aria-label='Ант'>
+              <select name='intrigue' defaultValue='none' aria-label='Антураж'>
                 {DIFFICULTY_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>Ант: {option.label}</option>
+                  <option key={option.value} value={option.value}>Антураж: {option.label}</option>
                 ))}
               </select>
               <input name='occupied' type='number' min={0} defaultValue={0} aria-label='Занято' />
@@ -464,12 +476,6 @@ export function RoleGridPage(): JSX.Element {
         <>
           <p className={s.intro}>{grid.intro}</p>
           <h2 className={s.city}>{grid.cityTitle}</h2>
-          <div className={s.legend}>
-            <DifficultyMark kind='Сложность' value='easy' />
-            <DifficultyMark kind='Сложность' value='medium' />
-            <DifficultyMark kind='Сложность' value='hard' />
-            <DifficultyMark kind='Сложность' value='none' />
-          </div>
           {isAdmin && <p className={s.adminNote}>Режим администратора: можно менять роли, строения, места и интенданта.</p>}
           {streets.map(renderSection)}
           {bands.length > 0 && (

@@ -29,14 +29,6 @@
   font-weight: 500;
 }
 
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 16px;
-}
-
 .adminNote {
   text-align: center;
   color: #e2cc96;
@@ -114,7 +106,7 @@
 .mark {
   display: inline-flex;
   flex-direction: column;
-  min-width: 72px;
+  min-width: 78px;
   padding: 4px 6px;
   border-radius: 4px;
   line-height: 1.15;
@@ -151,12 +143,31 @@
 
 .slots {
   white-space: nowrap;
+  font-weight: 600;
 }
 
 .slotEdit {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  font-weight: 600;
+}
+
+.slotsEmpty {
+  color: #7dce7a;
+}
+
+.slotsPartial {
+  color: #e2c15a;
+}
+
+.slotsFull {
+  color: #e06a62;
+}
+
+.slotEdit .slotInput {
+  color: inherit;
+  border-color: currentColor;
 }
 
 .slotInput,
