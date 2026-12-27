@@ -16,6 +16,8 @@ function Options(props: {
   const city = locationList.filter(p => p.type === 'CITY');
   const bands = locationList.filter(p => p.type === 'BAND');
   const secrets = locationList.filter(p => p.type === 'SECRET');
+  const gameYear = locationList[0]?.game_year;
+  const cityLabel = gameYear && gameYear >= 2027 ? 'Город Эфес' : 'Город Айзенбург';
 
   return (
     <>
@@ -24,7 +26,7 @@ function Options(props: {
         {camps.map(p => <option value={p.id} key={p.id}>{p.name}</option>)}
       </optgroup>
 
-      <optgroup label="Город Айзенбург">
+      <optgroup label={cityLabel}>
         {city.map(p => <option value={p.id} key={p.id}>{p.name}</option>)}
       </optgroup>
 
