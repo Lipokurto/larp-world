@@ -7,24 +7,13 @@ import { AchivmentItem } from '../../../redux/app-data-slice';
 import { useAppSelector } from '../../../redux/hooks';
 import { getLocationNameById } from '../utils/get-location-name-by-id';
 import { CharacterHistory } from '../character-history';
+import { StatusCheck } from '../status-check';
 
 import s from '../admin/pages/users/user-edit.module.css';
 
 type Props = {
   userData: UserData,
   vkId: string,
-}
-
-function photoLabel(value: string): string {
-  if (value === '0.5') {
-    return 'Условно';
-  }
-
-  if (value === '1') {
-    return 'Есть';
-  }
-
-  return 'Нет';
 }
 
 export function CaptainPlayerCard(props: Props): JSX.Element {
@@ -99,15 +88,15 @@ export function CaptainPlayerCard(props: Props): JSX.Element {
             <div className={s.marks}>
               <div className={s.mark}>
                 <span>Заявка</span>
-                <strong>{userData.playerRequest ? 'Есть' : 'Нет'}</strong>
+                <StatusCheck value={userData.playerRequest} />
               </div>
               <div className={s.mark}>
                 <span>Фотодопуск</span>
-                <strong>{photoLabel(userData.photoCheck?.toString() || '0')}</strong>
+                <StatusCheck value={userData.photoCheck} />
               </div>
               <div className={s.mark}>
                 <span>Взнос</span>
-                <strong>{userData.payment?.toString() || 'Нет'}</strong>
+                <StatusCheck value={userData.payment} />
               </div>
               <div className={s.mark}>
                 <Tooltip
@@ -118,8 +107,8 @@ export function CaptainPlayerCard(props: Props): JSX.Element {
                   <span className={s.hint}>Квента</span>
                 </Tooltip>
                 {userData.story
-                  ? <a href={userData.story} target='_blank' rel='noreferrer'>Открыть</a>
-                  : <strong>Нет</strong>}
+                  ? <a href={userData.story} target='_blank' rel='noreferrer'><StatusCheck value={userData.story} /></a>
+                  : <StatusCheck value={userData.story} />}
               </div>
             </div>
           </div>

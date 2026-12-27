@@ -126,7 +126,7 @@
 
 .marks {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   margin-top: 14px;
   padding-top: 12px;
@@ -141,7 +141,8 @@
   text-align: center;
 }
 
-.mark strong {
+.mark strong,
+.mark a {
   color: #efe2c4;
   font-weight: 400;
   font-size: 16px;
