@@ -7,7 +7,8 @@ export type ModerateType =
   | 'NEW_FOTO'
   | 'NEW_QUEST'
   | 'NEW_CHAR'
-  | 'CHANGE_CHAR';
+  | 'CHANGE_CHAR'
+  | 'NEW_BUILD';
 
 export type ModerateBoard = 'USERS' | 'FOTO' | 'QUEST';
 
@@ -31,6 +32,11 @@ export type ModerateTicket = {
   currentCharName: string,
   currentRole: string,
   currentLocationName: string,
+  buildingName: string,
+  buildingId: number | null,
+  buildingType: string,
+  captainVkId: string,
+  captainName: string,
 };
 
 export type ModerateCounts = {
@@ -80,7 +86,7 @@ export function personName(lastName: string, firstName: string, middleName: stri
 }
 
 export function canApprove(type: string): boolean {
-  return type === 'NEW_USER' || type === 'CHANGE_USER' || type === 'DELETE_USER' || type === 'NEW_CHAR' || type === 'CHANGE_CHAR';
+  return type === 'NEW_USER' || type === 'CHANGE_USER' || type === 'DELETE_USER' || type === 'NEW_CHAR' || type === 'CHANGE_CHAR' || type === 'NEW_BUILD';
 }
 
 export function isClosedStatus(status: string): boolean {

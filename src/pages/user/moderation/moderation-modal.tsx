@@ -41,6 +41,10 @@ function modalText(ticket: ModerateTicket): string {
     return `Заявка на изменение персонажа:\nТекущее: ${ticket.currentCharName || '—'}, ${ticket.currentRole || '—'}, ${ticket.currentLocationName || '—'}\nБудущее: ${ticket.charName}, ${ticket.role}, ${ticket.locationName || '—'}`;
   }
 
+  if (ticket.type === 'NEW_BUILD') {
+    return `Заявка на создание строения:\n${ticket.buildingName || '—'}\n${ticket.buildingType || '—'}\n${ticket.locationName || '—'}\nХозяин: ${requestName}\n${ticket.vkLink}\nКапитан: ${ticket.captainName || '—'}`;
+  }
+
   return 'В разработке';
 }
 
