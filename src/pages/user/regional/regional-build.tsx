@@ -2,9 +2,8 @@ import React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
 import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
-import { NavLink } from 'react-router-dom';
-
 import { darkTheme } from '../admin/pages/users/users-table';
+import { CaptainBuildCreateModal } from '../captain/captain-build-create-modal';
 import { getLocationNameById } from '../utils/get-location-name-by-id';
 import { buildingsTable, getBuildingsLimits } from '../../../api/buildings';
 import { BuildingsData } from '../admin/pages/build/builds-table';
@@ -93,6 +92,8 @@ export function RegionalBuild(props: Props): JSX.Element {
   const [isLoaded, setIsLoaded] = React.useState<boolean>(false);
   const tableBoxRef = React.useRef<HTMLDivElement>(null);
   const { buildings, allLocations } = useAppSelector((state) => state.appData);
+  const accessToken = useAppSelector((state) => state.user.user?.accessToken || '');
+  const [createOpen, setCreateOpen] = React.useState(false);
 
   React.useEffect(() => {
     const media = window.matchMedia('(max-width: 1299px)');
@@ -179,6 +180,10 @@ export function RegionalBuild(props: Props): JSX.Element {
 
   return (
     <div className={s.page}>
+      <button type='button' className={s.createButton} onClick={() => setCreateOpen(true)}>
+        Создать строение
+      </button>
+
       {buildingsLimits.length > 0 && (
         <div className={s.limits}>
           <div className={s.limitsTitle}>Лимиты строений вашей команды:</div>
@@ -199,7 +204,6 @@ export function RegionalBuild(props: Props): JSX.Element {
       {isLoaded && storeBuildingsData.length === 0 && (
         <div className={s.emptyBlock}>
           <div>В вашей команде нет строений</div>
-          <div>Используйте <NavLink to='/player/regbuild'>регистрацию строений</NavLink> для того чтобы добавить строения в команду</div>
         </div>
       )}
 
@@ -249,6 +253,14 @@ export function RegionalBuild(props: Props): JSX.Element {
 
           {buildingsData.length === 0 && <div className={s.empty}>Нечего показывать</div>}
         </div>
+      )}
+
+      {createOpen && (
+        <CaptainBuildCreateModal
+          accessToken={accessToken}
+          locationId={props.locationId}
+          onClose={() => setCreateOpen(false)}
+        />
       )}
 
       <Toaster
