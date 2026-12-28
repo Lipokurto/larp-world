@@ -40,6 +40,28 @@ function readErrorMessage(error: unknown): { message: string; field?: string; re
   return { message: 'Что-то пошло не так' };
 }
 
+export function CabinetPendingModal(props: { onClose: () => void }): JSX.Element {
+  React.useEffect(() => {
+    document.body.style.overflowY = 'hidden';
+
+    return () => {
+      document.body.style.overflowY = 'visible';
+    };
+  }, []);
+
+  return (
+    <>
+      <div className={s.darkBG} onClick={props.onClose} />
+      <div className={s.modal} role='dialog' aria-modal='true' aria-labelledby='cabinet-pending-title'>
+        <h2 className={s.title} id='cabinet-pending-title'>Ваш кабинет создается, подождите</h2>
+        <div className={s.actions}>
+          <button type='button' className={s.button} onClick={props.onClose}>Ок</button>
+        </div>
+      </div>
+    </>
+  );
+}
+
 export function CabinetRequestSuccessModal(props: { onClose: () => void }): JSX.Element {
   React.useEffect(() => {
     document.body.style.overflowY = 'hidden';
