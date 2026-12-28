@@ -36,6 +36,7 @@ export function BuildingRegistry(): JSX.Element {
 
       <RegistrationStep index={4} label='Готово'>
         <div>Как только капитан или регионал оформят заявку, ваше строение будет добавлено</div>
+        <div>У нас работает правило: «Нет вывески - нет строения», не забудьте сделать вывеску и привезти ее на игру</div>
       </RegistrationStep>
     </div>
   );
