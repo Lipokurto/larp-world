@@ -13,8 +13,4 @@ export const player: ListItem[] = [
     label: 'Регистрация строения',
     link: '/regbuild',
   },
-  {
-    label: 'Регистрация взноса',
-    link: '/regpay',
-  },
 ]

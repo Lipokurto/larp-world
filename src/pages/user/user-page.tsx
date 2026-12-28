@@ -123,7 +123,7 @@ const renderCabinet = React.useMemo(() => {
     )
   }
 
-  if (canSeeTaskBoard(userData.status)) {
+  if (userData.status === 'PLAYER' || canSeeTaskBoard(userData.status)) {
     return <PlayerCabinet userData={userData} vkId={props.vkId} onSaved={fetchPlayerInfo} />;
   }
 

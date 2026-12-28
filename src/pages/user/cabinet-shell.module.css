@@ -37,10 +37,14 @@
   color: #f3e2b8;
 }
 
-.icon {
+.icon,
+.payIcon {
   width: 20px;
   height: 20px;
   flex: 0 0 auto;
+}
+
+.icon {
   background-color: currentColor;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
@@ -48,6 +52,10 @@
   mask-position: center;
   -webkit-mask-size: contain;
   mask-size: contain;
+}
+
+.payIcon {
+  object-fit: contain;
 }
 
 @media only screen and (max-width: 399px) {

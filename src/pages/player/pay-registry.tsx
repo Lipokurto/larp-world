@@ -6,12 +6,19 @@ import { RegistrationStep } from './registration-step';
 
 import s from './registry.module.css';
 
-export function PayRegistry(): JSX.Element {
+type Props = {
+  embedded?: boolean,
+};
+
+export function PayRegistry(props: Props): JSX.Element {
+  const embedded = Boolean(props.embedded);
+
   return (
     <div className={s.page}>
-      <h1 className={s.title}>Регистрация взноса</h1>
+      {!embedded && <h1 className={s.title}>Регистрация взноса</h1>}
+      {embedded && <h2 className={s.title}>Регистрация взноса</h2>}
 
-      <NavigationPlayer selectedLink='/player/regpay' />
+      {!embedded && <NavigationPlayer selectedLink='/player/regpay' />}
 
       <RegistrationStep index={1} label='Периоды'>
         <PayTimer />
@@ -44,7 +51,7 @@ export function PayRegistry(): JSX.Element {
       </RegistrationStep>
 
       <RegistrationStep index={4} label='Статус'>
-        <div>Проверить статус платежа в <a className={s.link} href='http://larpdarkage.ru/user' target='_blank' rel='noreferrer'>личном кабинете</a></div>
+        <div>Статус платежа отмечен в карточке игрока</div>
         <div><i>Статус обновляется не моментально</i></div>
         <div>Если возникнут вопросы пишите в сообщениях <a className={s.link} href='https://vk.com/larpdarkage' target='_blank' rel='noreferrer'>группы</a></div>
       </RegistrationStep>
