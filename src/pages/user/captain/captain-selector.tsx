@@ -9,7 +9,7 @@ import { PayRegistry } from '../../player/pay-registry';
 import playerIcon from '../../../assets/icons/captain/player.svg';
 import teamIcon from '../../../assets/icons/captain/team.png';
 import buildingsIcon from '../../../assets/icons/captain/buildings.svg';
-import payIcon from '../../../assets/icons/items/money.png';
+import payIcon from '../../../assets/icons/items/ruble.png';
 
 import s from './captain-selector.module.css';
 
@@ -24,7 +24,7 @@ const tabs = [
   { id: 'player', label: 'Игрок', icon: playerIcon },
   { id: 'team', label: 'Команда', icon: teamIcon },
   { id: 'build', label: 'Строения', icon: buildingsIcon },
-  { id: 'pay', label: 'Регистрация взноса', icon: payIcon },
+  { id: 'pay', label: 'Орг. взнос', icon: payIcon },
 ];
 
 export function CaptainSelector(props: Props): JSX.Element {
@@ -53,17 +53,13 @@ export function CaptainSelector(props: Props): JSX.Element {
             aria-pressed={page === tab.id}
             onClick={() => openTab(tab.id)}
           >
-            {tab.id === 'pay' ? (
-              <img className={s.payIcon} src={tab.icon} alt='' />
-            ) : (
-              <span
-                className={s.icon}
-                style={{
-                  WebkitMaskImage: `url(${tab.icon})`,
-                  maskImage: `url(${tab.icon})`,
-                }}
-              />
-            )}
+            <span
+              className={s.icon}
+              style={{
+                WebkitMaskImage: `url(${tab.icon})`,
+                maskImage: `url(${tab.icon})`,
+              }}
+            />
             {tab.label}
           </button>
         ))}

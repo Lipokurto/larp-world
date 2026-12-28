@@ -48,9 +48,9 @@ export function PlayerRegistry(): JSX.Element {
       </RegistrationStep>
 
       <RegistrationStep index={6} label='Взнос'>
-        <div>Оплатите организационный взнос по реквизитам во вкладке «Регистрация взноса» личного кабинета</div>
+        <div>Оплатите организационный взнос по реквизитам во вкладке «Орг. взнос» личного кабинета</div>
         <div>
-          <NavLink className={s.link} to='/user?tab=pay'>Открыть регистрацию взноса</NavLink>
+          <NavLink className={s.link} to='/user?tab=pay'>Открыть орг. взнос</NavLink>
         </div>
         <div>Статус оплаты появится в личном кабинете</div>
       </RegistrationStep>

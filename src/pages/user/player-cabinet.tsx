@@ -7,7 +7,7 @@ import { useCabinetBoard } from './cabinet-board-context';
 import { PayRegistry } from '../player/pay-registry';
 import playerIcon from '../../assets/icons/captain/player.svg';
 import tasksIcon from '../../assets/icons/admin/tasks.svg';
-import payIcon from '../../assets/icons/items/money.png';
+import payIcon from '../../assets/icons/items/ruble.png';
 
 import s from './cabinet-shell.module.css';
 
@@ -79,8 +79,14 @@ export function PlayerCabinet(props: Props): JSX.Element {
           aria-pressed={payOpen}
           onClick={openPay}
         >
-          <img className={s.payIcon} src={payIcon} alt='' />
-          Регистрация взноса
+          <span
+            className={s.icon}
+            style={{
+              WebkitMaskImage: `url(${payIcon})`,
+              maskImage: `url(${payIcon})`,
+            }}
+          />
+          Орг. взнос
         </button>
       </div>
       {payOpen ? <PayRegistry embedded /> : null}
