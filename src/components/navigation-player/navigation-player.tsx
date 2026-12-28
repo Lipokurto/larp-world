@@ -23,10 +23,6 @@ const links: Links[] = [
     to: '/player/regbuild',
     text: 'Регистрация строения',
   },
-  {
-    to: '/player/regpay',
-    text: 'Регистрация взноса',
-  },
 ];
 
 export function NavigationPlayer(props: Props): JSX.Element {

@@ -8,6 +8,7 @@ export const playersTable = `${process.env.REACT_APP_HOST}/api/players-table`;
 export const createUser = `${process.env.REACT_APP_HOST}/api/create-user`
 export const achivmentsEdit = `${process.env.REACT_APP_HOST}/api/achivments-edit`;
 export const achivmentDelete = `${process.env.REACT_APP_HOST}/api/achivment-delete`;
+export const cabinetRequestSession = `${process.env.REACT_APP_HOST}/api/cabinet-request/session`;
 export const cabinetRequestCheck = `${process.env.REACT_APP_HOST}/api/cabinet-request/check`;
 export const cabinetRequestCreate = `${process.env.REACT_APP_HOST}/api/cabinet-request`;
 export const cabinetDelete = `${process.env.REACT_APP_HOST}/api/cabinet-delete`;

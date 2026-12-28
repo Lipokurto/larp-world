@@ -128,6 +128,15 @@
   color: #f0a0a0;
 }
 
+.vkAccount {
+  margin: 0 0 14px;
+  color: #efe2c4;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: center;
+  word-break: break-all;
+}
+
 .successText {
   margin: 0 0 8px;
   color: #efe2c4;

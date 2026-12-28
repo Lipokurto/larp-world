@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 import { Main } from './pages/main/main';
 
@@ -21,13 +21,12 @@ import {
 } from './pages/world';
 
 import {
-  PlayerRegistry, TeamRegistry, BuildingRegistry,
+  PlayerRegistry, TeamRegistry, BuildingRegistry, RoleGridPage,
 } from './pages/player';
 
 import { About } from './pages/about/about';
 import { Navigation } from './components';
 import { More } from './pages/more/more';
-import { PayRegistry } from './pages/player/pay-registry';
 import { Conf } from './pages/conf/conf';
 import { UserPage } from './pages/user/user-page';
 import { useAppSelector } from './redux/hooks';
@@ -63,6 +62,7 @@ function AppContent(): JSX.Element {
         <Route path='/world/culture' element={<Culture />} />
         <Route path='/world/map' element={<GlobalMap />} />
         <Route path='/world/cities' element={<Cities />} />
+        <Route path='/world/roles' element={<Navigate to='/player/roles' replace />} />
         <Route path='/world/war-bands' element={<WarBands />} />
         <Route path='/world/people' element={<People />} />
         <Route path='/world/monsters' element={<Monsters />} />
@@ -74,10 +74,11 @@ function AppContent(): JSX.Element {
         <Route path='/help/heal-calc' element={<HealCalc />} />
         <Route path='/help/house-calc' element={<HouseCalc />} />
 
+        <Route path='/player/roles' element={<RoleGridPage />} />
         <Route path='/player/registration' element={<PlayerRegistry />} />
         <Route path='/player/regband' element={<TeamRegistry />} />
         <Route path='/player/regbuild' element={<BuildingRegistry />} />
-        <Route path='/player/regpay' element={<PayRegistry />} />
+        <Route path='/player/regpay' element={<Navigate to='/user?tab=pay' replace />} />
 
         <Route path='/about' element={<About />} />
         <Route path='/more' element={<More />} />

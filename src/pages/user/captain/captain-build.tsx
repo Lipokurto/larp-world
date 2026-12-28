@@ -1,13 +1,12 @@
 import React from 'react';
 import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
-import { NavLink } from 'react-router-dom';
-
 import { getLocationNameById } from '../utils/get-location-name-by-id';
 import { buildingsTable, getBuildingsLimits } from '../../../api/buildings';
 import { BuildingsData } from '../admin/pages/build/builds-table';
 import { Statistic, TableLoader } from '../components/ui-kit';
 import { useAppSelector } from '../../../redux/hooks';
+import { CaptainBuildCreateModal } from './captain-build-create-modal';
 
 import s from './captain-build.module.css';
 
@@ -82,6 +81,8 @@ export function CaptainBuild(props: Props): JSX.Element {
   const [searchQuery, setSearchQuery] = React.useState<string>('');
   const [isLoaded, setIsLoaded] = React.useState<boolean>(false);
   const { buildings } = useAppSelector((state) => state.appData);
+  const accessToken = useAppSelector((state) => state.user.user?.accessToken || '');
+  const [createOpen, setCreateOpen] = React.useState(false);
 
   React.useEffect(() => {
     const fetchBuildingsInfo = async () => {
@@ -128,6 +129,10 @@ export function CaptainBuild(props: Props): JSX.Element {
 
   return (
     <div className={s.page}>
+      <button type='button' className={s.createButton} onClick={() => setCreateOpen(true)}>
+        Создать строение
+      </button>
+
       {buildingsLimits.length > 0 && (
         <div className={s.limits}>
           <div className={s.limitsTitle}>Лимиты строений вашей команды:</div>
@@ -148,7 +153,6 @@ export function CaptainBuild(props: Props): JSX.Element {
       {isLoaded && buildingsData.length === 0 && (
         <div className={s.emptyBlock}>
           <div>В вашей команде нет строений</div>
-          <div>Используйте <NavLink to='/player/regbuild'>регистрацию строений</NavLink> для того чтобы добавить строения в команду</div>
         </div>
       )}
 
@@ -187,6 +191,14 @@ export function CaptainBuild(props: Props): JSX.Element {
             ))}
           </div>
         </>
+      )}
+
+      {createOpen && (
+        <CaptainBuildCreateModal
+          accessToken={accessToken}
+          locationId={props.locationId}
+          onClose={() => setCreateOpen(false)}
+        />
       )}
 
       <Toaster

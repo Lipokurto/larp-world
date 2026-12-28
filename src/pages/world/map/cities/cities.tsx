@@ -6,12 +6,20 @@ import { Chapter } from '../../../../components';
 
 import s from './cities.module.css';
 
-type Map = 'Айзенбург';
+type Map = 'Эфес' | 'Айзенбург';
 
 export function Cities(): JSX.Element {
-  const [city, setCity] = React.useState<Map>('Айзенбург');
+  const [city, setCity] = React.useState<Map>('Эфес');
 
   const renderText = React.useMemo(() => {
+    if (city === 'Эфес') {
+      return (
+        <div className={s.text}>
+          <div>История пишется</div>
+        </div>
+      );
+    }
+
     if (city === 'Айзенбург') {
       return (
         <>
@@ -116,6 +124,7 @@ export function Cities(): JSX.Element {
     <div className={s.container}>
       <Chapter chapter='ГОРОДА' />
       <div className={s.buttonsContainer}>
+        <button onClick={() => setCity('Эфес')}>Город Эфес</button>
         <button onClick={() => setCity('Айзенбург')}>Город Айзенбург</button>
       </div>
 

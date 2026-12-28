@@ -6,6 +6,7 @@ import { loginFailure, loginStart, loginSuccess } from '../../redux/user-slice';
 import vkImage from '../../assets/icons/social/vk.png';
 import packImage from '../../assets/icons/pack.png';
 import { confirmDevAuth } from '../main/dev-user';
+import { cabinetLoginPath, readCabinetSession, rememberCabinetReturn } from '../main/cabinet-request-auth';
 // import { getAuthUrl } from '../main/authUtils'; // Утилита для генерации URL авторизации
 import { getAuthUrl } from './utils/auth-utils';
 import { Chapter } from '../../components';
@@ -21,6 +22,7 @@ export function UserEmptyPage(): JSX.Element {
 
     try {
       dispatch(loginStart());
+      rememberCabinetReturn(`${window.location.pathname}${window.location.search}`);
 
       if (process.env.REACT_APP_NEW === 'prod') {
         const clientId = process.env.REACT_APP_VK_ID; // ID приложения из .env
@@ -32,7 +34,15 @@ export function UserEmptyPage(): JSX.Element {
       } else {
         const user = await confirmDevAuth();
         dispatch(loginSuccess(user));
-        navigate('/user');
+        const session = await readCabinetSession(user);
+
+        if (session.kind === 'blocked') {
+          toast.error(session.message);
+          navigate('/');
+          return;
+        }
+
+        navigate(cabinetLoginPath(session, window.location.search));
       }
     } catch (error: any) {
       dispatch(loginFailure(error.message));

@@ -1,6 +1,6 @@
 // eslint-disable jsx-a11y/anchor-is-valid
 import React from 'react';
-import { NavigateFunction, NavLink, useNavigate } from 'react-router-dom';
+import { NavigateFunction, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
 import Tooltip from 'react-tooltip-lite';
@@ -15,16 +15,15 @@ import votePdfIcon from './../../assets/icons/social/votePdfIcon.png';
 import { RulesPanel } from './rules-panel';
 
 import vkImage from '../../assets/icons/social/vk.png';
-import createCabinetImage from '../../assets/icons/social/create-cabinet.svg';
-import { CabinetRequestModal, CabinetRequestSuccessModal } from './cabinet-request-modal';
-import { isCabinetMissing } from '../user/utils/cabinet-missing';
+import { CabinetPendingModal, CabinetRequestModal, CabinetRequestSuccessModal } from './cabinet-request-modal';
 import { getRules, getVideos } from '../../api/materials';
 import { SidePanel } from './side-panel';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { loginFailure, loginStart, loginSuccess } from '../../redux/user-slice';
-import { Link, Rules } from './type';
+import { Link, Rules, User } from './type';
 import { getAuthUrl } from '../user/utils/auth-utils';
 import { confirmDevAuth } from './dev-user';
+import { cabinetLoginPath, readCabinetSession } from './cabinet-request-auth';
 
 import s from './main.module.scss';
 
@@ -40,9 +39,11 @@ export function Main(): JSX.Element {
   const [isAuthOpen, setIsAuthOpen] = React.useState<boolean>(false);
   const [isCabinetRequestOpen, setIsCabinetRequestOpen] = React.useState<boolean>(false);
   const [isCabinetSuccessOpen, setIsCabinetSuccessOpen] = React.useState<boolean>(false);
-  const [vkAuthDisabled, setVkAuthDisabled] = React.useState<boolean>(isCabinetMissing());
-  const { isAuthenticated } = useAppSelector((state) => state.user);
+  const [isCabinetPendingOpen, setIsCabinetPendingOpen] = React.useState<boolean>(false);
+  const [cabinetVkLink, setCabinetVkLink] = React.useState<string>('');
+  const { isAuthenticated, user } = useAppSelector((state) => state.user);
   const navigate: NavigateFunction = useNavigate();
+  const location = useLocation();
   const dispatch = useAppDispatch();
   const tooltipRef = React.useRef<HTMLDivElement>(null);
   const authPanelRef = React.useRef<HTMLDivElement>(null);
@@ -142,19 +143,39 @@ export function Main(): JSX.Element {
     }
 
     if (!isAuthOpen) {
-      setVkAuthDisabled(isCabinetMissing());
       return setIsAuthOpen(true);
     }
 
     return setIsAuthOpen(false);
   }, [isAuthenticated, isAuthOpen, navigate]);
 
-  const handleLogin = React.useCallback(async (e: React.MouseEvent) => {
-    e.nativeEvent.stopImmediatePropagation();
+  const finishLogin = React.useCallback(async (signedIn: User) => {
+    const session = await readCabinetSession(signedIn);
 
-    if (vkAuthDisabled) {
+    if (session.kind === 'blocked') {
+      toast.error(session.message);
+      navigate('/');
       return;
     }
+
+    if (session.kind === 'form') {
+      setCabinetVkLink(session.vkLink);
+      setIsCabinetRequestOpen(true);
+      navigate('/', { replace: true });
+      return;
+    }
+
+    if (session.kind === 'pending') {
+      setIsCabinetPendingOpen(true);
+      navigate('/', { replace: true });
+      return;
+    }
+
+    navigate(cabinetLoginPath(session));
+  }, [navigate]);
+
+  const handleLogin = React.useCallback(async (e: React.MouseEvent) => {
+    e.nativeEvent.stopImmediatePropagation();
 
     try {
       dispatch(loginStart());
@@ -167,21 +188,44 @@ export function Main(): JSX.Element {
         const authUrl = await getAuthUrl(clientId, redirectUri, scope);
         window.location.href = authUrl;
       } else {
-        const user = await confirmDevAuth();
-        dispatch(loginSuccess(user));
-        navigate('/user');
+        const signedIn = await confirmDevAuth();
+        dispatch(loginSuccess(signedIn));
+        setIsAuthOpen(false);
+        await finishLogin(signedIn);
       }
     } catch (error: any) {
       dispatch(loginFailure(error.message));
       toast.error('Ошибка авторизации');
     }
-  }, [dispatch, navigate, vkAuthDisabled]);
+  }, [dispatch, finishLogin]);
 
-  const handleOpenCabinetRequest = React.useCallback((e: React.MouseEvent) => {
-    e.nativeEvent.stopImmediatePropagation();
-    setIsAuthOpen(false);
-    setIsCabinetRequestOpen(true);
-  }, []);
+  React.useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const cabinet = params.get('cabinet');
+
+    if ((cabinet !== 'request' && cabinet !== 'pending') || !user?.accessToken) {
+      return;
+    }
+
+    navigate('/', { replace: true });
+
+    readCabinetSession(user).then((session) => {
+      if (session.kind === 'pending') {
+        setIsCabinetPendingOpen(true);
+        return;
+      }
+
+      if (session.kind === 'form') {
+        setCabinetVkLink(session.vkLink);
+        setIsCabinetRequestOpen(true);
+        return;
+      }
+
+      if (session.kind === 'cabinet') {
+        navigate('/user');
+      }
+    });
+  }, [location.search, navigate, user]);
 
   const renderVideos = React.useMemo(() => {
     if (isVideoLoading || videoObject.length === 0) {
@@ -211,28 +255,16 @@ export function Main(): JSX.Element {
           <div className={s.authCaption}>через ВК</div>
           <button
             type='button'
-            className={vkAuthDisabled ? s.authIconButtonDisabled : s.authIconButton}
+            className={s.authIconButton}
             onClick={handleLogin}
-            disabled={vkAuthDisabled}
             aria-label='Авторизация через ВК'
           >
             <img src={vkImage} width={50} alt='' />
           </button>
         </div>
-        <div className={s.authAction}>
-          <div className={s.authCaption}>Создать личный кабинет</div>
-          <button
-            type='button'
-            className={s.authIconButton}
-            onClick={handleOpenCabinetRequest}
-            aria-label='Создать личный кабинет'
-          >
-            <img src={createCabinetImage} width={50} alt='' />
-          </button>
-        </div>
       </div>
     )
-  }, [handleLogin, handleOpenCabinetRequest, vkAuthDisabled]);
+  }, [handleLogin]);
 
   return (
     <>
@@ -284,8 +316,10 @@ export function Main(): JSX.Element {
         {renderVideos}
       </div>
 
-      {isCabinetRequestOpen && (
+      {isCabinetRequestOpen && user?.accessToken && (
         <CabinetRequestModal
+          accessToken={user.accessToken}
+          vkLink={cabinetVkLink}
           onClose={() => setIsCabinetRequestOpen(false)}
           onCreated={() => {
             setIsCabinetRequestOpen(false);
@@ -296,6 +330,10 @@ export function Main(): JSX.Element {
 
       {isCabinetSuccessOpen && (
         <CabinetRequestSuccessModal onClose={() => setIsCabinetSuccessOpen(false)} />
+      )}
+
+      {isCabinetPendingOpen && (
+        <CabinetPendingModal onClose={() => setIsCabinetPendingOpen(false)} />
       )}
 
       <Toaster

@@ -6,6 +6,7 @@ import { useDispatch } from 'react-redux';
 import { loginSuccess, loginFailure } from '../../redux/user-slice';
 import { exchangeCodeForToken } from '../user/utils/auth-utils';
 import { User } from './type';
+import { cabinetLoginPath, readCabinetSession } from './cabinet-request-auth';
 
 export function AuthCallback(): JSX.Element {
   const navigate = useNavigate();
@@ -39,7 +40,16 @@ export function AuthCallback(): JSX.Element {
         };
         dispatch(loginSuccess(userData));
         toast.success('Авторизация успешна');
-        navigate('/user');
+
+        const session = await readCabinetSession(userData);
+
+        if (session.kind === 'blocked') {
+          toast.error(session.message);
+          navigate('/');
+          return;
+        }
+
+        navigate(cabinetLoginPath(session));
       } catch (error: any) {
         dispatch(loginFailure(error.message));
         toast.error(`Ошибка авторизации: ${error.message}`);
