@@ -9,8 +9,23 @@ export type CabinetSession =
   | { kind: 'pending' }
   | { kind: 'blocked'; message: string };
 
-export function cabinetLoginPath(session: CabinetSession): string {
+const CABINET_RETURN_KEY = 'cabinet-return';
+
+export function rememberCabinetReturn(path: string): void {
+  if (path === '/user?tab=pay') {
+    sessionStorage.setItem(CABINET_RETURN_KEY, path);
+  }
+}
+
+export function cabinetLoginPath(session: CabinetSession, search = ''): string {
   if (session.kind === 'cabinet') {
+    const saved = sessionStorage.getItem(CABINET_RETURN_KEY);
+    sessionStorage.removeItem(CABINET_RETURN_KEY);
+
+    if (saved === '/user?tab=pay' || new URLSearchParams(search).get('tab') === 'pay') {
+      return '/user?tab=pay';
+    }
+
     return '/user';
   }
 

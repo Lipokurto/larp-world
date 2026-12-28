@@ -27,7 +27,6 @@ import {
 import { About } from './pages/about/about';
 import { Navigation } from './components';
 import { More } from './pages/more/more';
-import { PayRegistry } from './pages/player/pay-registry';
 import { Conf } from './pages/conf/conf';
 import { UserPage } from './pages/user/user-page';
 import { useAppSelector } from './redux/hooks';
@@ -79,7 +78,7 @@ function AppContent(): JSX.Element {
         <Route path='/player/registration' element={<PlayerRegistry />} />
         <Route path='/player/regband' element={<TeamRegistry />} />
         <Route path='/player/regbuild' element={<BuildingRegistry />} />
-        <Route path='/player/regpay' element={<PayRegistry />} />
+        <Route path='/player/regpay' element={<Navigate to='/user?tab=pay' replace />} />
 
         <Route path='/about' element={<About />} />
         <Route path='/more' element={<More />} />
