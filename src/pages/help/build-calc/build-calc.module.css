@@ -35,6 +35,42 @@
   margin: 0 auto 22px;
 }
 
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: min(980px, 100%);
+  margin: 0 auto 18px;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
+  color: #e7d3a4;
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.tab:hover,
+.active {
+  background: rgba(24, 16, 10, 0.95);
+  border-color: #d4b06a;
+  color: #f3e2b8;
+}
+
+.active {
+  cursor: default;
+}
+
 .sectionTitle {
   margin: 0 0 12px;
   color: #e2cc96;
@@ -51,7 +87,6 @@
 }
 
 .input,
-.calcButton,
 .priceToggle {
   height: 42px;
   box-sizing: border-box;
@@ -69,12 +104,6 @@
   max-width: 360px;
   padding: 0 10px;
   color: #efe2c4;
-}
-
-.calcButton {
-  flex: 0 0 auto;
-  padding: 0 14px;
-  cursor: pointer;
 }
 
 .priceToggle {

@@ -17,7 +17,8 @@ import bar3Size from '../../../assets/simple/bar3Size.png';
 
 import { RoofCalc } from './roof-calc';
 import { calcRoofCounts } from './roof-counts';
-import { Chapter, ItemModal } from '../../../components';
+import { ItemModal } from '../../../components';
+import { BAR_50_PER_CUBE } from '../build-calc/schemes';
 import { RoofCounts } from './types';
 import { CalcCountImage } from './calc-count-image';
 
@@ -26,7 +27,7 @@ import s from './house-calc.module.css';
 const MAX_SIZE = 6;
 
 const stats = {
-  cubeWoodCount: 67,
+  cubeWoodCount: BAR_50_PER_CUBE,
   countWood: {
     wall: 2,
     roof3: 2,
@@ -49,13 +50,17 @@ const startRoofCounts = {
   bar3: 0,
 };
 
-export function HouseCalc(): JSX.Element {
+type Props = {
+  cubePrice: number,
+};
+
+export function HouseCalc(props: Props): JSX.Element {
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
 
   const [buildX, setBuildX] = React.useState<number>(1);
   const [buildY, setBuildY] = React.useState<number>(1);
-  const [cubePrice, setCubePrice] = React.useState<number | null>(null);
   const [globalPrice, setGlobalPrice] = React.useState<string>('0');
+  const cubePrice = props.cubePrice;
 
   const [wallsCount, setWallsCount] = React.useState<number>(4);
 
@@ -77,13 +82,6 @@ export function HouseCalc(): JSX.Element {
       isX ? setBuildX(current) : setBuildY(current);
     }
     return null;
-  }, []);
-
-  const handleCubePriceChange = React.useCallback((event: { target: { value: any } }) => {
-    const current = Number(event.target.value);
-    if (current > 0) {
-      setCubePrice(current);
-    }
   }, []);
 
   const renderEmpty = React.useMemo(() => {
@@ -133,11 +131,9 @@ export function HouseCalc(): JSX.Element {
   const renderPrices = React.useMemo(() => {
     const hasRoof = buildY !== 1;
 
-    const reNullCubePrice = cubePrice === null ? 0 : cubePrice;
-
     const wallsFinalPrice = (
       wallsCount*
-      (reNullCubePrice/stats.cubeWoodCount)*
+      (cubePrice/stats.cubeWoodCount)*
       stats.countWood.wall);
 
     const roofFinalPrice = (
@@ -149,7 +145,7 @@ export function HouseCalc(): JSX.Element {
         roofCounts.bar1*stats.countWood.bar1 +
         roofCounts.bar2*stats.countWood.bar2 +
         roofCounts.bar3*stats.countWood.bar3
-        )*(reNullCubePrice/stats.cubeWoodCount));
+        )*(cubePrice/stats.cubeWoodCount));
 
         setGlobalPrice((roofFinalPrice + wallsFinalPrice).toFixed(2));
 
@@ -204,22 +200,6 @@ export function HouseCalc(): JSX.Element {
     )
   }, [buildY, cubePrice, roofCounts, wallsCount]);
 
-  const renderGlobalPrice = React.useMemo(() => {
-    return (
-      <div className={s.priceContainer}>
-        <div>Стоимость куба леса</div>
-
-        <input
-          type='number'
-          style={{ backgroundColor: 'white' }}
-          onChange={(e) => handleCubePriceChange(e)}
-          step={5}
-        />
-
-      </div>
-    )
-  }, [handleCubePriceChange]);
-
   const renderBuildingSize = React.useMemo(() => {
     return (
       <div className={s.sizeContainer}>
@@ -251,11 +231,7 @@ export function HouseCalc(): JSX.Element {
   return (
     <>
       <div className={s.container}>
-        <Chapter chapter='Мое строение' />
-
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          {renderGlobalPrice}
-
           {renderBuildingSize}
 
           {renderFinalPrice}
