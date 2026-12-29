@@ -340,12 +340,12 @@ export function RoleGridPage(): JSX.Element {
         <div className={s.column}>
           <h3>Роли</h3>
           <div className={s.tableWrap}>
-            <table className={s.table}>
+            <table className={`${s.table} ${s.rolesTable}`}>
               <thead>
                 <tr>
                   <th>Роль</th>
                   <th>Прогноз сложности</th>
-                  <th>Занято/лимит</th>
+                  <th className={s.slotsCell}>Занято/лимит</th>
                   {isAdmin && <th />}
                 </tr>
               </thead>
@@ -360,7 +360,7 @@ export function RoleGridPage(): JSX.Element {
                         <DifficultyMark kind='Антураж' value={role.intrigue} />
                       </div>
                     </td>
-                    <td>
+                    <td className={s.slotsCell}>
                       <SlotFields
                         occupied={role.occupied}
                         limit={role.limit}
@@ -419,7 +419,7 @@ export function RoleGridPage(): JSX.Element {
                 <thead>
                   <tr>
                     <th>Строение</th>
-                    <th>Занято/лимит</th>
+                    <th className={s.slotsCell}>Занято/лимит</th>
                     {isAdmin && <th />}
                   </tr>
                 </thead>
@@ -427,7 +427,7 @@ export function RoleGridPage(): JSX.Element {
                   {section.buildings.map((building) => (
                     <tr key={building.id}>
                       <td>{building.name}</td>
-                      <td>
+                      <td className={s.slotsCell}>
                         <SlotFields
                           occupied={building.occupied}
                           limit={building.limit}
