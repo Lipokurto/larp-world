@@ -100,11 +100,14 @@
 .marks {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: 100%;
 }
 
 .markTip {
   display: inline-flex;
+  flex: 0 0 auto;
 }
 
 .tip {
@@ -116,10 +119,19 @@
 .mark {
   display: inline-flex;
   flex-direction: column;
-  min-width: 78px;
-  padding: 4px 6px;
+  align-items: center;
+  box-sizing: border-box;
+  width: 62px;
+  padding: 3px 4px;
   border-radius: 4px;
   line-height: 1.15;
+  text-align: center;
+}
+
+.markKind,
+.markValue {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .markKind {
@@ -128,7 +140,7 @@
 }
 
 .markValue {
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .easy {
