@@ -8,9 +8,10 @@ export type ModerateType =
   | 'NEW_QUEST'
   | 'NEW_CHAR'
   | 'CHANGE_CHAR'
-  | 'NEW_BUILD';
+  | 'NEW_BUILD'
+  | 'NEW_RECOMMEND';
 
-export type ModerateBoard = 'USERS' | 'FOTO' | 'QUEST';
+export type ModerateBoard = 'USERS' | 'FOTO' | 'QUEST' | 'RECOMMENDATIONS';
 
 export type ModerateTicket = {
   id: number,
@@ -37,12 +38,19 @@ export type ModerateTicket = {
   buildingType: string,
   captainVkId: string,
   captainName: string,
+  recommendationId: number | null,
+  recommendationTitle: string,
+  recommendationUrl: string,
+  recommendationCategory: string,
+  recommendationCity: string,
+  recommendationComment: string,
 };
 
 export type ModerateCounts = {
   user: number,
   quest: number,
   foto: number,
+  recommendation: number,
 };
 
 export const MODERATE_COLUMNS: { id: ModerateStatus; label: string }[] = [
@@ -55,6 +63,7 @@ export const MODERATE_BOARDS: { id: ModerateBoard; label: string }[] = [
   { id: 'USERS', label: 'Пользователи' },
   { id: 'FOTO', label: 'Фотодопуск' },
   { id: 'QUEST', label: 'Квенты' },
+  { id: 'RECOMMENDATIONS', label: 'Рекомендации' },
 ];
 
 export function moderateBoard(type: string): ModerateBoard {
@@ -66,16 +75,24 @@ export function moderateBoard(type: string): ModerateBoard {
     return 'QUEST';
   }
 
+  if (type === 'NEW_RECOMMEND' || type.endsWith('_RECOMMEND')) {
+    return 'RECOMMENDATIONS';
+  }
+
   return 'USERS';
 }
 
-export function moderateTone(type: string): 'user' | 'foto' | 'quest' {
+export function moderateTone(type: string): 'user' | 'foto' | 'quest' | 'recommend' {
   if (type.endsWith('_FOTO')) {
     return 'foto';
   }
 
   if (type.endsWith('_QUEST')) {
     return 'quest';
+  }
+
+  if (type === 'NEW_RECOMMEND' || type.endsWith('_RECOMMEND')) {
+    return 'recommend';
   }
 
   return 'user';
@@ -86,7 +103,7 @@ export function personName(lastName: string, firstName: string, middleName: stri
 }
 
 export function canApprove(type: string): boolean {
-  return type === 'NEW_USER' || type === 'CHANGE_USER' || type === 'DELETE_USER' || type === 'NEW_CHAR' || type === 'CHANGE_CHAR' || type === 'NEW_BUILD';
+  return type === 'NEW_USER' || type === 'CHANGE_USER' || type === 'DELETE_USER' || type === 'NEW_CHAR' || type === 'CHANGE_CHAR' || type === 'NEW_BUILD' || type === 'NEW_RECOMMEND';
 }
 
 export function isClosedStatus(status: string): boolean {

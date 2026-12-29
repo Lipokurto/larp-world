@@ -56,7 +56,7 @@ export function AdminSelector(props: Props): JSX.Element {
   const boardNav = useCabinetBoard();
   const boardOpen = Boolean(boardNav?.boardOpen);
   const [moderationOpen, setModerationOpen] = React.useState<boolean>(false);
-  const [counts, setCounts] = React.useState<ModerateCounts>({ user: 0, quest: 0, foto: 0 });
+  const [counts, setCounts] = React.useState<ModerateCounts>({ user: 0, quest: 0, foto: 0, recommendation: 0 });
 
   const loadCounts = React.useCallback(async () => {
     if (props.status !== 'ADMIN') {
@@ -67,7 +67,7 @@ export function AdminSelector(props: Props): JSX.Element {
       const nextCounts = await fetchModerateCounts(props.vkId);
       setCounts(nextCounts);
     } catch (error) {
-      setCounts({ user: 0, quest: 0, foto: 0 });
+      setCounts({ user: 0, quest: 0, foto: 0, recommendation: 0 });
     }
   }, [props.status, props.vkId]);
 
@@ -179,6 +179,7 @@ export function AdminSelector(props: Props): JSX.Element {
               {counts.user > 0 && <span className={`${s.badge} ${s.badgeUser}`}>{counts.user}</span>}
               {counts.quest > 0 && <span className={`${s.badge} ${s.badgeQuest}`}>{counts.quest}</span>}
               {counts.foto > 0 && <span className={`${s.badge} ${s.badgeFoto}`}>{counts.foto}</span>}
+              {counts.recommendation > 0 && <span className={`${s.badge} ${s.badgeRecommend}`}>{counts.recommendation}</span>}
             </span>
             <span className={s.label}>Модерация</span>
           </button>

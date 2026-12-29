@@ -1,0 +1,242 @@
+.page {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto 36px;
+  color: #efe2c4;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 220px;
+  flex: 1 1 240px;
+}
+
+.label {
+  color: #e2cc96;
+  font-size: 15px;
+}
+
+.searchWrap {
+  position: relative;
+  display: block;
+}
+
+.input,
+.select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  padding: 4px 10px;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
+  color: #efe2c4;
+  font-family: 'Oswald', sans-serif;
+  font-size: 18px;
+}
+
+.input {
+  padding-right: 36px;
+}
+
+.select {
+  cursor: pointer;
+}
+
+.clear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 36px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #e2cc96;
+  font-size: 24px;
+  line-height: 40px;
+  cursor: pointer;
+}
+
+.sorts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1 1 100%;
+}
+
+.sort,
+.linkButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
+  color: #e7d3a4;
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sort:hover,
+.linkButton:hover {
+  background: rgba(24, 16, 10, 0.95);
+  border-color: #d4b06a;
+  color: #f3e2b8;
+}
+
+.sortActive {
+  border-color: #d4b06a;
+  color: #f3e2b8;
+  background: rgba(36, 24, 12, 0.95);
+}
+
+.state {
+  padding: 18px 0;
+  text-align: center;
+  color: #cbb98a;
+  font-size: 18px;
+}
+
+.tableWrap {
+  width: 100%;
+  overflow: visible;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 860px;
+}
+
+.table th,
+.table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(168, 132, 70, 0.28);
+  text-align: left;
+  vertical-align: middle;
+  font-weight: 300;
+}
+
+.table th {
+  color: #e2cc96;
+  font-size: 15px;
+  background: rgba(18, 12, 8, 0.95);
+}
+
+.table td {
+  color: #efe2c4;
+  font-size: 16px;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.likes {
+  width: 72px;
+  color: #f3e2b8;
+  font-size: 20px;
+}
+
+.note {
+  margin-top: 16px;
+  color: #cbb98a;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.note p {
+  margin: 0;
+}
+
+.note p + p {
+  margin-top: 6px;
+}
+
+.note a {
+  color: #d4b06a;
+}
+
+.title {
+  min-width: 160px;
+}
+
+.commentCell {
+  max-width: 280px;
+}
+
+.commentWrap {
+  position: relative;
+  display: block;
+  max-width: 260px;
+}
+
+.comment {
+  display: block;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.commentTip {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 5;
+  width: max-content;
+  max-width: min(360px, 70vw);
+  padding: 8px 10px;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: #000;
+  color: #efe2c4;
+  font-size: 15px;
+  line-height: 1.35;
+  white-space: normal;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+}
+
+.commentWrap:hover .commentTip,
+.commentWrap:focus-within .commentTip {
+  display: block;
+}
+
+@media only screen and (max-width: 720px) {
+  .page {
+    width: calc(100% - 20px);
+  }
+
+  .field,
+  .sorts {
+    flex-basis: 100%;
+  }
+
+  .sort {
+    flex: 1 1 auto;
+  }
+
+  .tableWrap {
+    overflow-x: auto;
+  }
+
+  .commentTip {
+    right: auto;
+    left: 0;
+  }
+}

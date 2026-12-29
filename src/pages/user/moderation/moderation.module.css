@@ -102,6 +102,10 @@
   background: #3ea35a;
 }
 
+.dotRecommend {
+  background: #8b5cf6;
+}
+
 .detailsButton {
   position: absolute;
   right: 0;
@@ -159,6 +163,12 @@
   white-space: pre-line;
   line-height: 1.4;
   text-align: center;
+}
+
+.modalLink {
+  display: inline-block;
+  margin-top: 10px;
+  color: #d4b06a;
 }
 
 .modalActions {

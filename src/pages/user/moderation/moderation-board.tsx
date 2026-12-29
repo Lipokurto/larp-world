@@ -31,6 +31,9 @@ function dotClass(type: string): string {
   if (tone === 'quest') {
     return s.dotQuest;
   }
+  if (tone === 'recommend') {
+    return s.dotRecommend;
+  }
   return s.dotUser;
 }
 

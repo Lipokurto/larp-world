@@ -199,16 +199,10 @@ export function Main(): JSX.Element {
     }
   }, [dispatch, finishLogin]);
 
-  const handleRegister = React.useCallback(async (e: React.MouseEvent) => {
+  const handleRegister = React.useCallback((e: React.MouseEvent) => {
     e.nativeEvent.stopImmediatePropagation();
-
-    if (isAuthenticated && user) {
-      await finishLogin(user);
-      return;
-    }
-
-    await handleLogin(e);
-  }, [finishLogin, handleLogin, isAuthenticated, user]);
+    navigate('/player/registration');
+  }, [navigate]);
 
   React.useEffect(() => {
     const params = new URLSearchParams(location.search);

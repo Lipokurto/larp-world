@@ -2,6 +2,10 @@ import { ListItem } from './type';
 
 export const help: ListItem[] = [
   {
+    label: 'Рекомендации',
+    link: '/recommendations',
+  },
+  {
     label: 'Мои хиты',
     link: '/char-calc',
   },
