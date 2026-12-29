@@ -68,6 +68,7 @@ export function PlayerCard(props: Props): JSX.Element {
                     </div>
                   )}
                   background='black'
+                  color='#efe2c4'
                   direction='top'
                 >
                   <div className={s.achievementItem}>
@@ -101,6 +102,7 @@ export function PlayerCard(props: Props): JSX.Element {
                 <Tooltip
                   content='Краткая биография персонажа до начала мероприятия'
                   background='black'
+                  color='#efe2c4'
                   direction='top'
                 >
                   <span className={s.hint}>Квента</span>

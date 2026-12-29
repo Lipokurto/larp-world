@@ -74,6 +74,7 @@ function TeamCard(props: { player: PlayersData }): JSX.Element {
                   </div>
                 )}
                 background='black'
+                color='#efe2c4'
                 direction='top'
               >
                 <img
