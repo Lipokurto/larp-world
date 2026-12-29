@@ -340,7 +340,7 @@ export function RoleGridPage(): JSX.Element {
         <div className={s.column}>
           <h3>Роли</h3>
           <div className={s.tableWrap}>
-            <table className={s.table}>
+            <table className={`${s.table} ${s.rolesTable}`}>
               <thead>
                 <tr>
                   <th>Роль</th>
