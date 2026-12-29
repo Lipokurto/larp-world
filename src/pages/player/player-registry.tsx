@@ -1,12 +1,23 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, NavigateFunction, useNavigate } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
 
 import { NavigationPlayer } from '../../components';
+import { enterCabinetFromPage } from '../main/cabinet-request-auth';
+import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { RegistrationStep } from './registration-step';
 
 import s from './registry.module.css';
 
 export function PlayerRegistry(): JSX.Element {
+  const dispatch = useAppDispatch();
+  const navigate: NavigateFunction = useNavigate();
+  const { user } = useAppSelector((state) => state.user);
+
+  const handleEnter = React.useCallback(async () => {
+    await enterCabinetFromPage(dispatch, navigate, user);
+  }, [dispatch, navigate, user]);
+
   return (
     <div className={s.page}>
       <h1 className={s.title}>Регистрация игрока</h1>
@@ -15,15 +26,23 @@ export function PlayerRegistry(): JSX.Element {
 
       <p className={s.note}>Регистрация является обязательным условием участия в мероприятии</p>
 
+      <div className={s.start}>
+        <button type='button' className={s.action} onClick={handleEnter}>
+          Войти через ВК и создать кабинет
+        </button>
+      </div>
+
       <RegistrationStep index={1} label='Личный кабинет'>
-        <div>Создайте личный кабинет или войдите в уже существующий через ВК</div>
+        <div>Войдите через ВК и создайте личный кабинет или откройте уже существующий</div>
         <div>
           Перед созданием персонажа ознакомьтесь с{' '}
           <a className={s.link} href='https://larpdarkage.ru/rules/general' target='_blank' rel='noreferrer'>правилами мероприятия</a>
           {' '}и{' '}
           <NavLink className={s.link} to='/player/roles'>сеткой ролей</NavLink>
         </div>
-        <NavLink className={s.action} to='/user'>Открыть личный кабинет</NavLink>
+        <button type='button' className={s.action} onClick={handleEnter}>
+          Открыть личный кабинет
+        </button>
       </RegistrationStep>
 
       <RegistrationStep index={2} label='Персонаж'>
@@ -38,8 +57,11 @@ export function PlayerRegistry(): JSX.Element {
       </RegistrationStep>
 
       <RegistrationStep index={4} label='Фотодопуск'>
-        <div>Прикрепите в личном кабинете фотографии для фотодопуска</div>
-        <div>Можно прикрепить не более трёх фотографий</div>
+        <div>
+          Отправьте не более трёх фотографий в сообщения{' '}
+          <a className={s.link} href='https://vk.com/larpdarkage' target='_blank' rel='noreferrer'>группы ВК</a>
+        </div>
+        <div>После проверки статус фотодопуска появится в личном кабинете</div>
       </RegistrationStep>
 
       <RegistrationStep index={5} label='Проверка фото'>
@@ -47,7 +69,16 @@ export function PlayerRegistry(): JSX.Element {
         <div>Если правок нет, вам также напишут: «Фотодопуск пройден»</div>
       </RegistrationStep>
 
-      <RegistrationStep index={6} label='Взнос'>
+      <RegistrationStep index={6} label='Квента'>
+        <div>
+          Отправьте ссылку на квенту персонажа в сообщения{' '}
+          <a className={s.link} href='https://vk.com/larpdarkage' target='_blank' rel='noreferrer'>группы ВК</a>
+        </div>
+        <div>Квента — краткая биография персонажа до начала мероприятия</div>
+        <div>После проверки ссылка появится в карточке игрока</div>
+      </RegistrationStep>
+
+      <RegistrationStep index={7} label='Взнос'>
         <div>Оплатите организационный взнос по реквизитам во вкладке «Орг. взнос» личного кабинета</div>
         <div>
           <NavLink className={s.link} to='/user?tab=pay'>Открыть орг. взнос</NavLink>
@@ -55,9 +86,11 @@ export function PlayerRegistry(): JSX.Element {
         <div>Статус оплаты появится в личном кабинете</div>
       </RegistrationStep>
 
-      <RegistrationStep index={7} label='Мероприятие'>
+      <RegistrationStep index={8} label='Мероприятие'>
         <div>Приезжайте на мероприятие</div>
       </RegistrationStep>
+
+      <Toaster position='bottom-left' reverseOrder={false} />
     </div>
   );
 }

@@ -13,6 +13,7 @@ const extraPages: Record<string, PageMatch> = {
   '/help/build-calc': { section: 'Материалы', label: 'Мой строяк' },
   '/help/house-calc': { section: 'Материалы', label: 'Мой строяк' },
   '/player/regband': { section: 'Игроку', label: 'Регистрация команды' },
+  '/user': { section: 'Кабинет', label: 'Личный кабинет' },
 };
 
 function sectionPages(section: string, prefix: string, list: ListItem[]): Record<string, PageMatch> {

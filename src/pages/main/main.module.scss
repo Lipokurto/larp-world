@@ -159,6 +159,12 @@
   border-color: #e0c48a;
 }
 
+button.mainButton {
+  appearance: none;
+  font: inherit;
+  padding: 0;
+}
+
 .menuRow {
   display: flex;
   align-items: stretch;

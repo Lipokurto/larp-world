@@ -1,6 +1,12 @@
 import axios from 'axios';
+import toast from 'react-hot-toast';
+import { NavigateFunction } from 'react-router-dom';
 
 import { cabinetRequestSession } from '../../api/user';
+import { AppDispatch } from '../../redux/store';
+import { loginFailure, loginStart, loginSuccess } from '../../redux/user-slice';
+import { getAuthUrl } from '../user/utils/auth-utils';
+import { confirmDevAuth } from './dev-user';
 import { User } from './type';
 
 export type CabinetSession =
@@ -12,7 +18,7 @@ export type CabinetSession =
 const CABINET_RETURN_KEY = 'cabinet-return';
 
 export function rememberCabinetReturn(path: string): void {
-  if (path === '/user?tab=pay') {
+  if (path === '/user' || path.startsWith('/user?')) {
     sessionStorage.setItem(CABINET_RETURN_KEY, path);
   }
 }
@@ -24,6 +30,10 @@ export function cabinetLoginPath(session: CabinetSession, search = ''): string {
 
     if (saved === '/user?tab=pay' || new URLSearchParams(search).get('tab') === 'pay') {
       return '/user?tab=pay';
+    }
+
+    if (saved === '/user' || saved?.startsWith('/user?')) {
+      return saved;
     }
 
     return '/user';
@@ -67,5 +77,53 @@ export async function readCabinetSession(user: User): Promise<CabinetSession> {
     }
 
     return { kind: 'blocked', message: 'Не удалось проверить вход через ВК' };
+  }
+}
+
+export async function enterCabinetFromPage(
+  dispatch: AppDispatch,
+  navigate: NavigateFunction,
+  currentUser?: User | null,
+): Promise<void> {
+  try {
+    rememberCabinetReturn(`${window.location.pathname}${window.location.search}`);
+
+    if (currentUser?.accessToken) {
+      const session = await readCabinetSession(currentUser);
+
+      if (session.kind === 'blocked') {
+        toast.error(session.message);
+        navigate('/');
+        return;
+      }
+
+      navigate(cabinetLoginPath(session, window.location.search));
+      return;
+    }
+
+    dispatch(loginStart());
+
+    if (process.env.REACT_APP_NEW === 'prod') {
+      const clientId = process.env.REACT_APP_VK_ID;
+      const redirectUri = `${window.location.origin}/auth/callback`;
+      const authUrl = await getAuthUrl(clientId, redirectUri, 'offline');
+      window.location.href = authUrl;
+      return;
+    }
+
+    const user = await confirmDevAuth();
+    dispatch(loginSuccess(user));
+    const session = await readCabinetSession(user);
+
+    if (session.kind === 'blocked') {
+      toast.error(session.message);
+      navigate('/');
+      return;
+    }
+
+    navigate(cabinetLoginPath(session, window.location.search));
+  } catch (error: any) {
+    dispatch(loginFailure(error.message));
+    toast.error('Ошибка авторизации');
   }
 }

@@ -152,8 +152,11 @@ const renderElement = React.useMemo(() => {
 
   return (
     <div className={s.unknownContainer}>
-      <h3>Вы не зарегистрированы</h3>
-      <div>Чтобы разблокировать свой личный кабинет пройдите <NavLink to='/player/registration'>регистрацию</NavLink></div>
+      <h3>Кабинет ещё не создан</h3>
+      <div>
+        Создайте кабинет после входа через ВК или откройте{' '}
+        <NavLink to='/?cabinet=request'>форму кабинета</NavLink>
+      </div>
     </div>
   );
 }, [userData, props, isLoading, renderCabinet]);

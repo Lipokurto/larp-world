@@ -62,7 +62,7 @@ export function PayTimer(): JSX.Element {
 
       <div className={s.timerNote}>
         <div>Игротехи сдают 50% взноса.</div>
-        <div>Переносить взносы разрешается до 13 сентября 2026 г.</div>
+        <div>Переносить взносы разрешается до 13 сентября 2027 г.</div>
       </div>
     </div>
   );

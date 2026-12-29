@@ -3,6 +3,7 @@ import ContentLoader from 'react-content-loader'
 
 import { getLocationNameById } from '../../utils/get-location-name-by-id';
 import { LocationItem } from '../../../../redux/app-data-slice';
+import { useAppSelector } from '../../../../redux/hooks';
 
 import s from './input-form.module.scss'
 
@@ -11,12 +12,13 @@ function Options(props: {
     isAdmin?: boolean,
   }): JSX.Element {
   const { locationList, isAdmin } = props;
+  const { currentGameYear } = useAppSelector((state) => state.appData);
 
   const camps = locationList.filter(p => p.type === 'CAMP');
   const city = locationList.filter(p => p.type === 'CITY');
   const bands = locationList.filter(p => p.type === 'BAND');
   const secrets = locationList.filter(p => p.type === 'SECRET');
-  const gameYear = locationList[0]?.game_year;
+  const gameYear = currentGameYear || locationList[0]?.game_year;
   const cityLabel = gameYear && gameYear >= 2027 ? 'Город Эфес' : 'Город Айзенбург';
 
   return (
