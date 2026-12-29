@@ -22,7 +22,8 @@ import toiletImage from '../../../assets/stroyak/camp/Tualet10007502000.png';
 import toiletQr from '../../../assets/stroyak/camp/Tualet10007502000.gif';
 
 export const WOOD_SIZES = ['100*25*6000', '150*25*6000', '50*50*6000', '50*100*6000', '100*100*6000'];
-export const BOARDS_PER_CUBE = [66, 44, 66, 33, 16];
+export const BAR_50_PER_CUBE = 67;
+export const BOARDS_PER_CUBE = [66, 44, BAR_50_PER_CUBE, 33, 16];
 const BOARDS_125_PER_CUBE = 53;
 
 export type SchemeLine = {

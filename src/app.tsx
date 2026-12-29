@@ -11,7 +11,6 @@ import {
 
 import {
   BuildCalc, CargoCalc, CharCalc, HealCalc,
-  HouseCalc,
 } from './pages/help';
 
 import {
@@ -72,7 +71,7 @@ function AppContent(): JSX.Element {
         <Route path='/help/cargo-calc' element={<CargoCalc />} />
         <Route path='/help/build-calc' element={<BuildCalc />} />
         <Route path='/help/heal-calc' element={<HealCalc />} />
-        <Route path='/help/house-calc' element={<HouseCalc />} />
+        <Route path='/help/house-calc' element={<Navigate to='/help/build-calc?tab=house' replace />} />
 
         <Route path='/player/roles' element={<RoleGridPage />} />
         <Route path='/player/registration' element={<PlayerRegistry />} />

@@ -1,7 +1,9 @@
 import React from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import boardsIcon from '../../../assets/stroyak/icons/boards.png';
 import { Chapter } from '../../../components';
+import { HouseCalc } from '../house-calc/house-calc';
 import { SchemeModal } from './scheme-modal';
 import {
   boardPriceRows,
@@ -15,32 +17,44 @@ import {
 
 import s from './build-calc.module.css';
 
+type CalcTab = 'house' | 'schemes';
+
+type CalcTabItem = {
+  id: CalcTab,
+  label: string,
+};
+
+const TABS: CalcTabItem[] = [
+  { id: 'house', label: 'Чертеж строения' },
+  { id: 'schemes', label: 'Прочие чертежи' },
+];
+
+function readTab(value: string | null): CalcTab {
+  return value === 'schemes' ? 'schemes' : 'house';
+}
+
 export function BuildCalc(): JSX.Element {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tab = readTab(searchParams.get('tab'));
   const [draftPrice, setDraftPrice] = React.useState('');
-  const [cubePrice, setCubePrice] = React.useState(0);
-  const [error, setError] = React.useState('');
   const [selected, setSelected] = React.useState<Scheme | null>(null);
   const [showBoardPrices, setShowBoardPrices] = React.useState(false);
+  const cubePrice = draftPrice === '' ? 0 : Number(draftPrice);
   const prices = boardPrices(cubePrice);
   const priceRows = boardPriceRows(cubePrice);
 
-  const handleCalculate = React.useCallback(() => {
-    if (draftPrice === '') {
-      setError('Введено неверное значение');
-      return;
-    }
-
-    setError('');
-    setCubePrice(Number(draftPrice));
-  }, [draftPrice]);
+  const openTab = React.useCallback((nextTab: CalcTab) => {
+    setSearchParams(nextTab === 'house' ? {} : { tab: nextTab });
+    setSelected(null);
+  }, [setSearchParams]);
 
   return (
     <div className={s.container}>
       <Chapter chapter='Мой строяк' />
 
       <div className={s.notice}>
-        <b>ВНИМАНИЕ:</b> Этот калькулятор лишь помогает рассчитать стоимость отдельных досок исходя из куба леса. У каждого лесосклада могут быть свои цены и свои «погрешности».
-        <div>Мы не продаем и не собираем мебель.</div>
+        <b>ВНИМАНИЕ:</b> Этот калькулятор лишь помогает рассчитать стоимость леса исходя из цены куба. У каждого лесосклада могут быть свои цены и свои «погрешности».
+        {tab === 'schemes' && <div>Мы не продаем и не собираем мебель.</div>}
       </div>
 
       <section className={s.calculator}>
@@ -64,15 +78,8 @@ export function BuildCalc(): JSX.Element {
             pattern='[0-9]*'
             placeholder='Цена куба'
             onChange={(event) => setDraftPrice(event.target.value.replace(/\D/g, '').slice(0, 10))}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter') {
-                handleCalculate();
-              }
-            }}
           />
-          <button type='button' className={s.calcButton} onClick={handleCalculate}>Рассчитать</button>
         </div>
-        {error && <div className={s.error}>{error}</div>}
 
         {showBoardPrices && (
           <div className={s.boardPrices}>
@@ -86,7 +93,26 @@ export function BuildCalc(): JSX.Element {
         )}
       </section>
 
-      {SCHEME_CATEGORIES.map((category) => (
+      <div className={s.tabs} role='tablist' aria-label='Чертежи'>
+        {TABS.map((item) => (
+          <button
+            type='button'
+            role='tab'
+            key={item.id}
+            className={`${s.tab} ${tab === item.id ? s.active : ''}`}
+            aria-selected={tab === item.id}
+            onClick={() => openTab(item.id)}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      <div hidden={tab !== 'house'}>
+        <HouseCalc cubePrice={cubePrice} />
+      </div>
+
+      {tab === 'schemes' && SCHEME_CATEGORIES.map((category) => (
         <section className={s.category} key={category}>
           <h2 className={s.sectionTitle}>{category}</h2>
           <div className={s.schemeList}>

@@ -11,6 +11,7 @@ const extraPages: Record<string, PageMatch> = {
   '/world/people': { section: 'Мир', label: 'Жители города' },
   '/help/cargo-calc': { section: 'Материалы', label: 'Грузоподъемность' },
   '/help/build-calc': { section: 'Материалы', label: 'Мой строяк' },
+  '/help/house-calc': { section: 'Материалы', label: 'Мой строяк' },
   '/player/regband': { section: 'Игроку', label: 'Регистрация команды' },
 };
 
