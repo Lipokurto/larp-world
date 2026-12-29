@@ -6,10 +6,12 @@ import { CaptainTeam } from './captain-team';
 import { CaptainBuild } from './captain-build';
 import { CaptainPlayerCard } from './captain-player-card';
 import { PayRegistry } from '../../player/pay-registry';
+import { MyRecommendations } from '../recommendations/my-recommendations';
 import playerIcon from '../../../assets/icons/captain/player.svg';
 import teamIcon from '../../../assets/icons/captain/team.png';
 import buildingsIcon from '../../../assets/icons/captain/buildings.svg';
 import payIcon from '../../../assets/icons/items/ruble.png';
+import heartOutlineIcon from '../../../assets/icons/items/heart-outline.svg';
 
 import s from './captain-selector.module.css';
 
@@ -22,6 +24,7 @@ type Props = {
 
 const tabs = [
   { id: 'player', label: 'Игрок', icon: playerIcon },
+  { id: 'recommendations', label: 'Мои рекомендации', icon: heartOutlineIcon },
   { id: 'team', label: 'Команда', icon: teamIcon },
   { id: 'build', label: 'Строения', icon: buildingsIcon },
   { id: 'pay', label: 'Орг. взнос', icon: payIcon },
@@ -29,17 +32,20 @@ const tabs = [
 
 export function CaptainSelector(props: Props): JSX.Element {
   const [params, setParams] = useSearchParams();
-  const [page, setPage] = React.useState<string>(params.get('tab') === 'pay' ? 'pay' : 'player');
+  const tabFromParams = params.get('tab');
+  const [page, setPage] = React.useState<string>(
+    tabFromParams === 'pay' || tabFromParams === 'recommendations' ? tabFromParams : 'player',
+  );
 
   React.useEffect(() => {
-    if (params.get('tab') === 'pay') {
-      setPage('pay');
+    if (params.get('tab') === 'pay' || params.get('tab') === 'recommendations') {
+      setPage(params.get('tab') || 'player');
     }
   }, [params]);
 
   const openTab = (tabId: string) => {
     setPage(tabId);
-    setParams(tabId === 'pay' ? { tab: 'pay' } : {});
+    setParams(tabId === 'pay' || tabId === 'recommendations' ? { tab: tabId } : {});
   };
 
   return (
@@ -71,6 +77,7 @@ export function CaptainSelector(props: Props): JSX.Element {
           vkId={props.vkId}
         />
       )}
+      {page === 'recommendations' && <MyRecommendations vkId={props.vkId} />}
       {page === 'team' && <CaptainTeam locationId={props.userData.locationId.value} />}
       {page === 'build' && <CaptainBuild locationId={props.userData.locationId.value} />}
       {page === 'pay' && <PayRegistry embedded />}

@@ -10,7 +10,7 @@ import {
 } from './pages/rules';
 
 import {
-  BuildCalc, CargoCalc, CharCalc, HealCalc,
+  BuildCalc, CargoCalc, CharCalc, HealCalc, RecommendationsPage,
 } from './pages/help';
 
 import {
@@ -67,6 +67,7 @@ function AppContent(): JSX.Element {
         <Route path='/world/monsters' element={<Monsters />} />
         <Route path='/world/activities' element={<Activities />} />
 
+        <Route path='/help/recommendations' element={<RecommendationsPage />} />
         <Route path='/help/char-calc' element={<CharCalc />} />
         <Route path='/help/cargo-calc' element={<CargoCalc />} />
         <Route path='/help/build-calc' element={<BuildCalc />} />

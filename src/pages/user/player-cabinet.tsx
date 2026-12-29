@@ -5,9 +5,11 @@ import { UserData } from './type';
 import { PlayerCard } from './player-card';
 import { useCabinetBoard } from './cabinet-board-context';
 import { PayRegistry } from '../player/pay-registry';
+import { MyRecommendations } from './recommendations/my-recommendations';
 import playerIcon from '../../assets/icons/captain/player.svg';
 import tasksIcon from '../../assets/icons/admin/tasks.svg';
 import payIcon from '../../assets/icons/items/ruble.png';
+import heartOutlineIcon from '../../assets/icons/items/heart-outline.svg';
 
 import s from './cabinet-shell.module.css';
 
@@ -21,7 +23,8 @@ export function PlayerCabinet(props: Props): JSX.Element {
   const boardNav = useCabinetBoard();
   const [params, setParams] = useSearchParams();
   const payOpen = params.get('tab') === 'pay';
-  const boardOpen = Boolean(boardNav?.boardOpen) && !payOpen;
+  const recommendationsOpen = params.get('tab') === 'recommendations';
+  const boardOpen = Boolean(boardNav?.boardOpen) && !payOpen && !recommendationsOpen;
 
   const openPlayer = () => {
     boardNav?.closeBoard();
@@ -38,13 +41,18 @@ export function PlayerCabinet(props: Props): JSX.Element {
     setParams({ tab: 'pay' });
   };
 
+  const openRecommendations = () => {
+    boardNav?.closeBoard();
+    setParams({ tab: 'recommendations' });
+  };
+
   return (
     <div className={s.shell}>
       <div className={s.tabs}>
         <button
           type='button'
-          className={`${s.tab} ${!boardOpen && !payOpen ? s.active : ''}`}
-          aria-pressed={!boardOpen && !payOpen}
+          className={`${s.tab} ${!boardOpen && !payOpen && !recommendationsOpen ? s.active : ''}`}
+          aria-pressed={!boardOpen && !payOpen && !recommendationsOpen}
           onClick={openPlayer}
         >
           <span
@@ -55,6 +63,21 @@ export function PlayerCabinet(props: Props): JSX.Element {
             }}
           />
           Игрок
+        </button>
+        <button
+          type='button'
+          className={`${s.tab} ${recommendationsOpen ? s.active : ''}`}
+          aria-pressed={recommendationsOpen}
+          onClick={openRecommendations}
+        >
+          <span
+            className={s.icon}
+            style={{
+              WebkitMaskImage: `url(${heartOutlineIcon})`,
+              maskImage: `url(${heartOutlineIcon})`,
+            }}
+          />
+          Мои рекомендации
         </button>
         {boardNav && (
           <button
@@ -90,8 +113,9 @@ export function PlayerCabinet(props: Props): JSX.Element {
         </button>
       </div>
       {payOpen ? <PayRegistry embedded /> : null}
-      {!payOpen && boardOpen ? boardNav?.board : null}
-      {!payOpen && !boardOpen ? (
+      {recommendationsOpen ? <MyRecommendations vkId={props.vkId} /> : null}
+      {!payOpen && !recommendationsOpen && boardOpen ? boardNav?.board : null}
+      {!payOpen && !recommendationsOpen && !boardOpen ? (
         <PlayerCard userData={props.userData} vkId={props.vkId} onSaved={props.onSaved} />
       ) : null}
     </div>
