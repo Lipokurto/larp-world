@@ -23,6 +23,12 @@ const buttons: NavigationButton[] = [
   { title: 'Игроку', list: player, link: '/player' },
 ];
 
+const cabinetButton: NavigationButton = {
+  title: 'Кабинет',
+  list: [],
+  link: '/user',
+};
+
 export function Navigation(): JSX.Element {
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const [list, setList] = React.useState<ListItem[] | null>(null);
@@ -34,6 +40,9 @@ export function Navigation(): JSX.Element {
   const { width } = useResize();
   const location = useLocation();
   const currentPage = getCurrentPage(location.pathname);
+  const visibleButtons = location.pathname === '/'
+    ? buttons
+    : [...buttons, cabinetButton];
 
   const navigate: NavigateFunction = useNavigate();
 
@@ -42,9 +51,9 @@ export function Navigation(): JSX.Element {
     list: ListItem[] | null,
     link: string,
   ) => {
-    if (title === 'Главная') {
+    if (title === 'Главная' || title === 'Кабинет') {
       setIsMenuOpen(false);
-      return navigate('/');
+      return navigate(link);
     }
 
     setTitle(title);
@@ -68,7 +77,7 @@ export function Navigation(): JSX.Element {
 
         {isMenuOpen && (
           <div className={s.smallMenu}>
-            {buttons.map((p) => (
+            {visibleButtons.map((p) => (
               <NavButton
                 key={p.title}
                 text={p.title}
@@ -81,12 +90,12 @@ export function Navigation(): JSX.Element {
         )}
       </>
     )
-  }, [currentPage, handleClick, isMenuOpen]);
+  }, [currentPage, handleClick, isMenuOpen, visibleButtons]);
 
   const renderNormMenu = React.useMemo(() => {
     return (
       <div className={s.container}>
-        {buttons.map((p) => (
+        {visibleButtons.map((p) => (
           <NavButton
             key={p.title}
             text={p.title}
@@ -97,7 +106,7 @@ export function Navigation(): JSX.Element {
         ))}
       </div>
     )
-  }, [currentPage, handleClick]);
+  }, [currentPage, handleClick, visibleButtons]);
 
   return (
     <>

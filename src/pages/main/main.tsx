@@ -199,6 +199,17 @@ export function Main(): JSX.Element {
     }
   }, [dispatch, finishLogin]);
 
+  const handleRegister = React.useCallback(async (e: React.MouseEvent) => {
+    e.nativeEvent.stopImmediatePropagation();
+
+    if (isAuthenticated && user) {
+      await finishLogin(user);
+      return;
+    }
+
+    await handleLogin(e);
+  }, [finishLogin, handleLogin, isAuthenticated, user]);
+
   React.useEffect(() => {
     const params = new URLSearchParams(location.search);
     const cabinet = params.get('cabinet');
@@ -279,9 +290,13 @@ export function Main(): JSX.Element {
           </div>
 
           <div className={s.buttons}>
-            <NavLink className={`${s.mainButton} ${s.registerButton}`} to='/player/registration'>
+            <button
+              type='button'
+              className={`${s.mainButton} ${s.registerButton}`}
+              onClick={handleRegister}
+            >
               <span>Регистрация на игру</span>
-            </NavLink>
+            </button>
 
             <div className={s.menuRow}>
               <div ref={tooltipRef} className={s.mainButton} onClick={handleUserCheck}>
