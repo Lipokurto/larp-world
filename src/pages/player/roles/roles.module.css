@@ -184,6 +184,11 @@
   color: #cfc3ae;
 }
 
+.table th.slotsCell,
+.table td.slotsCell {
+  text-align: center;
+}
+
 .slots {
   white-space: nowrap;
   font-weight: 600;
