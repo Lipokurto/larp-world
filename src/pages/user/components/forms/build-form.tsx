@@ -1,9 +1,9 @@
 import React from 'react';
 import toast, { Toaster } from 'react-hot-toast';
-import axios from 'axios';
 
 import { InputForm, SelectForm } from '../ui-kit';
 import { BuildingsData } from '../../admin/pages/build/builds-table';
+import { api } from '../../../../api/request';
 import { editBuilding } from '../../../../api/buildings';
 import { useAppSelector } from '../../../../redux/hooks';
 
@@ -46,7 +46,7 @@ export function BuildForm(props: Props): JSX.Element {
     }
 
     try {
-      await axios.post(editBuilding, {
+      await api.post(editBuilding, {
         id: props.id,
         name: buildingData.name,
         building_id: buildingData.type === '0' ? 0 : buildings.find(p => p.id.toString() === buildingData.type)?.id,

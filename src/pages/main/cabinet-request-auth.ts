@@ -2,6 +2,7 @@ import axios from 'axios';
 import toast from 'react-hot-toast';
 import { NavigateFunction } from 'react-router-dom';
 
+import { api } from '../../api/request';
 import { cabinetRequestSession } from '../../api/user';
 import { AppDispatch } from '../../redux/store';
 import { loginFailure, loginStart, loginSuccess } from '../../redux/user-slice';
@@ -52,9 +53,7 @@ export function cabinetLoginPath(session: CabinetSession, search = ''): string {
 
 export async function readCabinetSession(user: User): Promise<CabinetSession> {
   try {
-    const response = await axios.post(cabinetRequestSession, {
-      access_token: user.accessToken,
-    });
+    const response = await api.post(cabinetRequestSession, {}, { tokenInBody: true });
 
     if (response.data.state === 'user') {
       return { kind: 'cabinet' };

@@ -1,7 +1,7 @@
 import React from 'react';
-import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
 
+import { api } from '../../../../api/request';
 import { addVideo } from '../../../../api/materials';
 import { InputForm } from '../../components/ui-kit';
 
@@ -28,7 +28,7 @@ export function Videos(): JSX.Element {
 
   const handleSubmit = React.useCallback(async () => {
     try {
-      await axios.post(addVideo, {
+      await api.post(addVideo, {
         name: videoObject.name,
         link: videoObject.link,
         page: videoObject.page,

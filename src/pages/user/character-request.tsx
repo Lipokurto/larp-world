@@ -1,8 +1,8 @@
 import React from 'react';
-import axios from 'axios';
 import toast from 'react-hot-toast';
 import Tooltip from 'react-tooltip-lite';
 
+import { api } from '../../api/request';
 import { cabinetCharacter } from '../../api/user';
 import { useAppSelector } from '../../redux/hooks';
 
@@ -54,7 +54,7 @@ export function CharacterRequest(props: Props): JSX.Element | null {
   const [saving, setSaving] = React.useState(false);
 
   const loadState = React.useCallback(async () => {
-    const response = await axios.get(cabinetCharacter, { params: { vk_id: props.vkId } });
+    const response = await api.get(cabinetCharacter, { params: { vk_id: props.vkId } });
     setState(response.data);
   }, [props.vkId]);
 
@@ -110,7 +110,7 @@ export function CharacterRequest(props: Props): JSX.Element | null {
 
     try {
       setSaving(true);
-      await axios.post(cabinetCharacter, {
+      await api.post(cabinetCharacter, {
         vk_id: props.vkId,
         action: mode,
         char_name: charName,

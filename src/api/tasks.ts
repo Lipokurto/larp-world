@@ -1,11 +1,11 @@
-import axios from 'axios';
+import { api } from './request';
 
 import { TaskColumn, TaskDraft, TaskStaff, TaskTicket } from '../pages/user/tasks/types';
 
 const host = process.env.REACT_APP_HOST;
 
 export async function fetchTasks(vkId: string): Promise<TaskTicket[]> {
-  const response = await axios.get(`${host}/api/tasks`, {
+  const response = await api.get(`${host}/api/tasks`, {
     params: { vk_id: vkId },
   });
 
@@ -13,7 +13,7 @@ export async function fetchTasks(vkId: string): Promise<TaskTicket[]> {
 }
 
 export async function fetchTaskStaff(vkId: string): Promise<TaskStaff[]> {
-  const response = await axios.get(`${host}/api/task-staff`, {
+  const response = await api.get(`${host}/api/task-staff`, {
     params: { vk_id: vkId },
   });
 
@@ -21,7 +21,7 @@ export async function fetchTaskStaff(vkId: string): Promise<TaskStaff[]> {
 }
 
 export async function createTask(vkId: string, draft: TaskDraft): Promise<TaskTicket> {
-  const response = await axios.post(`${host}/api/task-create`, {
+  const response = await api.post(`${host}/api/task-create`, {
     vk_id: vkId,
     segment: draft.segment,
     title: draft.title,
@@ -35,7 +35,7 @@ export async function createTask(vkId: string, draft: TaskDraft): Promise<TaskTi
 }
 
 export async function editTask(vkId: string, id: number, draft: TaskDraft): Promise<TaskTicket> {
-  const response = await axios.post(`${host}/api/task-edit`, {
+  const response = await api.post(`${host}/api/task-edit`, {
     vk_id: vkId,
     id,
     segment: draft.segment,
@@ -55,7 +55,7 @@ export async function moveTask(
   status: TaskColumn,
   result?: string,
 ): Promise<TaskTicket> {
-  const response = await axios.post(`${host}/api/task-status`, {
+  const response = await api.post(`${host}/api/task-status`, {
     vk_id: vkId,
     id,
     board_status: status,
@@ -66,14 +66,14 @@ export async function moveTask(
 }
 
 export async function deleteTask(vkId: string, id: number): Promise<void> {
-  await axios.post(`${host}/api/task-delete`, {
+  await api.post(`${host}/api/task-delete`, {
     vk_id: vkId,
     id,
   });
 }
 
 export async function updateUserRole(vkId: string, targetVkId: string, status: string): Promise<void> {
-  await axios.post(`${host}/api/user-role`, {
+  await api.post(`${host}/api/user-role`, {
     vk_id: vkId,
     target_vk_id: targetVkId,
     status,

@@ -1,4 +1,4 @@
-import axios from 'axios';
+import { api } from './request';
 
 const host = process.env.REACT_APP_HOST;
 
@@ -61,8 +61,9 @@ export type RecommendationLikeResult = {
 };
 
 export async function fetchPublishedRecommendations(vkId?: string): Promise<PublishedCatalog> {
-  const response = await axios.get(`${host}/api/recommendations`, {
+  const response = await api.get(`${host}/api/recommendations`, {
     params: vkId ? { vk_id: vkId } : undefined,
+    optionalAuth: true,
   });
 
   return response.data;
@@ -72,7 +73,7 @@ export async function likePublishedRecommendation(
   vkId: string,
   recommendationId: number,
 ): Promise<RecommendationLikeResult> {
-  const response = await axios.post(`${host}/api/recommendations/like`, {
+  const response = await api.post(`${host}/api/recommendations/like`, {
     vk_id: vkId,
     recommendation_id: recommendationId,
   });
@@ -81,7 +82,7 @@ export async function likePublishedRecommendation(
 }
 
 export async function fetchCabinetRecommendations(vkId: string): Promise<CabinetRecommendations> {
-  const response = await axios.get(`${host}/api/cabinet-recommendations`, {
+  const response = await api.get(`${host}/api/cabinet-recommendations`, {
     params: { vk_id: vkId },
   });
 
@@ -92,7 +93,7 @@ export async function createCabinetRecommendation(
   vkId: string,
   draft: RecommendationDraft,
 ): Promise<CabinetRecommendations> {
-  const response = await axios.post(`${host}/api/cabinet-recommendations`, {
+  const response = await api.post(`${host}/api/cabinet-recommendations`, {
     vk_id: vkId,
     title: draft.title,
     url: draft.url,

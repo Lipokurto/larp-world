@@ -1,9 +1,9 @@
 import React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
-import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
 
 import { darkTheme, PlayersData } from '../admin/pages/users/users-table';
+import { api } from '../../../api/request';
 import { playersTable } from '../../../api/user';
 import { renderAchivments, TableLoader } from '../components/ui-kit';
 import { getLocationNameById } from '../utils/get-location-name-by-id';
@@ -89,7 +89,7 @@ export function RegionalAllPlayers(): JSX.Element {
   React.useEffect(() => {
     const fetchPlayerInfo = async () => {
       try {
-        const response = await axios.get(playersTable);
+        const response = await api.get(playersTable);
         const playersDataDTO: PlayersData[] = response.data
           .filter((e: any) => e.status !== 'ADMIN')
           .filter((e: any) => e.status !== 'REGIONAL')

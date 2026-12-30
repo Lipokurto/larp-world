@@ -1,8 +1,8 @@
 import React from 'react';
-import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
 import { NavigateFunction, NavLink, useNavigate } from 'react-router-dom';
 
+import { api } from '../../api/request';
 import { cabinetDelete, info } from '../../api/user';
 import { CabinetDelete } from './cabinet-delete';
 import { UserData } from './type';
@@ -35,7 +35,7 @@ export function UserPage(props: Props): JSX.Element {
   const fetchPlayerInfo = async () => {
     try {
       setIsLoading(true);
-      const response = await axios.get(info, {
+      const response = await api.get(info, {
         params: { vk_id: props.vkId },
       });
       const validResponse = {
@@ -72,12 +72,12 @@ export function UserPage(props: Props): JSX.Element {
 
   React.useEffect(() => {
     fetchPlayerInfo();
-  }, [props]);
+  }, [props.vkId]);
 
   React.useEffect(() => {
     const loadDeleteState = async () => {
       try {
-        const response = await axios.get(cabinetDelete, { params: { vk_id: props.vkId } });
+        const response = await api.get(cabinetDelete, { params: { vk_id: props.vkId } });
         setDeletePending(Boolean(response.data?.pending));
       } catch (error) {
         setDeletePending(false);

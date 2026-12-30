@@ -41,8 +41,11 @@ export type VKResponse = {
 
 export type User = {
   accessToken: string,
+  deviceId?: string,
+  expiresAt?: number,
   href: string,
   id: string,
+  refreshToken?: string,
 }
 
 export type Session = {

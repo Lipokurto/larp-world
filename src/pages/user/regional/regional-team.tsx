@@ -1,10 +1,10 @@
 import React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
-import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
 
 import { darkTheme, PlayersData } from '../admin/pages/users/users-table';
 import { renderStatusIcon, renderStatusIconFloat } from '../components/ui-kit/status';
+import { api } from '../../../api/request';
 import { playersTable } from '../../../api/user';
 import { renderAchivments, TableLoader } from '../components/ui-kit';
 import { getLocationNameById } from '../utils/get-location-name-by-id';
@@ -117,7 +117,7 @@ export function RegionalTeam(props: Props): JSX.Element {
   React.useEffect(() => {
     const fetchPlayerInfo = async () => {
       try {
-        const response = await axios.get(playersTable, { params: { location_id: props.locationId } });
+        const response = await api.get(playersTable, { params: { location_id: props.locationId } });
         const playersDataDTO: PlayersData[] = response.data
           .map((p: any) => ({
             id: p.vk_id,

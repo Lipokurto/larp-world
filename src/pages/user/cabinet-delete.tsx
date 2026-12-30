@@ -1,7 +1,7 @@
 import React from 'react';
-import axios from 'axios';
 import toast from 'react-hot-toast';
 
+import { api } from '../../api/request';
 import { cabinetDelete } from '../../api/user';
 
 import s from './cabinet-delete.module.css';
@@ -19,7 +19,7 @@ export function CabinetDelete(props: Props): JSX.Element {
   const submitDelete = async () => {
     try {
       setSaving(true);
-      await axios.post(cabinetDelete, { vk_id: props.vkId });
+      await api.post(cabinetDelete, { vk_id: props.vkId });
       setConfirmOpen(false);
       props.onPending();
     } catch (error) {

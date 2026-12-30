@@ -1,9 +1,9 @@
 import React from 'react';
-import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
 import Tooltip from 'react-tooltip-lite';
 
 import { UserData } from '../../../type';
+import { api } from '../../../../../api/request';
 import {
   achivmentDelete,
   achivmentsEdit,
@@ -109,7 +109,7 @@ export function UserEdit(props: Props): JSX.Element {
 
   const fetchUserInfo = React.useCallback(async (innerUserId: string, keepDraft = false) => {
     try {
-      const response = await axios.get(info, {
+      const response = await api.get(info, {
         params: { vk_id: innerUserId },
       });
       const validResponse: UserData = {
@@ -219,7 +219,7 @@ export function UserEdit(props: Props): JSX.Element {
       setIsSaving(true);
 
       if (playerChanged) {
-        await axios.post(editPlayer, {
+        await api.post(editPlayer, {
           last_name: draft.lastName,
           first_name: draft.firstName,
           mid_name: draft.middleName,
@@ -228,7 +228,7 @@ export function UserEdit(props: Props): JSX.Element {
       }
 
       if (charChanged) {
-        await axios.post(editPlayerChar, {
+        await api.post(editPlayerChar, {
           char_name: draft.charName,
           role: draft.role,
           location_id: draft.locationId,
@@ -237,7 +237,7 @@ export function UserEdit(props: Props): JSX.Element {
       }
 
       if (statusChanged) {
-        await axios.post(editPlayerStatus, {
+        await api.post(editPlayerStatus, {
           player_request: isAdmin ? draft.playerRequest : current.playerRequest,
           payment: isAdmin ? draft.payment : current.payment,
           photo_check: isAdmin ? draft.photoCheck : current.photoCheck,
@@ -270,7 +270,7 @@ export function UserEdit(props: Props): JSX.Element {
     }
 
     try {
-      await axios.post(achivmentsEdit, {
+      await api.post(achivmentsEdit, {
         vk_id: userId,
         achivment_id: achivmentId,
       });
@@ -284,7 +284,7 @@ export function UserEdit(props: Props): JSX.Element {
 
   const handleAchivmentDelete = React.useCallback(async (e: React.MouseEvent<HTMLButtonElement>) => {
     try {
-      await axios.delete(achivmentDelete, {
+      await api.delete(achivmentDelete, {
         data: {
           vk_id: userId,
           achivment_id: e.currentTarget.value,

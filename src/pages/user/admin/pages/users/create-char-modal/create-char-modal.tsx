@@ -1,6 +1,5 @@
 import React from 'react';
 import { RiCloseLine } from 'react-icons/ri';
-import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
 
 import { useAppSelector } from '../../../../../../redux/hooks';
@@ -8,6 +7,7 @@ import { InputForm, SelectForm } from '../../../../components/ui-kit';
 import { NavButton } from '../../../../../../components';
 import { CharData } from '../../../../components/forms/char-form';
 import { charNameValidation } from '../../../../components/forms/form-validation';
+import { api } from '../../../../../../api/request';
 import { editPlayerChar } from '../../../../../../api/user';
 
 import s from './create-char-modal.module.css';
@@ -68,7 +68,7 @@ export function CreateCharModal(props: Props): JSX.Element {
       try {
         // await axios.post(vkRegistryChar, { vk_id: props.vkId });
 
-        await axios.post(editPlayerChar, {
+        await api.post(editPlayerChar, {
           char_name: validateCharData.charName.value,
           role: validateCharData.role.value,
           location_id: validateCharData.locationId.value,

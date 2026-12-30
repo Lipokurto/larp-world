@@ -1,9 +1,9 @@
 import React from 'react';
-import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
 
 import { getIdWithLink } from '../../../utils/get-id-by-link';
 import { getSeparateName } from '../../../utils/get-separate-name';
+import { api } from '../../../../../api/request';
 import { createUser } from '../../../../../api/user';
 import { InputForm, SelectForm } from '../../../components/ui-kit';
 import { useAppSelector } from '../../../../../redux/hooks';
@@ -58,7 +58,7 @@ export function UserCreate(props: Props): JSX.Element {
 
     if (checkRequireInputs) {
       try {
-        await axios.post(createUser, {
+        await api.post(createUser, {
           vk_id: userId,
           vk_link: userData.vkLink,
           last_name: name.lastName,

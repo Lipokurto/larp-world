@@ -1,7 +1,7 @@
-import axios from 'axios';
 import React from 'react';
 import toast, { Toaster } from 'react-hot-toast';
 
+import { api } from '../../../../../api/request';
 import { playersTable } from '../../../../../api/user';
 import { Statistic } from '../../../components/ui-kit';
 
@@ -22,7 +22,7 @@ export function UsersStatistics(props: Props): JSX.Element {
   React.useEffect(() => {
     const fetchPlayers = async () => {
       try {
-        const response = await axios.get(playersTable);
+        const response = await api.get(playersTable);
         const playersDTO: PlayerStatistic[] = response.data
           .filter((player: { status: string }) => player.status !== 'ADMIN')
           .map((player: {

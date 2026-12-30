@@ -327,7 +327,6 @@ export function Main(): JSX.Element {
 
       {isCabinetRequestOpen && user?.accessToken && (
         <CabinetRequestModal
-          accessToken={user.accessToken}
           vkLink={cabinetVkLink}
           onClose={() => setIsCabinetRequestOpen(false)}
           onCreated={() => {

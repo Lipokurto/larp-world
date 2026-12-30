@@ -1,7 +1,7 @@
 import React from 'react';
 import toast, { Toaster } from 'react-hot-toast';
-import axios from 'axios';
 
+import { api } from '../../../../api/request';
 import { editPlayerChar } from '../../../../api/user';
 import { InputForm, SelectForm } from '../ui-kit';
 import { charNameValidation } from './form-validation';
@@ -78,7 +78,7 @@ export function CharForm(props: Props): JSX.Element {
     }
 
     try {
-      await axios.post(editPlayerChar, {
+      await api.post(editPlayerChar, {
         char_name: validateCharData.charName.value,
         role: validateCharData.role.value,
         location_id: validateCharData.locationId.value,

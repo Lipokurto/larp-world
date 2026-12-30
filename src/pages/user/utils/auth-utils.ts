@@ -23,7 +23,7 @@ async function generateCodeChallenge(codeVerifier: string) {
   return base64;
 }
 
-export async function getAuthUrl(clientId: any, redirectUri: string, scope: string) {
+export async function getAuthUrl(clientId: any, redirectUri: string, scope: string, state?: string) {
   const codeVerifier = generateRandomString(128);
   const codeChallenge = await generateCodeChallenge(codeVerifier);
 
@@ -35,6 +35,10 @@ export async function getAuthUrl(clientId: any, redirectUri: string, scope: stri
     code_challenge: codeChallenge,
     code_challenge_method: 'S256',
   });
+
+  if (state) {
+    params.set('state', state);
+  }
 
   localStorage.setItem('code_verifier', codeVerifier);
   const authUrl = `https://id.vk.com/authorize?${params.toString()}`;
@@ -65,8 +69,7 @@ export async function exchangeCodeForToken(code: string, redirectUri: string, de
     const data = await response.json();
 
     if (!response.ok || data.error) {
-      console.error('Ошибка VK:', data);
-      throw new Error(`Не удалось получить access_token: ${JSON.stringify(data)}`);
+      throw new Error(`Не удалось получить access_token: ${data.error || response.status}`);
     }
 
     localStorage.removeItem('code_verifier');

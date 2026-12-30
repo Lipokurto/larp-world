@@ -1,10 +1,10 @@
 import React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
-import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
 import { darkTheme } from '../admin/pages/users/users-table';
 import { CaptainBuildCreateModal } from '../captain/captain-build-create-modal';
 import { getLocationNameById } from '../utils/get-location-name-by-id';
+import { api } from '../../../api/request';
 import { buildingsTable, getBuildingsLimits } from '../../../api/buildings';
 import { BuildingsData } from '../admin/pages/build/builds-table';
 import { Statistic, TableLoader } from '../components/ui-kit';
@@ -92,7 +92,6 @@ export function RegionalBuild(props: Props): JSX.Element {
   const [isLoaded, setIsLoaded] = React.useState<boolean>(false);
   const tableBoxRef = React.useRef<HTMLDivElement>(null);
   const { buildings, allLocations } = useAppSelector((state) => state.appData);
-  const accessToken = useAppSelector((state) => state.user.user?.accessToken || '');
   const [createOpen, setCreateOpen] = React.useState(false);
 
   React.useEffect(() => {
@@ -108,7 +107,7 @@ export function RegionalBuild(props: Props): JSX.Element {
   React.useEffect(() => {
     const fetchBuildingsInfo = async () => {
       try {
-        const response = await axios.get(buildingsTable, { params: { location_id: props.locationId } });
+        const response = await api.get(buildingsTable, { params: { location_id: props.locationId } });
         const buildingsDataDTO: BuildingsData[] = response.data
           .map((p: any) => ({
             rowId: p.id,
@@ -129,7 +128,7 @@ export function RegionalBuild(props: Props): JSX.Element {
 
     const fetchBuildingsLimits = async () => {
       try {
-        const response = await axios.get(getBuildingsLimits, { params: { location_id: props.locationId } });
+        const response = await api.get(getBuildingsLimits, { params: { location_id: props.locationId } });
         const buildingsLimitsDTO: BuildingLimit[] = response.data
           .map((p: any) => ({
             buildingId: p.building_id,
@@ -257,7 +256,6 @@ export function RegionalBuild(props: Props): JSX.Element {
 
       {createOpen && (
         <CaptainBuildCreateModal
-          accessToken={accessToken}
           locationId={props.locationId}
           onClose={() => setCreateOpen(false)}
         />
