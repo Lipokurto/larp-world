@@ -1,5 +1,4 @@
 import React from 'react';
-import axios from 'axios';
 import { NavigateFunction, useLocation, useNavigate } from 'react-router-dom';
 
 import { NavButton } from '../button/nav-button';
@@ -8,6 +7,7 @@ import { useResize } from '../utils/use-resize';
 import { getCurrentPage } from './current-page';
 import { help, player, world } from './lists';
 import { ListItem } from './lists/type';
+import { api } from '../../api/request';
 import { info } from '../../api/user';
 import { useAppSelector } from '../../redux/hooks';
 
@@ -67,7 +67,7 @@ export function Navigation(): JSX.Element {
 
     let cancelled = false;
 
-    axios.get(info, { params: { vk_id: user.id } })
+    api.get(info, { params: { vk_id: user.id }, optionalAuth: true })
       .then((response) => {
         if (cancelled) {
           return;

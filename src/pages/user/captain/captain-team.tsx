@@ -1,9 +1,9 @@
 import React from 'react';
-import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
 import Tooltip from 'react-tooltip-lite';
 
 import { PlayersData } from '../admin/pages/users/users-table';
+import { api } from '../../../api/request';
 import { playersTable } from '../../../api/user';
 import { TableLoader } from '../components/ui-kit';
 import { getLocationNameById } from '../utils/get-location-name-by-id';
@@ -133,7 +133,7 @@ export function CaptainTeam(props: Props): JSX.Element {
   React.useEffect(() => {
     const fetchPlayerInfo = async () => {
       try {
-        const response = await axios.get(playersTable, { params: { location_id: props.locationId } });
+        const response = await api.get(playersTable, { params: { location_id: props.locationId } });
         const playersDataDTO: PlayersData[] = response.data
           .map((p: any) => ({
             id: p.vk_id,

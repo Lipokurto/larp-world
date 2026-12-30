@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 
 import seeAllIcon from '../../../assets/icons/admin/see-all.png';
 
+import { isAuthRequired } from '../../../api/request';
 import { createTask, deleteTask, editTask, fetchTaskStaff, fetchTasks, moveTask } from '../../../api/tasks';
 import { TaskCard } from './task-card';
 import { TaskDeleteModal } from './task-delete-modal';
@@ -135,7 +136,10 @@ export function TaskBoard(props: Props): JSX.Element {
       setCollapsed((value) => ({ ...value, [status]: false }));
     } catch (error) {
       toast.error('Не удалось перенести тикет');
-      await loadBoard();
+
+      if (!isAuthRequired(error)) {
+        await loadBoard();
+      }
     } finally {
       setIsMoving(false);
       setDraggingId(null);

@@ -3,6 +3,7 @@ import axios from 'axios';
 import toast from 'react-hot-toast';
 import { NavLink } from 'react-router-dom';
 
+import { api } from '../../api/request';
 import { cabinetRequestCheck, cabinetRequestCreate } from '../../api/user';
 import {
   CabinetRequestDraft,
@@ -15,7 +16,6 @@ import {
 import s from './cabinet-request-modal.module.css';
 
 type Props = {
-  accessToken: string,
   vkLink: string,
   onClose: () => void,
   onCreated: () => void,
@@ -160,14 +160,13 @@ export function CabinetRequestModal(props: Props): JSX.Element {
       first_name: draft.firstName.trim(),
       middle_name: draft.middleName.trim(),
       consent: true,
-      access_token: props.accessToken,
     };
 
     setIsSubmitting(true);
 
     try {
-      await axios.post(cabinetRequestCheck, payload);
-      await axios.post(cabinetRequestCreate, payload);
+      await api.post(cabinetRequestCheck, payload, { tokenInBody: true });
+      await api.post(cabinetRequestCreate, payload, { tokenInBody: true });
       props.onCreated();
     } catch (error) {
       const parsed = readErrorMessage(error);

@@ -7,6 +7,14 @@ interface AuthState {
   isAuthenticated: boolean,
   loading: boolean,
   error: string | null,
+  loginPromptOpen: boolean,
+}
+
+type RefreshedTokens = {
+  usedRefreshToken: string,
+  accessToken: string,
+  refreshToken?: string,
+  expiresAt?: number,
 }
 
 const initialState: AuthState = {
@@ -14,6 +22,7 @@ const initialState: AuthState = {
   isAuthenticated: false,
   loading: false,
   error: null,
+  loginPromptOpen: false,
 };
 
 const userSlice = createSlice({
@@ -38,9 +47,43 @@ const userSlice = createSlice({
       state.user = null;
       state.isAuthenticated = false;
     },
+    tokensRefreshed: (state, action: PayloadAction<RefreshedTokens>) => {
+      const { usedRefreshToken, ...tokens } = action.payload;
+
+      if (state.user?.refreshToken === usedRefreshToken) {
+        state.user = { ...state.user, ...tokens, refreshPaused: false };
+      }
+    },
+    refreshRejected: (state, action: PayloadAction<string>) => {
+      if (state.user?.refreshToken === action.payload) {
+        state.user.refreshToken = undefined;
+        state.user.refreshPaused = false;
+      }
+    },
+    refreshUnanswered: (state, action: PayloadAction<string>) => {
+      if (state.user?.refreshToken === action.payload) {
+        state.user.refreshPaused = true;
+      }
+    },
+    loginPromptOpened: (state) => {
+      state.loginPromptOpen = true;
+    },
+    loginPromptClosed: (state) => {
+      state.loginPromptOpen = false;
+    },
   },
 });
 
-export const { loginStart, loginSuccess, loginFailure, logout } = userSlice.actions;
+export const {
+  loginStart,
+  loginSuccess,
+  loginFailure,
+  logout,
+  tokensRefreshed,
+  refreshRejected,
+  refreshUnanswered,
+  loginPromptOpened,
+  loginPromptClosed,
+} = userSlice.actions;
 
 export const userReducer = userSlice.reducer;

@@ -2,6 +2,7 @@ import React from 'react';
 import axios from 'axios';
 
 import { Chapter } from '../../../components';
+import { api } from '../../../api/request';
 import { info } from '../../../api/user';
 import {
   roleGrid,
@@ -136,7 +137,7 @@ export function RoleGridPage(): JSX.Element {
           return;
         }
 
-        const infoResponse = await axios.get(info, { params: { vk_id: user.id } });
+        const infoResponse = await api.get(info, { params: { vk_id: user.id }, optionalAuth: true });
         const admin = infoResponse.data.status === 'ADMIN';
 
         if (cancelled) {
@@ -146,7 +147,7 @@ export function RoleGridPage(): JSX.Element {
         setIsAdmin(admin);
 
         if (admin) {
-          const regionalsResponse = await axios.get<RegionalOption[]>(roleGridRegionals, {
+          const regionalsResponse = await api.get<RegionalOption[]>(roleGridRegionals, {
             params: { vk_id: user.id },
           });
           if (!cancelled) {
@@ -182,7 +183,7 @@ export function RoleGridPage(): JSX.Element {
     }
 
     try {
-      await axios.post(roleGridRoleSlots, {
+      await api.post(roleGridRoleSlots, {
         vk_id: user.id,
         id: role.id,
         occupied,
@@ -201,7 +202,7 @@ export function RoleGridPage(): JSX.Element {
     }
 
     try {
-      await axios.post(roleGridBuildingSlots, {
+      await api.post(roleGridBuildingSlots, {
         vk_id: user.id,
         id: building.id,
         occupied,
@@ -220,7 +221,7 @@ export function RoleGridPage(): JSX.Element {
     }
 
     try {
-      await axios.post(roleGridIntendant, {
+      await api.post(roleGridIntendant, {
         vk_id: user.id,
         section_id: section.id,
         intendant_vk_id: intendantVkId || null,
@@ -237,7 +238,7 @@ export function RoleGridPage(): JSX.Element {
     }
 
     try {
-      await axios.delete(roleGridRole, { data: { vk_id: user.id, id: role.id } });
+      await api.delete(roleGridRole, { data: { vk_id: user.id, id: role.id } });
       await refresh();
     } catch (saveError) {
       setError(errorMessage(saveError, 'Не удалось удалить роль'));
@@ -250,7 +251,7 @@ export function RoleGridPage(): JSX.Element {
     }
 
     try {
-      await axios.delete(roleGridBuilding, { data: { vk_id: user.id, id: building.id } });
+      await api.delete(roleGridBuilding, { data: { vk_id: user.id, id: building.id } });
       await refresh();
     } catch (saveError) {
       setError(errorMessage(saveError, 'Не удалось удалить строение'));
@@ -265,7 +266,7 @@ export function RoleGridPage(): JSX.Element {
     const data = new FormData(form);
 
     try {
-      await axios.post(roleGridRole, {
+      await api.post(roleGridRole, {
         vk_id: user.id,
         section_id: section.id,
         name: String(data.get('name') || ''),
@@ -290,7 +291,7 @@ export function RoleGridPage(): JSX.Element {
     const data = new FormData(form);
 
     try {
-      await axios.post(roleGridBuilding, {
+      await api.post(roleGridBuilding, {
         vk_id: user.id,
         section_id: section.id,
         name: String(data.get('name') || ''),

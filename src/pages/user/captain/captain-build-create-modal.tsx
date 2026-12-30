@@ -1,8 +1,8 @@
 import React from 'react';
-import axios from 'axios';
 import toast from 'react-hot-toast';
 import { RiCloseLine } from 'react-icons/ri';
 
+import { api } from '../../../api/request';
 import { captainBuildingRequest } from '../../../api/buildings';
 import { InputForm, SelectForm } from '../components/ui-kit';
 import { useAppSelector } from '../../../redux/hooks';
@@ -12,7 +12,6 @@ import modalStyles from '../admin/pages/users/create-char-modal/create-char-moda
 import s from './captain-build.module.css';
 
 type Props = {
-  accessToken: string,
   locationId: string,
   onClose: () => void,
 };
@@ -54,12 +53,11 @@ export function CaptainBuildCreateModal(props: Props): JSX.Element {
 
     setIsSaving(true);
     try {
-      const response = await axios.post(captainBuildingRequest, {
-        access_token: props.accessToken,
+      const response = await api.post(captainBuildingRequest, {
         vk_link: vkLink,
         name,
         building_id: Number(buildingType),
-      });
+      }, { tokenInBody: true });
       toast.success(response.data?.message || 'Запрос на создание строения отправлен, в ближайшее время новое строение отобразится в личном кабинете');
       props.onClose();
     } catch (error: any) {

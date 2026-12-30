@@ -1,10 +1,10 @@
-import axios from 'axios';
 import React from 'react';
 import toast, { Toaster } from 'react-hot-toast';
 import DataTable, { TableColumn } from 'react-data-table-component';
 
 import { SelectForm, TableLoader } from '../../../components/ui-kit';
 import { getLocationNameById } from '../../../utils/get-location-name-by-id';
+import { api } from '../../../../../api/request';
 import { buildingsTable } from '../../../../../api/buildings';
 import { useAppSelector } from '../../../../../redux/hooks';
 import filterResetIcon from '../../../../../assets/icons/filter-reset.png';
@@ -163,7 +163,7 @@ export function BuildsTable(): JSX.Element {
   const fetchBuildingsInfo = React.useCallback(async () => {
     try {
       setIsLoading(true);
-      const response = await axios.get(buildingsTable);
+      const response = await api.get(buildingsTable);
       const buildingsDataDTO: BuildingsData[] = response.data.map((p: any) => ({
         rowId: p.id,
         id: p.owner_id,

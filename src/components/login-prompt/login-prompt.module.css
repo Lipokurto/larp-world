@@ -1,0 +1,63 @@
+.darkBG {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 61;
+  box-sizing: border-box;
+  width: min(440px, calc(100vw - 24px));
+  padding: 24px 20px 20px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.96);
+  color: #efe2c4;
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 12px;
+  color: #f0ddb0;
+  font-family: 'Oswald', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.text,
+.error {
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+
+.error {
+  color: #f0a0a0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(168, 132, 70, 0.85);
+  background: rgba(8, 6, 5, 0.92);
+  color: #e7d3a4;
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}

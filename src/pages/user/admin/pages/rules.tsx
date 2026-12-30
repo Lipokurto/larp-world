@@ -1,7 +1,7 @@
 import React from 'react';
-import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
 
+import { api } from '../../../../api/request';
 import { addRules } from '../../../../api/materials';
 import { InputForm, SelectForm } from '../../components/ui-kit';
 
@@ -28,7 +28,7 @@ export function Rules(): JSX.Element {
 
   const handleSubmit = React.useCallback(async () => {
     try {
-      await axios.post(addRules, {
+      await api.post(addRules, {
         type: rules.type,
         link: rules.link,
         version: rules.version,

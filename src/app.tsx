@@ -31,11 +31,12 @@ import { UserPage } from './pages/user/user-page';
 import { useAppSelector } from './redux/hooks';
 import { UserEmptyPage } from './pages/user/user-empty-page';
 import { AuthCallback } from './pages/main/AuthCallback';
+import { LoginPrompt } from './components/login-prompt/login-prompt';
 
 import s from './app.module.css';
 
 function AppContent(): JSX.Element {
-  const { user } = useAppSelector((state) => state.user);
+  const userId = useAppSelector((state) => state.user.user?.id);
   const location = useLocation();
   const isMain = location.pathname === '/';
 
@@ -83,8 +84,9 @@ function AppContent(): JSX.Element {
         <Route path='/about' element={<About />} />
         <Route path='/more' element={<More />} />
         <Route path='/vk-policy' element={<Conf />} />
-        <Route path='/user' element={user?.id ? <UserPage vkId={user?.id}/> : <UserEmptyPage />} />
+        <Route path='/user' element={userId ? <UserPage vkId={userId}/> : <UserEmptyPage />} />
       </Routes>
+      <LoginPrompt />
     </div>
   );
 }

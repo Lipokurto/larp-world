@@ -1,5 +1,5 @@
 import { testResponse } from '../../main/test';
-import axios from 'axios';
+import { api } from '../../../api/request';
 
 function extractUsernameFromVkLink(link: string): string {
   const match = link.match(/https:\/\/vk\.com\/([a-zA-Z0-9_.]+)/);
@@ -19,7 +19,7 @@ export function getIdWithLink(link: string, isCreateDev?: boolean): Promise<stri
             reject('Некорректная ссылка');
             return;
           }
-          const response = await axios.post(`${process.env.REACT_APP_HOST}/resolveScreenName`, { screen_name });
+          const response = await api.post(`${process.env.REACT_APP_HOST}/resolveScreenName`, { screen_name });
 
           if (response.data.response.object_id) {
             resolve(response.data.response.object_id.toString());

@@ -1,7 +1,7 @@
 import React from 'react';
-import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
 import { getLocationNameById } from '../utils/get-location-name-by-id';
+import { api } from '../../../api/request';
 import { buildingsTable, getBuildingsLimits } from '../../../api/buildings';
 import { BuildingsData } from '../admin/pages/build/builds-table';
 import { Statistic, TableLoader } from '../components/ui-kit';
@@ -81,13 +81,12 @@ export function CaptainBuild(props: Props): JSX.Element {
   const [searchQuery, setSearchQuery] = React.useState<string>('');
   const [isLoaded, setIsLoaded] = React.useState<boolean>(false);
   const { buildings } = useAppSelector((state) => state.appData);
-  const accessToken = useAppSelector((state) => state.user.user?.accessToken || '');
   const [createOpen, setCreateOpen] = React.useState(false);
 
   React.useEffect(() => {
     const fetchBuildingsInfo = async () => {
       try {
-        const response = await axios.get(buildingsTable, { params: { location_id: props.locationId } });
+        const response = await api.get(buildingsTable, { params: { location_id: props.locationId } });
         const buildingsDataDTO: BuildingsData[] = response.data
           .map((p: any) => ({
             rowId: p.id,
@@ -107,7 +106,7 @@ export function CaptainBuild(props: Props): JSX.Element {
 
     const fetchBuildingsLimits = async () => {
       try {
-        const response = await axios.get(getBuildingsLimits, { params: { location_id: props.locationId } });
+        const response = await api.get(getBuildingsLimits, { params: { location_id: props.locationId } });
         const buildingsLimitsDTO: BuildingLimit[] = response.data
           .map((p: any) => ({
             buildingId: p.building_id,
@@ -195,7 +194,6 @@ export function CaptainBuild(props: Props): JSX.Element {
 
       {createOpen && (
         <CaptainBuildCreateModal
-          accessToken={accessToken}
           locationId={props.locationId}
           onClose={() => setCreateOpen(false)}
         />

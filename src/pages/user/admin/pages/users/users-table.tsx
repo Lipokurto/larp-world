@@ -1,10 +1,10 @@
-import axios from 'axios';
 import React from 'react';
 import toast, { Toaster } from 'react-hot-toast';
 import DataTable, { TableColumn } from 'react-data-table-component';
 import { BsFillPersonPlusFill } from 'react-icons/bs';
 import { HiOutlineChartBar } from 'react-icons/hi';
 
+import { api } from '../../../../../api/request';
 import { playersTable } from '../../../../../api/user';
 import { renderStatusIcon, renderStatusIconFloat } from '../../../components/ui-kit/status';
 import { renderAchivments, SelectForm, TableLoader } from '../../../components/ui-kit';
@@ -176,7 +176,7 @@ export function UsersTable(props: TableProps): JSX.Element {
   const fetchPlayerInfo = React.useCallback(async () => {
     try {
       setIsLoading(true);
-      const response = await axios.get(playersTable);
+      const response = await api.get(playersTable);
       const playersDataDTO: PlayersData[] = response.data
         .filter((e: any) => e.status !== 'ADMIN')
         .map((p: any) => ({

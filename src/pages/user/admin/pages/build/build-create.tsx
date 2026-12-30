@@ -1,10 +1,10 @@
 import React from 'react';
-import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
 
 import { getIdWithLink } from '../../../utils/get-id-by-link';
 import { InputForm, SelectForm } from '../../../components/ui-kit';
 import { BuildingsData } from './builds-table';
+import { api } from '../../../../../api/request';
 import { createBuilding } from '../../../../../api/buildings';
 import { useAppSelector } from '../../../../../redux/hooks';
 
@@ -38,7 +38,7 @@ export function BuildCreate(props: Props): JSX.Element {
 
       setIsLoading(true);
       try {
-        await axios.post(createBuilding, {
+        await api.post(createBuilding, {
           owner_id: userId,
           name: buildingData.name,
           building_id: buildings.find(p => p.id.toString() === buildingData.type)?.id,
