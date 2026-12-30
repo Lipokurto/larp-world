@@ -37,6 +37,16 @@
   color: #f3e2b8;
 }
 
+.tab.active,
+.tab.active:hover {
+  background:
+    linear-gradient(#d4b06a, #d4b06a) left top / 10px 10px no-repeat,
+    linear-gradient(#d4b06a, #d4b06a) right top / 10px 10px no-repeat,
+    linear-gradient(#d4b06a, #d4b06a) left bottom / 10px 10px no-repeat,
+    linear-gradient(#d4b06a, #d4b06a) right bottom / 10px 10px no-repeat,
+    rgba(24, 16, 10, 0.95);
+}
+
 .icon {
   width: 20px;
   height: 20px;
