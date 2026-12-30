@@ -5,12 +5,14 @@ import { useCabinetBoard } from '../cabinet-board-context';
 import { fetchModerateCounts } from '../../../api/moderate';
 import { ModerationBoard } from '../moderation/moderation-board';
 import { ModerateCounts } from '../moderation/types';
+import { AdminRecommendationForm } from './pages/admin-recommendation-form';
 import playersIcon from '../../../assets/icons/admin/players.svg';
 import buildingsIcon from '../../../assets/icons/admin/buildings.png';
 import rulesIcon from '../../../assets/icons/admin/rules.png';
 import videosIcon from '../../../assets/icons/admin/videos.png';
 import tasksIcon from '../../../assets/icons/admin/tasks.svg';
 import moderationIcon from '../../../assets/icons/admin/moderation.svg';
+import heartOutlineIcon from '../../../assets/icons/items/heart-outline.svg';
 
 import s from './admin-selector.module.css';
 
@@ -56,6 +58,7 @@ export function AdminSelector(props: Props): JSX.Element {
   const boardNav = useCabinetBoard();
   const boardOpen = Boolean(boardNav?.boardOpen);
   const [moderationOpen, setModerationOpen] = React.useState<boolean>(false);
+  const [recommendationOpen, setRecommendationOpen] = React.useState<boolean>(false);
   const [counts, setCounts] = React.useState<ModerateCounts>({ user: 0, quest: 0, foto: 0, recommendation: 0 });
 
   const loadCounts = React.useCallback(async () => {
@@ -78,6 +81,7 @@ export function AdminSelector(props: Props): JSX.Element {
   const openPlayers = React.useCallback(() => {
     boardNav?.closeBoard();
     setModerationOpen(false);
+    setRecommendationOpen(false);
     setPage('users');
     setUsersReset((value) => value + 1);
     setEditingUserId(undefined);
@@ -90,6 +94,7 @@ export function AdminSelector(props: Props): JSX.Element {
   const openAdminPage = React.useCallback((nextPage: string) => {
     boardNav?.closeBoard();
     setModerationOpen(false);
+    setRecommendationOpen(false);
     setPage(nextPage);
   }, [boardNav]);
 
@@ -144,6 +149,16 @@ export function AdminSelector(props: Props): JSX.Element {
             <AdminTab label='Строения' icon={buildingsIcon} active={!boardOpen && !moderationOpen && page === 'build'} onClick={() => openAdminPage('build')} />
             <AdminTab label='Правила' icon={rulesIcon} active={!boardOpen && !moderationOpen && page === 'rules'} onClick={() => openAdminPage('rules')} />
             <AdminTab label='Видео' icon={videosIcon} active={!boardOpen && !moderationOpen && page === 'videos'} onClick={() => openAdminPage('videos')} />
+            <AdminTab
+              label='Добавить рекомендацию'
+              icon={heartOutlineIcon}
+              active={recommendationOpen}
+              onClick={() => {
+                boardNav?.closeBoard();
+                setModerationOpen(false);
+                setRecommendationOpen(true);
+              }}
+            />
           </>
         )}
         {boardNav && (
@@ -153,6 +168,7 @@ export function AdminSelector(props: Props): JSX.Element {
             active={boardOpen && !moderationOpen}
             onClick={() => {
               setModerationOpen(false);
+              setRecommendationOpen(false);
               boardNav.openBoard();
             }}
           />
@@ -164,6 +180,7 @@ export function AdminSelector(props: Props): JSX.Element {
             aria-label='Модерация'
             onClick={() => {
               boardNav?.closeBoard();
+              setRecommendationOpen(false);
               setModerationOpen(true);
               loadCounts();
             }}
@@ -187,6 +204,14 @@ export function AdminSelector(props: Props): JSX.Element {
       </div>
 
       {renderPage}
+
+      {recommendationOpen && props.status === 'ADMIN' && (
+        <AdminRecommendationForm
+          vkId={props.vkId}
+          onClose={() => setRecommendationOpen(false)}
+          onCreated={() => setRecommendationOpen(false)}
+        />
+      )}
 
     </div>
   )

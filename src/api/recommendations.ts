@@ -21,6 +21,10 @@ export type CabinetRecommendations = {
   likes_spent: number,
   can_create: boolean,
   requests: RecommendationRequest[],
+  monthly_limit?: number | null,
+  monthly_used?: number | null,
+  monthly_remaining?: number | null,
+  limit_resets_at?: string | null,
 };
 
 export type RecommendationDraft = {
@@ -89,6 +93,22 @@ export async function createCabinetRecommendation(
   draft: RecommendationDraft,
 ): Promise<CabinetRecommendations> {
   const response = await axios.post(`${host}/api/cabinet-recommendations`, {
+    vk_id: vkId,
+    title: draft.title,
+    url: draft.url,
+    category: draft.category,
+    city: draft.city,
+    comment: draft.comment,
+  });
+
+  return response.data;
+}
+
+export async function createAdminRecommendation(
+  vkId: string,
+  draft: RecommendationDraft,
+): Promise<PublishedRecommendation> {
+  const response = await axios.post(`${host}/api/admin/recommendations`, {
     vk_id: vkId,
     title: draft.title,
     url: draft.url,
