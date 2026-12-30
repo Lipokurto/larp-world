@@ -19,6 +19,7 @@ export type CabinetRecommendations = {
   likes_available: number,
   likes_earned: number,
   likes_spent: number,
+  can_create: boolean,
   requests: RecommendationRequest[],
 };
 
@@ -38,11 +39,39 @@ export type PublishedRecommendation = {
   city: string,
   comment: string,
   likesCount: number,
+  likedByMe: boolean,
   createdAt: string,
 };
 
-export async function fetchPublishedRecommendations(): Promise<PublishedRecommendation[]> {
-  const response = await axios.get(`${host}/api/recommendations`);
+export type PublishedCatalog = {
+  items: PublishedRecommendation[],
+  can_vote: boolean,
+  likes_available: number,
+};
+
+export type RecommendationLikeResult = {
+  id: number,
+  likesCount: number,
+  likedByMe: boolean,
+  likes_available: number,
+};
+
+export async function fetchPublishedRecommendations(vkId?: string): Promise<PublishedCatalog> {
+  const response = await axios.get(`${host}/api/recommendations`, {
+    params: vkId ? { vk_id: vkId } : undefined,
+  });
+
+  return response.data;
+}
+
+export async function likePublishedRecommendation(
+  vkId: string,
+  recommendationId: number,
+): Promise<RecommendationLikeResult> {
+  const response = await axios.post(`${host}/api/recommendations/like`, {
+    vk_id: vkId,
+    recommendation_id: recommendationId,
+  });
 
   return response.data;
 }

@@ -1,14 +1,19 @@
 import React from 'react';
+import axios from 'axios';
+import toast, { Toaster } from 'react-hot-toast';
 
 import { Chapter } from '../../../components';
 import {
   fetchPublishedRecommendations,
+  likePublishedRecommendation,
   PublishedRecommendation,
 } from '../../../api/recommendations';
 import {
   RECOMMENDATION_CATEGORIES,
   recommendationCategoryLabel,
 } from '../../user/recommendations/categories';
+import { useAppSelector } from '../../../redux/hooks';
+import heartOutlineIcon from '../../../assets/icons/items/heart-outline.svg';
 
 import s from './recommendations.module.css';
 
@@ -56,22 +61,54 @@ function sortArrow(sortDir: SortDir): string {
   return sortDir === 'desc' ? '↓' : '↑';
 }
 
+function peopleLabel(count: number): string {
+  const value = Math.abs(count) % 100;
+  const last = value % 10;
+
+  if (value > 10 && value < 20) {
+    return 'людям';
+  }
+
+  if (last === 1) {
+    return 'человеку';
+  }
+
+  return 'людям';
+}
+
+function requestErrorMessage(error: unknown): string {
+  if (axios.isAxiosError(error) && typeof error.response?.data?.message === 'string') {
+    return error.response.data.message;
+  }
+
+  return 'Не удалось отдать лайк';
+}
+
 export function RecommendationsPage(): JSX.Element {
+  const { user } = useAppSelector((state) => state.user);
+  const vkId = user?.id || '';
   const [items, setItems] = React.useState<PublishedRecommendation[]>([]);
+  const [canVote, setCanVote] = React.useState(false);
+  const [likesAvailable, setLikesAvailable] = React.useState(0);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState('');
   const [query, setQuery] = React.useState('');
   const [category, setCategory] = React.useState('');
   const [sortKey, setSortKey] = React.useState<SortKey>('date');
   const [sortDir, setSortDir] = React.useState<SortDir>('desc');
+  const [pendingId, setPendingId] = React.useState<number | null>(null);
+  const [saving, setSaving] = React.useState(false);
 
   React.useEffect(() => {
     let cancelled = false;
 
-    fetchPublishedRecommendations()
-      .then((rows) => {
+    setLoading(true);
+    fetchPublishedRecommendations(vkId || undefined)
+      .then((catalog) => {
         if (!cancelled) {
-          setItems(Array.isArray(rows) ? rows : []);
+          setItems(Array.isArray(catalog.items) ? catalog.items : []);
+          setCanVote(Boolean(catalog.can_vote));
+          setLikesAvailable(Number(catalog.likes_available) || 0);
           setError('');
         }
       })
@@ -89,7 +126,7 @@ export function RecommendationsPage(): JSX.Element {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [vkId]);
 
   const visible = React.useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -113,8 +150,38 @@ export function RecommendationsPage(): JSX.Element {
     setSortDir('desc');
   }, [sortKey]);
 
+  const closeConfirm = React.useCallback(() => {
+    if (!saving) {
+      setPendingId(null);
+    }
+  }, [saving]);
+
+  const confirmLike = React.useCallback(async () => {
+    if (!vkId || pendingId === null || saving) {
+      return;
+    }
+
+    setSaving(true);
+
+    try {
+      const result = await likePublishedRecommendation(vkId, pendingId);
+      setItems((current) => current.map((item) => (
+        item.id === result.id
+          ? { ...item, likesCount: result.likesCount, likedByMe: true }
+          : item
+      )));
+      setLikesAvailable(Number(result.likes_available) || 0);
+      setPendingId(null);
+    } catch (likeError) {
+      toast.error(requestErrorMessage(likeError));
+    } finally {
+      setSaving(false);
+    }
+  }, [vkId, pendingId, saving]);
+
   return (
     <div className={s.page}>
+      <Toaster position='bottom-left' reverseOrder={false} />
       <Chapter chapter='Рекомендации' />
 
       <div className={s.filters}>
@@ -184,65 +251,103 @@ export function RecommendationsPage(): JSX.Element {
       )}
 
       {!loading && !error && visible.length > 0 && (
-        <div className={s.tableWrap}>
-          <table className={s.table}>
-            <thead>
-              <tr>
-                <th>Лайки</th>
-                <th>Название</th>
-                <th>Категория</th>
-                <th>Город</th>
-                <th>Ссылка</th>
-                <th>Комментарий</th>
-              </tr>
-            </thead>
-            <tbody>
-              {visible.map((item) => (
-                <tr key={item.id}>
-                  <td className={s.likes}>{item.likesCount}</td>
-                  <td className={s.title}>{item.title}</td>
-                  <td>{recommendationCategoryLabel(item.category)}</td>
-                  <td>{item.city || '—'}</td>
-                  <td>
-                    {isSafeUrl(item.url) ? (
-                      <a
-                        className={s.linkButton}
-                        href={item.url}
-                        target='_blank'
-                        rel='noreferrer'
-                      >
-                        Перейти по ссылке
-                      </a>
-                    ) : (
-                      '—'
-                    )}
-                  </td>
-                  <td className={s.commentCell}>
-                    {item.comment ? (
-                      <span className={s.commentWrap}>
-                        <span className={s.comment}>{item.comment}</span>
-                        <span className={s.commentTip}>{item.comment}</span>
+        <div className={s.cards}>
+          {visible.map((item) => {
+            const liked = Boolean(item.likedByMe);
+            const showLikeButton = canVote && likesAvailable > 0 && !liked;
+
+            return (
+              <article key={item.id} className={s.card}>
+                <div className={s.cardHead}>
+                  <div className={s.cardMain}>
+                    <h2 className={s.cardTitle}>{item.title}</h2>
+                    <div className={s.meta}>
+                      <span>
+                        <span className={s.metaLabel}>Категория</span>
+                        {recommendationCategoryLabel(item.category)}
                       </span>
-                    ) : (
-                      '—'
+                      <span>
+                        <span className={s.metaLabel}>Город</span>
+                        {item.city || '—'}
+                      </span>
+                    </div>
+                  </div>
+                  <div className={s.vote}>
+                    <div className={s.liked}>
+                      Понравилось {item.likesCount} {peopleLabel(item.likesCount)}
+                    </div>
+                    {liked && (
+                      <div className={s.thanks}>
+                        <span
+                          className={s.thanksIcon}
+                          style={{
+                            WebkitMaskImage: `url(${heartOutlineIcon})`,
+                            maskImage: `url(${heartOutlineIcon})`,
+                          }}
+                        />
+                        Спасибо за ваш голос
+                      </div>
                     )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                    {showLikeButton && (
+                      <button
+                        type='button'
+                        className={s.likeButton}
+                        onClick={() => setPendingId(item.id)}
+                      >
+                        Отдать 1 лайк
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {item.comment ? (
+                  <p className={s.comment}>{item.comment}</p>
+                ) : null}
+
+                {isSafeUrl(item.url) ? (
+                  <a
+                    className={s.linkButton}
+                    href={item.url}
+                    target='_blank'
+                    rel='noreferrer'
+                  >
+                    Перейти по ссылке
+                  </a>
+                ) : null}
+              </article>
+            );
+          })}
         </div>
       )}
 
       <div className={s.note}>
-        <p>В каталоге рекомендаций перечислены только рекомендации, добавленные другими игроками.</p>
+        <p>В каталоге перечислены опубликованные рекомендации игроков, включая свои.</p>
         <p>Администрация сайта не несёт ответственности за качество предлагаемых товаров.</p>
-        <p>Лайки могут ставить только другие такие же игроки, лайки не отзываются.</p>
+        <p>Лайк можно отдать один раз, в том числе своей рекомендации. Отозвать лайк нельзя.</p>
         <p>
           Если вы нашли нерабочую ссылку или рекомендация больше не актуальна, так как услуги больше не предоставляются, сообщите об этом в сообщениях{' '}
           <a href='https://vk.com/larpdarkage' target='_blank' rel='noreferrer'>группы ВК</a>.
         </p>
       </div>
+
+      {pendingId !== null && (
+        <>
+          <div className={s.darkBG} onClick={closeConfirm} />
+          <div className={s.modal} role='dialog' aria-modal='true' aria-labelledby='recommendation-like-title'>
+            <p className={s.modalTitle} id='recommendation-like-title'>
+              Вы уверены что хотите отдать свой лайк этой рекомендации? (отозвать лайк будет невозможно)
+            </p>
+            <div className={s.modalActions}>
+              <button type='button' className={s.likeButton} onClick={confirmLike} disabled={saving}>
+                Да
+              </button>
+              <button type='button' className={s.likeButton} onClick={closeConfirm} disabled={saving}>
+                Отмена
+              </button>
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }
