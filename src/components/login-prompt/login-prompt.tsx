@@ -2,7 +2,7 @@ import React from 'react';
 
 import { closeLoginPrompt } from '../../auth/login-prompt-state';
 import { listenLoginWindow, openLoginWindow } from '../../auth/login-window';
-import { currentUser } from '../../auth/tokens';
+import { currentUser, refreshTokens } from '../../auth/tokens';
 import { confirmDevAuth } from '../../pages/main/dev-user';
 import { User } from '../../pages/main/type';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
@@ -12,9 +12,11 @@ import s from './login-prompt.module.css';
 
 function LoginPromptDialog(): JSX.Element {
   const dispatch = useAppDispatch();
+  const refreshPaused = useAppSelector((state) => Boolean(state.user.user?.refreshPaused));
+  const [refreshing, setRefreshing] = React.useState(false);
   const [waiting, setWaiting] = React.useState(false);
   const [error, setError] = React.useState('');
-  const loginButtonRef = React.useRef<HTMLButtonElement>(null);
+  const firstButtonRef = React.useRef<HTMLButtonElement>(null);
   const windowStateRef = React.useRef('');
 
   const finish = React.useCallback((signedIn?: User) => {
@@ -37,7 +39,7 @@ function LoginPromptDialog(): JSX.Element {
   }, [dispatch]);
 
   React.useEffect(() => {
-    loginButtonRef.current?.focus();
+    firstButtonRef.current?.focus();
 
     // Another tab can show its own prompt. Sharing one login would make both tabs spend the same refresh token.
     return listenLoginWindow((state, signedIn) => {
@@ -64,21 +66,53 @@ function LoginPromptDialog(): JSX.Element {
     }
   };
 
+  const handleRetry = async () => {
+    setError('');
+    setRefreshing(true);
+    const outcome = await refreshTokens(true);
+
+    if (outcome === 'refreshed') {
+      closeLoginPrompt(true);
+      return;
+    }
+
+    setRefreshing(false);
+
+    if (outcome === 'unavailable') {
+      setError('ВК пока не отвечает. Попробуйте чуть позже.');
+    }
+  };
+
   return (
     <>
       <div className={s.darkBG} />
       <div className={s.modal} role='dialog' aria-modal='true' aria-labelledby='login-prompt-title'>
-        <h2 className={s.title} id='login-prompt-title'>Войдите через ВК ещё раз</h2>
+        <h2 className={s.title} id='login-prompt-title'>
+          {refreshPaused ? 'ВК не отвечает' : 'Войдите через ВК ещё раз'}
+        </h2>
         <p className={s.text}>
-          Срок входа истёк. Введённый текст останется на месте, а действие продолжится после входа.
+          {refreshPaused
+            ? 'Не удалось продлить вход. Вы остаётесь в кабинете, введённый текст никуда не денется. Повторите попытку или войдите ещё раз.'
+            : 'Срок входа истёк. Введённый текст останется на месте, а действие продолжится после входа.'}
         </p>
         {waiting && <p className={s.text} role='status'>Завершите вход в открывшемся окне ВК.</p>}
         {error && <p className={s.error} role='alert'>{error}</p>}
         <div className={s.actions}>
-          <button ref={loginButtonRef} type='button' className={s.button} onClick={handleLogin}>
+          {refreshPaused && (
+            <button ref={firstButtonRef} type='button' className={s.button} onClick={handleRetry} disabled={refreshing}>
+              Повторить
+            </button>
+          )}
+          <button
+            ref={refreshPaused ? undefined : firstButtonRef}
+            type='button'
+            className={s.button}
+            onClick={handleLogin}
+            disabled={refreshing}
+          >
             Войти через ВК
           </button>
-          <button type='button' className={s.button} onClick={() => closeLoginPrompt(false)}>
+          <button type='button' className={s.button} onClick={() => closeLoginPrompt(false)} disabled={refreshing}>
             Не сейчас
           </button>
         </div>

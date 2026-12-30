@@ -65,11 +65,7 @@ async function send<T>(
   }
 
   if (currentUser()?.accessToken === token) {
-    const outcome = await refreshTokens();
-
-    if (outcome.kind === 'unavailable' && !options.optionalAuth) {
-      throw outcome.error;
-    }
+    await refreshTokens();
   }
 
   // The request was made for one person, so it must not be repeated after a logout or under another account.

@@ -51,12 +51,18 @@ const userSlice = createSlice({
       const { usedRefreshToken, ...tokens } = action.payload;
 
       if (state.user?.refreshToken === usedRefreshToken) {
-        state.user = { ...state.user, ...tokens };
+        state.user = { ...state.user, ...tokens, refreshPaused: false };
       }
     },
     refreshRejected: (state, action: PayloadAction<string>) => {
       if (state.user?.refreshToken === action.payload) {
         state.user.refreshToken = undefined;
+        state.user.refreshPaused = false;
+      }
+    },
+    refreshUnanswered: (state, action: PayloadAction<string>) => {
+      if (state.user?.refreshToken === action.payload) {
+        state.user.refreshPaused = true;
       }
     },
     loginPromptOpened: (state) => {
@@ -75,6 +81,7 @@ export const {
   logout,
   tokensRefreshed,
   refreshRejected,
+  refreshUnanswered,
   loginPromptOpened,
   loginPromptClosed,
 } = userSlice.actions;

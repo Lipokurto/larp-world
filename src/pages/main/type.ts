@@ -46,6 +46,8 @@ export type User = {
   href: string,
   id: string,
   refreshToken?: string,
+  // VK did not answer the last refresh, so the token may already be spent. Only the user may send it again.
+  refreshPaused?: boolean,
 }
 
 export type Session = {
