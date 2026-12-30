@@ -3,7 +3,14 @@ import toast from 'react-hot-toast';
 
 import { approveModerateTicket, rejectModerateTicket } from '../../../api/moderate';
 import { recommendationCategoryLabel } from '../recommendations/categories';
-import { canApprove, isClosedStatus, ModerateTicket, personName } from './types';
+import {
+  canApprove,
+  isClosedStatus,
+  ModerateTicket,
+  moderateCardTitle,
+  moderateTicketDescription,
+  personName,
+} from './types';
 
 import s from './moderation.module.css';
 
@@ -56,6 +63,17 @@ function modalText(ticket: ModerateTicket): string {
       `Город: ${ticket.recommendationCity || '—'}`,
       `Комментарий: ${ticket.recommendationComment || '—'}`,
     ].join('\n');
+  }
+
+  if (ticket.type === 'NEW_BUG') {
+    const description = moderateTicketDescription(ticket);
+
+    return [
+      moderateCardTitle(ticket),
+      requestName,
+      ticket.vkLink,
+      description,
+    ].filter(Boolean).join('\n');
   }
 
   return 'В разработке';

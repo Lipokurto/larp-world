@@ -12,6 +12,7 @@ import {
   ModerateTicket,
   isClosedStatus,
   moderateBoard,
+  moderateCardTitle,
   moderateColumn,
   moderateTone,
 } from './types';
@@ -150,7 +151,7 @@ export function ModerationBoard(props: Props): JSX.Element {
                     }}
                   >
                     <span className={`${s.dot} ${dotClass(ticket.type)}`} />
-                    <h3 className={s.cardTitle}>{ticket.title}</h3>
+                    <h3 className={s.cardTitle}>{moderateCardTitle(ticket)}</h3>
                     <button
                       type='button'
                       className={s.detailsButton}

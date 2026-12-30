@@ -38,6 +38,16 @@
   background: rgba(24, 16, 10, 0.95);
 }
 
+.boardTab.boardTabActive,
+.boardTab.boardTabActive:hover {
+  background:
+    linear-gradient(135deg, #d4b06a 50%, transparent 50%) left top / 12px 12px no-repeat,
+    linear-gradient(225deg, #d4b06a 50%, transparent 50%) right top / 12px 12px no-repeat,
+    linear-gradient(45deg, #d4b06a 50%, transparent 50%) left bottom / 12px 12px no-repeat,
+    linear-gradient(315deg, #d4b06a 50%, transparent 50%) right bottom / 12px 12px no-repeat,
+    rgba(24, 16, 10, 0.95);
+}
+
 .columns {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

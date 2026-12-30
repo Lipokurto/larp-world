@@ -9,7 +9,8 @@ export type ModerateType =
   | 'NEW_CHAR'
   | 'CHANGE_CHAR'
   | 'NEW_BUILD'
-  | 'NEW_RECOMMEND';
+  | 'NEW_RECOMMEND'
+  | 'NEW_BUG';
 
 export type ModerateBoard = 'USERS' | 'FOTO' | 'QUEST' | 'RECOMMENDATIONS';
 
@@ -44,6 +45,8 @@ export type ModerateTicket = {
   recommendationCategory: string,
   recommendationCity: string,
   recommendationComment: string,
+  description?: string,
+  comment?: string,
 };
 
 export type ModerateCounts = {
@@ -100,6 +103,21 @@ export function moderateTone(type: string): 'user' | 'foto' | 'quest' | 'recomme
 
 export function personName(lastName: string, firstName: string, middleName: string): string {
   return [lastName, firstName, middleName].filter(Boolean).join(' ') || '—';
+}
+
+export function moderateCardTitle(ticket: ModerateTicket): string {
+  if (ticket.type === 'NEW_BUG' && (!ticket.title || ticket.title === 'NEW_BUG')) {
+    return 'Ошибка данных';
+  }
+
+  return ticket.title;
+}
+
+export function moderateTicketDescription(ticket: ModerateTicket): string {
+  return [ticket.description, ticket.comment]
+    .map((value) => (typeof value === 'string' ? value.trim() : ''))
+    .filter(Boolean)
+    .join('\n');
 }
 
 export function canApprove(type: string): boolean {

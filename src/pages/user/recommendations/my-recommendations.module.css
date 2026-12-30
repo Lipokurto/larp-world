@@ -65,6 +65,21 @@
   font-size: 16px;
 }
 
+.limitWarning {
+  margin-top: 12px;
+  color: #f3e2b8;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.limitWarning p {
+  margin: 0;
+}
+
+.limitWarning p + p {
+  margin-top: 6px;
+}
+
 .actions {
   margin-top: 16px;
 }
