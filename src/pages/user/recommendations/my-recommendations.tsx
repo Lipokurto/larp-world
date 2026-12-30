@@ -208,16 +208,17 @@ export function MyRecommendations(props: Props): JSX.Element {
     );
   }
 
-  const canCreate = data.likes_available > 0;
+  const canCreate = Boolean(data.can_create);
 
   return (
     <div className={s.page}>
       <section className={s.card}>
         <h2 className={s.title}>Мои рекомендации</h2>
         <ul className={s.rules}>
+          <li>Создать рекомендацию могут игроки, у которых был хотя бы один персонаж с оплаченным орг. взносом.</li>
           <li>Лайк получают игроки, у которых хотя бы в одном сезоне оплачен орг. взнос.</li>
           <li>Ещё по одному лайку даёт каждое достижение, кроме бана и страйка.</li>
-          <li>Один лайк тратится на создание заявки. Отозвать лайк нельзя.</li>
+          <li>Создание заявки лайки не тратит.</li>
           <li>Заявка появляется здесь со статусом «Обрабатывается» и ждёт проверки.</li>
           <li>Лайки за предоставленные рекомендации нельзя отозвать.</li>
           <li>
@@ -232,7 +233,7 @@ export function MyRecommendations(props: Props): JSX.Element {
         </div>
         {!canCreate && (
           <div className={s.hint}>
-            Чтобы предложить рекомендацию, нужен хотя бы один свободный лайк.
+            Создать рекомендацию могут игроки, у которых был хотя бы один персонаж с оплаченным орг. взносом.
           </div>
         )}
         <div className={s.actions}>
@@ -359,7 +360,7 @@ export function MyRecommendations(props: Props): JSX.Element {
             </label>
             <div className={s.modalActions}>
               <button type='button' className={s.button} onClick={submit} disabled={saving}>
-                Создать (потратить лайк)
+                Создать
               </button>
               <button type='button' className={s.button} onClick={closeModal} disabled={saving}>
                 Отмена

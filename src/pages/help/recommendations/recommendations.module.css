@@ -74,7 +74,8 @@
 }
 
 .sort,
-.linkButton {
+.linkButton,
+.likeButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -90,10 +91,16 @@
 }
 
 .sort:hover,
-.linkButton:hover {
+.linkButton:hover,
+.likeButton:hover {
   background: rgba(24, 16, 10, 0.95);
   border-color: #d4b06a;
   color: #f3e2b8;
+}
+
+.likeButton:disabled {
+  cursor: default;
+  opacity: 0.55;
 }
 
 .sortActive {
@@ -109,47 +116,114 @@
   font-size: 18px;
 }
 
-.tableWrap {
-  width: 100%;
-  overflow: visible;
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
   border: 1px solid rgba(168, 132, 70, 0.85);
   background: rgba(8, 6, 5, 0.92);
 }
 
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 860px;
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.table th,
-.table td {
-  padding: 10px 12px;
-  border-bottom: 1px solid rgba(168, 132, 70, 0.28);
-  text-align: left;
-  vertical-align: middle;
-  font-weight: 300;
+.cardMain {
+  min-width: 0;
 }
 
-.table th {
-  color: #e2cc96;
-  font-size: 15px;
-  background: rgba(18, 12, 8, 0.95);
+.cardTitle {
+  margin: 0;
+  color: #f3e2b8;
+  font-family: 'Oswald', sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
-.table td {
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 8px;
   color: #efe2c4;
   font-size: 16px;
 }
 
-.table tbody tr:last-child td {
-  border-bottom: none;
+.metaLabel {
+  margin-right: 6px;
+  color: #e2cc96;
 }
 
-.likes {
-  width: 72px;
+.vote {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 46%;
+  text-align: right;
+}
+
+.liked {
   color: #f3e2b8;
-  font-size: 20px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.likeButton {
+  white-space: nowrap;
+}
+
+.thanks {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #e7b7be;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.thanksIcon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  background-color: #e7b7be;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.comment {
+  margin: 0;
+  color: #efe2c4;
+  font-size: 16px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.linkButton {
+  align-self: flex-start;
+  margin-top: auto;
 }
 
 .note {
@@ -171,50 +245,39 @@
   color: #d4b06a;
 }
 
-.title {
-  min-width: 160px;
+.darkBG {
+  position: fixed;
+  inset: 0;
+  z-index: 31;
+  background-color: rgba(0, 0, 0, 0.75);
 }
 
-.commentCell {
-  max-width: 280px;
-}
-
-.commentWrap {
-  position: relative;
-  display: block;
-  max-width: 260px;
-}
-
-.comment {
-  display: block;
-  max-width: 260px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  cursor: default;
-}
-
-.commentTip {
-  display: none;
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 8px);
-  z-index: 5;
-  width: max-content;
-  max-width: min(360px, 70vw);
-  padding: 8px 10px;
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 32;
+  box-sizing: border-box;
+  width: min(520px, calc(100vw - 24px));
+  padding: 20px 16px 16px;
+  transform: translate(-50%, -50%);
   border: 1px solid rgba(168, 132, 70, 0.85);
-  background: #000;
+  background: rgba(8, 6, 5, 0.96);
   color: #efe2c4;
-  font-size: 15px;
-  line-height: 1.35;
-  white-space: normal;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
 }
 
-.commentWrap:hover .commentTip,
-.commentWrap:focus-within .commentTip {
-  display: block;
+.modalTitle {
+  margin: 0 0 16px;
+  text-align: center;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.modalActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 }
 
 @media only screen and (max-width: 720px) {
@@ -231,12 +294,7 @@
     flex: 1 1 auto;
   }
 
-  .tableWrap {
-    overflow-x: auto;
-  }
-
-  .commentTip {
-    right: auto;
-    left: 0;
+  .vote {
+    max-width: 48%;
   }
 }
