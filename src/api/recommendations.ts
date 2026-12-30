@@ -109,7 +109,7 @@ export async function createAdminRecommendation(
   vkId: string,
   draft: RecommendationDraft,
 ): Promise<PublishedRecommendation> {
-  const response = await axios.post(`${host}/api/admin/recommendations`, {
+  const response = await api.post(`${host}/api/admin/recommendations`, {
     vk_id: vkId,
     title: draft.title,
     url: draft.url,
