@@ -40,10 +40,10 @@
 .tab.active,
 .tab.active:hover {
   background:
-    linear-gradient(#d4b06a, #d4b06a) left top / 10px 10px no-repeat,
-    linear-gradient(#d4b06a, #d4b06a) right top / 10px 10px no-repeat,
-    linear-gradient(#d4b06a, #d4b06a) left bottom / 10px 10px no-repeat,
-    linear-gradient(#d4b06a, #d4b06a) right bottom / 10px 10px no-repeat,
+    linear-gradient(135deg, #d4b06a 50%, transparent 50%) left top / 12px 12px no-repeat,
+    linear-gradient(225deg, #d4b06a 50%, transparent 50%) right top / 12px 12px no-repeat,
+    linear-gradient(45deg, #d4b06a 50%, transparent 50%) left bottom / 12px 12px no-repeat,
+    linear-gradient(315deg, #d4b06a 50%, transparent 50%) right bottom / 12px 12px no-repeat,
     rgba(24, 16, 10, 0.95);
 }
 
